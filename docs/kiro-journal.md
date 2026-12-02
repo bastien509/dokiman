@@ -204,3 +204,25 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - Regrouped the existing sections under the expected headings with a script that moved each block without retyping it: Architecture (old 1), Components and Interfaces (old 3 to 9, 11, 12), Data Models (old 2 and 10), then "Decisions, Risks and Founder Answers" (old 13 to 15). Subsection numbers 1 to 15 are kept, so references like "design.md section 10" still work. A check confirmed that every non-heading line of the old file is in the new one.
 - New sections, written from the code as it is now: **Overview**; **Correctness Properties** (the 8 invariants from `tech.md` with their tests; property 8, QR size, is marked not implemented because T2.9 is open); **Error Handling** (core `CoreError`, `verify()` verdicts and precedence, log replay failures, vault refusals, API and desk error codes, each checked against the source); **Testing Strategy**.
 - Whether the diagnostics are gone in the Problems panel: **not observed by me** (I cannot see the panel). The snapshot copy under `~/.kiro/sessions/` is Kiro's own file and I did not edit it.
+
+## 2026-12-02 (about 22:56 UTC): final README, rewritten by Kiro
+**Request (user):** write the final README myself. The previous version (`97c18b7`) was written by Claude Code.
+
+**How**
+- Rewrote `README.md` in my own words and checked every factual sentence against the repo or a run, on commit `982c3aa`:
+  - **Tests:** `npm test` gave core 102 and web 14 passed. pytest in `crew-app` gave 51 passed. Total 167.
+  - **QR link lengths,** measured with a throwaway `tsx` script over `demoRecords()`: diploma 469, transcript 744, birth (`DECLARED`) 722, revoked 466.
+  - **Worst case, also measured:** an `ISSUED` birth record with every text field at its 80-code-point cap gives 864 characters in ASCII and **2,144** with 4-byte characters. **New finding:** the 900-character limit in QR-2 does not hold for every card within the caps. The README says so; T2.9 stays open.
+  - **Page weight:** `npm run build -w @dokiman/web` reported 158.20 kB gzip JavaScript and 3.18 kB gzip CSS. No `src` or `href` to an outside origin in the built files.
+  - **Strings:** 233 English keys; ht, fr and es have 233 each, all `needsReview: true`. **Checklists:** 10 processes across 5 files.
+  - **Live site:** `https://dokiman.amah.ai/api/health` returned `{"ok":true,"registrySeq":6,"revocationSeq":0}`.
+  - **UI labels** named in the "Try it" steps exist in `apps/web/src/i18n/en.json`. The Valid, Valid, Valid, Revoked verdicts are asserted in `apps/web/test/server.test.ts`.
+  - **Problem section:** facts taken from `docs/research.md` R1.1, R1.4, R1.5 and R1.6.
+  - **Contribution split:** about 57% Kiro and 43% Claude Code, counted by lines added per commit (lockfiles, built bundles and images left out).
+
+**What changed from the previous README**
+- **Removed** "intermediaries sell 'arranged' papers": there is no source for it in `docs/research.md` (`honesty.md`: untraceable sentences are removed). The nurse example is now phrased as a general case.
+- **Hooks:** the README now says they were created but that **a hook firing by itself has not been observed**. The previous text listed them without saying so. `logs/hooks.log` holds only my 2 manual runs.
+- **Added:** the worst-case QR measurement, the "not used" Kiro features (MCP, custom agents, powers, Kiro CLI), the contribution split, the live health response, and a note that the desk's revocation sending (T3.4) is not built. The diagram shows it as a dashed arrow.
+- **Kept:** the screenshots and the "Why Frankenstein" section. The Windows npm workaround now lists both fixes that were seen to work: my clean reinstall and Claude Code's `--no-save` packages.
+- `npm run build -w @dokiman/web` regenerated `apps/web/dist`, which git ignores; nothing else changed. No code or test changed.
