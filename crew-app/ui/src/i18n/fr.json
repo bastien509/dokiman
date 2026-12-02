@@ -1,0 +1,270 @@
+{
+  "app.title": {
+    "text": "Dokiman Desk",
+    "needsReview": true
+  },
+  "app.subtitle": {
+    "text": "Signer des actes scolaires et d'état civil. La clé de signature reste sur cet ordinateur.",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Langue",
+    "needsReview": true
+  },
+  "notice.demo": {
+    "text": "DÉMO, pas un vrai document. Toutes les clés et tous les actes créés ici servent uniquement à la démonstration.",
+    "needsReview": true
+  },
+  "notice.keysLocal": {
+    "text": "Les clés privées sont enregistrées chiffrées sur cet ordinateur. Elles ne sont jamais envoyées à Dokiman.",
+    "needsReview": true
+  },
+  "notice.unreviewed": {
+    "text": "Traduction pas encore relue par un locuteur natif. Le texte anglais suit.",
+    "needsReview": true
+  },
+  "health.cryptoMissing": {
+    "text": "La signature est désactivée : le module Python « cryptography » est absent de cet ordinateur.",
+    "needsReview": true
+  },
+  "health.hostGaps": {
+    "text": "Fonctions de Kiro Crew non disponibles pour cette app :",
+    "needsReview": true
+  },
+  "keystore.title": {
+    "text": "Coffre à clés",
+    "needsReview": true
+  },
+  "keystore.create": {
+    "text": "Créer le coffre",
+    "needsReview": true
+  },
+  "keystore.unlock": {
+    "text": "Déverrouiller",
+    "needsReview": true
+  },
+  "keystore.lock": {
+    "text": "Verrouiller",
+    "needsReview": true
+  },
+  "keystore.passphrase": {
+    "text": "Phrase secrète du bureau",
+    "needsReview": true
+  },
+  "keystore.passphraseHint": {
+    "text": "Au moins 12 caractères. Si elle est perdue, les clés ne peuvent pas être récupérées.",
+    "needsReview": true
+  },
+  "keystore.locked": {
+    "text": "Verrouillé",
+    "needsReview": true
+  },
+  "keystore.unlocked": {
+    "text": "Déverrouillé (se verrouille seul après 15 minutes sans usage)",
+    "needsReview": true
+  },
+  "keystore.none": {
+    "text": "Pas encore de coffre sur cet ordinateur.",
+    "needsReview": true
+  },
+  "keys.title": {
+    "text": "Clés de signature",
+    "needsReview": true
+  },
+  "keys.none": {
+    "text": "Pas encore de clé.",
+    "needsReview": true
+  },
+  "keys.label": {
+    "text": "Libellé (doit contenir DEMO)",
+    "needsReview": true
+  },
+  "keys.issuerId": {
+    "text": "Identifiant de l'émetteur dans le registre",
+    "needsReview": true
+  },
+  "keys.generate": {
+    "text": "Générer une nouvelle clé DEMO",
+    "needsReview": true
+  },
+  "keys.import": {
+    "text": "Importer une clé DEMO",
+    "needsReview": true
+  },
+  "keys.seedHex": {
+    "text": "Graine (64 caractères hexadécimaux)",
+    "needsReview": true
+  },
+  "keys.registryNote": {
+    "text": "Une nouvelle clé ne donne Valide qu'après son ajout au registre des émetteurs par l'opérateur.",
+    "needsReview": true
+  },
+  "sign.title": {
+    "text": "Signer un acte",
+    "needsReview": true
+  },
+  "sign.key": {
+    "text": "Clé de signature",
+    "needsReview": true
+  },
+  "sign.type": {
+    "text": "Type d'acte",
+    "needsReview": true
+  },
+  "sign.trust": {
+    "text": "Niveau de confiance",
+    "needsReview": true
+  },
+  "sign.recordId": {
+    "text": "Identifiant de l'acte",
+    "needsReview": true
+  },
+  "sign.issued": {
+    "text": "Date d'émission",
+    "needsReview": true
+  },
+  "sign.holderName": {
+    "text": "Nom complet du titulaire",
+    "needsReview": true
+  },
+  "sign.holderBorn": {
+    "text": "Date de naissance du titulaire",
+    "needsReview": true
+  },
+  "sign.title.field": {
+    "text": "Intitulé du diplôme",
+    "needsReview": true
+  },
+  "sign.year": {
+    "text": "Année",
+    "needsReview": true
+  },
+  "sign.level": {
+    "text": "Niveau",
+    "needsReview": true
+  },
+  "sign.fromYear": {
+    "text": "De l'année",
+    "needsReview": true
+  },
+  "sign.toYear": {
+    "text": "À l'année",
+    "needsReview": true
+  },
+  "sign.place": {
+    "text": "Lieu de naissance",
+    "needsReview": true
+  },
+  "sign.mother": {
+    "text": "Nom de la mère (facultatif)",
+    "needsReview": true
+  },
+  "sign.father": {
+    "text": "Nom du père (facultatif)",
+    "needsReview": true
+  },
+  "sign.evidenceNote": {
+    "text": "Preuves utilisées (visibles par chaque vérificateur)",
+    "needsReview": true
+  },
+  "sign.evidenceFiles": {
+    "text": "Fichiers de preuve (empreinte calculée sur cet ordinateur, jamais envoyés)",
+    "needsReview": true
+  },
+  "sign.evidenceDescription": {
+    "text": "Brève description de ce fichier",
+    "needsReview": true
+  },
+  "sign.submit": {
+    "text": "Signer l'acte",
+    "needsReview": true
+  },
+  "sign.declaredNote": {
+    "text": "Les actes DECLARED sont créés par le titulaire dans son portefeuille, pas par une institution.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diplôme",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Relevé de notes",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Acte de naissance",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "ISSUED",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "RECONSTRUCTED",
+    "needsReview": true
+  },
+  "trust.ISSUED.notice": {
+    "text": "Émis par l'institution à partir de ses propres registres.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Reconstitué à partir de preuves conservées et confirmé par l'institution.",
+    "needsReview": true
+  },
+  "result.title": {
+    "text": "Acte signé",
+    "needsReview": true
+  },
+  "result.link": {
+    "text": "Lien de vérification",
+    "needsReview": true
+  },
+  "result.copy": {
+    "text": "Copier le lien",
+    "needsReview": true
+  },
+  "result.download": {
+    "text": "Télécharger .dokiman.json",
+    "needsReview": true
+  },
+  "result.qrAlt": {
+    "text": "Code QR avec le lien de vérification de l'acte",
+    "needsReview": true
+  },
+  "result.meaning": {
+    "text": "Une vérification valide signifie que l'acte n'a pas changé et qu'il a été signé par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire qu'un gouvernement, une université ou un employeur le reconnaît.",
+    "needsReview": true
+  },
+  "revoke.title": {
+    "text": "Révoquer un acte",
+    "needsReview": true
+  },
+  "revoke.reason": {
+    "text": "Motif",
+    "needsReview": true
+  },
+  "revoke.submit": {
+    "text": "Signer la demande de révocation",
+    "needsReview": true
+  },
+  "revoke.done": {
+    "text": "Demande de révocation signée. Envoyez-la au registre Dokiman :",
+    "needsReview": true
+  },
+  "reason.SUPERSEDED": {
+    "text": "Remplacé par un acte plus récent",
+    "needsReview": true
+  },
+  "reason.ERROR": {
+    "text": "Émis par erreur",
+    "needsReview": true
+  },
+  "reason.FRAUD": {
+    "text": "Fraude",
+    "needsReview": true
+  },
+  "error.prefix": {
+    "text": "Impossible de terminer :",
+    "needsReview": true
+  }
+}

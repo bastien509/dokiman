@@ -96,3 +96,37 @@ Real entries only. If something did not happen, it says "not observed". Dates ar
 **What went wrong**
 - My first manual run printed only `stdin is not a tty`, exit 1, and wrote no log. In this Git Bash, `node` is aliased to `winpty node.exe`, and winpty refuses redirected or piped stdin. `node.exe` directly works. The hook commands still say `node`, as in Facturastein, where hooks with `node` were observed firing; whether Kiro's hook runner sees the alias here is not known until a hook fires.
 - The checklist hook also fires on `data/checklists/README.md`. Harmless, so I left it.
+
+## 2026-12-02 (about 18:45 to 19:10 UTC): T3.3, the Kiro Crew app `dokiman-desk`
+Claude Code was building `apps/web`, the demo seed and the UI at the same time. I did not edit `apps/web`, `scripts/seed-demo*` or `scripts/gen-demo-keys*`, and I committed only `crew-app/`, `.gitignore` (my lines), `tasks.md` and this journal.
+
+**Kiro features actually used**
+- **Kiro Crew CLI** (`kirocrew` 0.13.1 through PowerShell, the `.cmd` shim is not on PATH):
+  - `kirocrew app init dokiman-desk --backend --ui --dir <temp>` scaffolded `app.json`, `backend/server.py`, `ui/` (Vite, `dist/index.mjs`), a sample agent and a sample skill. I copied the icon and the Vite contract into `crew-app/` and dropped the sample agent and skill (no AI in the desk).
+  - `kirocrew app install <repo>/crew-app` printed `✅ installed dokiman-desk v0.1.0`. The app is in `~/.kiro/crew/apps/dokiman-desk/`.
+  - `kirocrew app enable dokiman-desk` was **refused**: `❌ blocked by execution policy: third-party app execution is disabled; trust this app alone from the dashboard's App Store ... (agent.apps_trusted), or set agent.apps_allow_third_party=true`. I did not change that security setting. **The app has not run inside Kiro Crew; the page in the dashboard is not observed.**
+- I read the installed apps (`file-explorer`, `md-notebook`) and Kiro Crew's own `kiro_crew/apps/proxy_auth.py`, `credential_masks.py` and `manager_tree.py` to learn the contract: the gateway forwards `/apps/<name>/api/*` as `/api/*`, signs it with `X-KiroCrew-Proxy` (HMAC over time, method, target, body hash) plus a replay-proof v2 header, injects `KIROCREW_PROXY_SECRET`, runs the backend with cwd = app root, and copies the app without `node_modules`, `.venv` or `.git` on install.
+- No hooks, MCP, custom agents or powers in this step. The core-tests hook did not fire, as expected, because I edited no file under `packages/core/src` ("not observed").
+
+**Done**
+- `backend/desk/`: canonical JSON and strict base64url (`canonical.py`), card and body rules mirroring `record.ts` (`records.py`), Ed25519 with `cryptography`, envelope v1 and issuer signatures (`signing.py`), and the keystore (`keystore.py`, scrypt N=2^17 r=8 p=1 + AES-256-GCM, key ID in the AAD, auto-lock after 15 minutes, atomic writes).
+- `backend/server.py`: every route except `/health` needs the gateway HMAC, checked with Kiro Crew's own `verify_proxy_request` (v2 too when its headers are present), with a local copy of the documented v1 check if the host module is missing. 64 KB body cap, request bodies never logged.
+- `app.json`: Python backend on an automatic port, health check, one page, `credentialMasks: ["keys/"]` so Kiro Crew hides the keystore folder from other sandboxed processes.
+- `ui/`: one page with keystore, keys, a sign form for `ISSUED`/`RECONSTRUCTED`, an evidence-file hash in the browser, an SVG QR, a link, a `.dokiman.json` download and a revocation request. Catalogs in en, ht, fr and es (67 keys). Non-English text drafted by Kiro, `needsReview: true`. Built with Vite 8.3.4 to `ui/dist/index.mjs` (91.5 kB, unminified, committed); it imports only `react`, `react/jsx-runtime`, `@kirocrew/app-sdk` and `@kirocrew/app-sdk/ui`.
+- Colors on the record preview ("A · Archive paper"), computed with the WCAG formula: ink `#1B2A44` on card `#FFFDF8` 14.14:1, muted `#6B5E48` 6.22:1, seal red `#B0302B` 6.25:1, QR ink on white 14.37:1. The rest of the page uses the dashboard's own theme. Keyboard walkthrough and axe check: **not done**.
+
+**Tests and runs**
+- `pytest crew-app/tests` in a venv (system Python 3.12.10, `cryptography` 47.0.0, the same version as Kiro Crew's bundled Python, pytest 9.2.0): **47 passed, 4.9 s**. They include: every canonical vector, all 3 issuer-signed vector records reproduced **byte for byte** by Python (deterministic Ed25519), the flipped-bit vector failing, both witness signatures, every log hash, operator and issuer signature and signed head, keystore refusals, the HTTP server over a real socket with gateway-style signatures (unsigned, wrong secret, other body and stale signature all give 401), manifest shape, bundle imports, and i18n key parity.
+- Real backend process on **Kiro Crew's bundled Python 3.12.16** (`crew-app/tools/smoke_run.py`, outside the gateway): health `ok`, unsigned call 401, keystore creation with the real scrypt cost took 1.71 s, imported vector key `vF6hpnuZdv0`, signed the vector's `RECONSTRUCTED` transcript, envelope equal to the core vector, revocation request signed, seed not in the keystore file.
+- That signed record checked by `@dokiman/core`'s `verify()` (with `tsx`): `VALID`, `RECONSTRUCTED`, body checked, issuer "Lycée DEMO Soleil", DEMO banner on.
+
+**What went wrong or surprised me**
+- In Git Bash, `$env:USERPROFILE` inside a double-quoted PowerShell command was eaten by bash, so the first CLI call failed ("term ':USERPROFILE\.kiro...' is not recognized"). Single quotes fixed it.
+- My first `app.json` had `ui.entry: "ui/dist/index.mjs"`. The scaffold and `file-explorer` use `dist/index.mjs`, relative to `ui/`. Fixed before installing, and a test now pins it.
+- One of my own tests expected `CanonicalError` for `year: 2019.5`. Python's schema check refuses it first with `SCHEMA_INVALID`, which is also zod's order in core. I fixed the test.
+- System Python has neither `cryptography` nor pytest, and Kiro Crew's bundled Python has no pytest, so the tests run in `crew-app/.venv` (ignored by git).
+- Enabling was blocked by the execution policy (above).
+
+**Open**
+- The owner needs to trust and enable `dokiman-desk` in the dashboard's App Store, then do one signing run in the real page; I'll record it. To remove it: `kirocrew app uninstall dokiman-desk`.
+- T3.4: offline queue and sending revocations to the API (DSK-5).

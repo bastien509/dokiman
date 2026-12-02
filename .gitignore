@@ -33,3 +33,10 @@ logs/
 .vscode/
 .idea/
 *.stackdump
+
+# Issuer desk (crew-app): Python venv and the app's data (keystore) are never committed.
+# The built UI bundle IS committed, so the app installs from a plain checkout.
+.venv/
+crew-app/data/
+.pytest_cache/
+!crew-app/ui/dist/

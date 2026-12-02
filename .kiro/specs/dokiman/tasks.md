@@ -32,7 +32,7 @@ Exit: `npm test` passes; a script prints a demo record URL, verifies it, then ve
 ## Step 3: API, demo data, issuer desk (Thu 3 Dec midday)
 - [ ] T3.1 Hono API: log read/append, revocation append with issuer signature check, operator countersign, vault and share blob routes, limits, CSP headers; tests with in-memory store. [REG-6, REG-7, RVK-2, RVK-3, VLT-4, SHR-1, SHR-2, SEC-1..3] P0
 - [ ] T3.2 `scripts/gen-demo-keys` into `.secrets/`, `scripts/seed-demo`: DEMO operator, Lycée DEMO Soleil, a DEMO civil registry, records for Nadège (ISSUED diploma, RECONSTRUCTED transcript, DECLARED birth record with 2 DEMO witnesses), one revoked record, one key rotation. [REG-9, HON-3] P0
-- [ ] T3.3 `crew-app`: `kirocrew app init dokiman-desk --backend --ui`, Python canonical + signing, keystore, pytest on shared vectors, `kirocrew app install` and a real signing run, recorded in the journal. [DSK-1..4] P1
+- [x] T3.3 (done 2026-12-02: 47 pytest tests; installed in Kiro Crew but NOT enabled, the execution policy needs the owner to trust it in the App Store; the real signing run used the backend process on Kiro Crew's bundled Python, outside the gateway) `crew-app`: `kirocrew app init dokiman-desk --backend --ui`, Python canonical + signing, keystore, pytest on shared vectors, `kirocrew app install` and a real signing run, recorded in the journal. [DSK-1..4] P1
 - [ ] T3.4 Desk offline queue for revocations. [DSK-5] P2
 - [ ] T3.5 Checkpoint: decide the cut between web issuer portal and desk (design 13.5). Journal entry. Commit.
 

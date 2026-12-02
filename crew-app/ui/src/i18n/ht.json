@@ -1,0 +1,270 @@
+{
+  "app.title": {
+    "text": "Dokiman Desk",
+    "needsReview": true
+  },
+  "app.subtitle": {
+    "text": "Siyen dosye lekòl ak dosye eta sivil. Kle siyati a rete sou òdinatè sa a.",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Lang",
+    "needsReview": true
+  },
+  "notice.demo": {
+    "text": "DEMO, se pa yon vrè dokiman. Tout kle ak dosye ki fèt isit la se pou demonstrasyon sèlman.",
+    "needsReview": true
+  },
+  "notice.keysLocal": {
+    "text": "Kle prive yo anrejistre an kachèt sou òdinatè sa a. Yo pa janm voye bay Dokiman.",
+    "needsReview": true
+  },
+  "notice.unreviewed": {
+    "text": "Yon moun ki pale lang lan poko verifye tradiksyon sa a. Tèks angle a anba a.",
+    "needsReview": true
+  },
+  "health.cryptoMissing": {
+    "text": "Siyati fèmen: modil Python 'cryptography' a pa sou òdinatè sa a.",
+    "needsReview": true
+  },
+  "health.hostGaps": {
+    "text": "Fonksyon Kiro Crew ki pa disponib pou app sa a:",
+    "needsReview": true
+  },
+  "keystore.title": {
+    "text": "Bwat kle",
+    "needsReview": true
+  },
+  "keystore.create": {
+    "text": "Kreye bwat kle a",
+    "needsReview": true
+  },
+  "keystore.unlock": {
+    "text": "Louvri",
+    "needsReview": true
+  },
+  "keystore.lock": {
+    "text": "Fèmen",
+    "needsReview": true
+  },
+  "keystore.passphrase": {
+    "text": "Fraz sekrè biwo a",
+    "needsReview": true
+  },
+  "keystore.passphraseHint": {
+    "text": "Omwen 12 karaktè. Si ou pèdi l, pa gen mwayen pou jwenn kle yo ankò.",
+    "needsReview": true
+  },
+  "keystore.locked": {
+    "text": "Fèmen",
+    "needsReview": true
+  },
+  "keystore.unlocked": {
+    "text": "Louvri (l ap fèmen poukont li apre 15 minit san itilize)",
+    "needsReview": true
+  },
+  "keystore.none": {
+    "text": "Poko gen bwat kle sou òdinatè sa a.",
+    "needsReview": true
+  },
+  "keys.title": {
+    "text": "Kle siyati",
+    "needsReview": true
+  },
+  "keys.none": {
+    "text": "Poko gen kle.",
+    "needsReview": true
+  },
+  "keys.label": {
+    "text": "Non kle a (fòk li gen DEMO ladan l)",
+    "needsReview": true
+  },
+  "keys.issuerId": {
+    "text": "ID enstitisyon an nan rejis la",
+    "needsReview": true
+  },
+  "keys.generate": {
+    "text": "Kreye yon nouvo kle DEMO",
+    "needsReview": true
+  },
+  "keys.import": {
+    "text": "Enpòte yon kle DEMO",
+    "needsReview": true
+  },
+  "keys.seedHex": {
+    "text": "Semans (64 karaktè hex)",
+    "needsReview": true
+  },
+  "keys.registryNote": {
+    "text": "Yon nouvo kle ap bay Valab sèlman apre operatè rejis la mete l nan rejis enstitisyon yo.",
+    "needsReview": true
+  },
+  "sign.title": {
+    "text": "Siyen yon dosye",
+    "needsReview": true
+  },
+  "sign.key": {
+    "text": "Kle siyati",
+    "needsReview": true
+  },
+  "sign.type": {
+    "text": "Kalite dosye",
+    "needsReview": true
+  },
+  "sign.trust": {
+    "text": "Nivo konfyans",
+    "needsReview": true
+  },
+  "sign.recordId": {
+    "text": "ID dosye a",
+    "needsReview": true
+  },
+  "sign.issued": {
+    "text": "Dat li bay",
+    "needsReview": true
+  },
+  "sign.holderName": {
+    "text": "Non konplè moun nan",
+    "needsReview": true
+  },
+  "sign.holderBorn": {
+    "text": "Dat nesans moun nan",
+    "needsReview": true
+  },
+  "sign.title.field": {
+    "text": "Tit diplòm nan",
+    "needsReview": true
+  },
+  "sign.year": {
+    "text": "Ane",
+    "needsReview": true
+  },
+  "sign.level": {
+    "text": "Nivo",
+    "needsReview": true
+  },
+  "sign.fromYear": {
+    "text": "Depi ane",
+    "needsReview": true
+  },
+  "sign.toYear": {
+    "text": "Jis ane",
+    "needsReview": true
+  },
+  "sign.place": {
+    "text": "Kote li fèt",
+    "needsReview": true
+  },
+  "sign.mother": {
+    "text": "Non manman (si ou vle)",
+    "needsReview": true
+  },
+  "sign.father": {
+    "text": "Non papa (si ou vle)",
+    "needsReview": true
+  },
+  "sign.evidenceNote": {
+    "text": "Prèv yo itilize (tout moun k ap verifye ap wè sa)",
+    "needsReview": true
+  },
+  "sign.evidenceFiles": {
+    "text": "Fichye prèv (yo kalkile anprent yo sou òdinatè sa a, yo pa janm voye yo)",
+    "needsReview": true
+  },
+  "sign.evidenceDescription": {
+    "text": "Ti deskripsyon fichye sa a",
+    "needsReview": true
+  },
+  "sign.submit": {
+    "text": "Siyen dosye a",
+    "needsReview": true
+  },
+  "sign.declaredNote": {
+    "text": "Se moun nan ki fè dosye DECLARED nan bous li, se pa yon enstitisyon.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diplòm",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Relve nòt",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Batistè",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "ISSUED",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "RECONSTRUCTED",
+    "needsReview": true
+  },
+  "trust.ISSUED.notice": {
+    "text": "Enstitisyon an bay li apati pwòp dosye pa l.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Yo rebati l ak prèv ki te rete, epi enstitisyon an konfime l.",
+    "needsReview": true
+  },
+  "result.title": {
+    "text": "Dosye siyen",
+    "needsReview": true
+  },
+  "result.link": {
+    "text": "Lyen verifikasyon",
+    "needsReview": true
+  },
+  "result.copy": {
+    "text": "Kopye lyen an",
+    "needsReview": true
+  },
+  "result.download": {
+    "text": "Telechaje .dokiman.json",
+    "needsReview": true
+  },
+  "result.qrAlt": {
+    "text": "Kòd QR ak lyen verifikasyon pou dosye",
+    "needsReview": true
+  },
+  "result.meaning": {
+    "text": "Yon verifikasyon valab vle di dosye a pa chanje epi se yon kle rejis la konnen pou enstitisyon sa a ki siyen l. Sa pa vle di okenn gouvènman, inivèsite oswa patwon rekonèt li.",
+    "needsReview": true
+  },
+  "revoke.title": {
+    "text": "Anile yon dosye",
+    "needsReview": true
+  },
+  "revoke.reason": {
+    "text": "Rezon",
+    "needsReview": true
+  },
+  "revoke.submit": {
+    "text": "Siyen demann anilasyon an",
+    "needsReview": true
+  },
+  "revoke.done": {
+    "text": "Demann anilasyon siyen. Voye l bay rejis Dokiman an:",
+    "needsReview": true
+  },
+  "reason.SUPERSEDED": {
+    "text": "Yon dosye ki pi nouvo ranplase l",
+    "needsReview": true
+  },
+  "reason.ERROR": {
+    "text": "Yo te bay li pa erè",
+    "needsReview": true
+  },
+  "reason.FRAUD": {
+    "text": "Fwod",
+    "needsReview": true
+  },
+  "error.prefix": {
+    "text": "Pa t kapab fini:",
+    "needsReview": true
+  }
+}

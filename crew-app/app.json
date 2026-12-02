@@ -1,0 +1,41 @@
+{
+  "name": "dokiman-desk",
+  "version": "0.1.0",
+  "displayName": "Dokiman Desk",
+  "description": "The Dokiman issuer desk: a school or civil registry signs diplomas, transcripts and birth certificates with Ed25519 on its own computer, so the signing key never leaves it. Each record carries its trust level (ISSUED or RECONSTRUCTED) and is exported as a verification link, a QR code and a .dokiman.json file that the Dokiman verifier checks. Keys are kept in a passphrase-encrypted keystore in the app's data folder. Demo build: every key and record is synthetic and marked DEMO.",
+  "author": "Petiht",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.13.1",
+  "iconPath": "assets/icon.png",
+  "tags": ["documents", "signing", "ed25519", "haiti", "demo"],
+  "highlights": [
+    "Private keys stay on this computer, encrypted with a passphrase (scrypt + AES-256-GCM)",
+    "Signs ISSUED and RECONSTRUCTED records; refuses DECLARED records, which only holders make",
+    "Evidence files are hashed in the browser and never uploaded",
+    "Byte-identical to the Dokiman core: tested against its shared test vectors",
+    "Every key and record in this build is DEMO data"
+  ],
+  "defaultEnabled": false,
+  "platform": {
+    "os": ["macos", "linux", "windows"]
+  },
+  "permissions": {
+    "api": ["/apps/dokiman-desk/api"]
+  },
+  "backend": {
+    "entryPoint": "backend/server.py",
+    "port": "auto",
+    "healthCheck": "/health"
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/dokiman-desk",
+        "label": "Dokiman Desk",
+        "icon": "Stamp"
+      }
+    ]
+  },
+  "credentialMasks": ["keys/"]
+}

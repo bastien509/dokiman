@@ -1,0 +1,270 @@
+{
+  "app.title": {
+    "text": "Dokiman Desk",
+    "needsReview": true
+  },
+  "app.subtitle": {
+    "text": "Firme registros escolares y del registro civil. La clave de firma se queda en esta computadora.",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Idioma",
+    "needsReview": true
+  },
+  "notice.demo": {
+    "text": "DEMO, no es un documento real. Todas las claves y registros creados aquí son solo para demostración.",
+    "needsReview": true
+  },
+  "notice.keysLocal": {
+    "text": "Las claves privadas se guardan cifradas en esta computadora. Nunca se envían a Dokiman.",
+    "needsReview": true
+  },
+  "notice.unreviewed": {
+    "text": "Traducción aún no revisada por un hablante nativo. Abajo se muestra el texto en inglés.",
+    "needsReview": true
+  },
+  "health.cryptoMissing": {
+    "text": "La firma está desactivada: falta el módulo de Python 'cryptography' en esta computadora.",
+    "needsReview": true
+  },
+  "health.hostGaps": {
+    "text": "Funciones de Kiro Crew no disponibles para esta app:",
+    "needsReview": true
+  },
+  "keystore.title": {
+    "text": "Almacén de claves",
+    "needsReview": true
+  },
+  "keystore.create": {
+    "text": "Crear almacén",
+    "needsReview": true
+  },
+  "keystore.unlock": {
+    "text": "Desbloquear",
+    "needsReview": true
+  },
+  "keystore.lock": {
+    "text": "Bloquear",
+    "needsReview": true
+  },
+  "keystore.passphrase": {
+    "text": "Frase secreta del escritorio",
+    "needsReview": true
+  },
+  "keystore.passphraseHint": {
+    "text": "Al menos 12 caracteres. Si se pierde, las claves no se pueden recuperar.",
+    "needsReview": true
+  },
+  "keystore.locked": {
+    "text": "Bloqueado",
+    "needsReview": true
+  },
+  "keystore.unlocked": {
+    "text": "Desbloqueado (se bloquea solo tras 15 minutos sin uso)",
+    "needsReview": true
+  },
+  "keystore.none": {
+    "text": "Todavía no hay almacén en esta computadora.",
+    "needsReview": true
+  },
+  "keys.title": {
+    "text": "Claves de firma",
+    "needsReview": true
+  },
+  "keys.none": {
+    "text": "Todavía no hay claves.",
+    "needsReview": true
+  },
+  "keys.label": {
+    "text": "Etiqueta (debe contener DEMO)",
+    "needsReview": true
+  },
+  "keys.issuerId": {
+    "text": "ID del emisor en el registro",
+    "needsReview": true
+  },
+  "keys.generate": {
+    "text": "Generar una nueva clave DEMO",
+    "needsReview": true
+  },
+  "keys.import": {
+    "text": "Importar una clave DEMO",
+    "needsReview": true
+  },
+  "keys.seedHex": {
+    "text": "Semilla (64 caracteres hexadecimales)",
+    "needsReview": true
+  },
+  "keys.registryNote": {
+    "text": "Una clave nueva da Válido solo después de que el operador la agregue al registro de emisores.",
+    "needsReview": true
+  },
+  "sign.title": {
+    "text": "Firmar un registro",
+    "needsReview": true
+  },
+  "sign.key": {
+    "text": "Clave de firma",
+    "needsReview": true
+  },
+  "sign.type": {
+    "text": "Tipo de registro",
+    "needsReview": true
+  },
+  "sign.trust": {
+    "text": "Nivel de confianza",
+    "needsReview": true
+  },
+  "sign.recordId": {
+    "text": "ID del registro",
+    "needsReview": true
+  },
+  "sign.issued": {
+    "text": "Fecha de emisión",
+    "needsReview": true
+  },
+  "sign.holderName": {
+    "text": "Nombre completo del titular",
+    "needsReview": true
+  },
+  "sign.holderBorn": {
+    "text": "Fecha de nacimiento del titular",
+    "needsReview": true
+  },
+  "sign.title.field": {
+    "text": "Título del diploma",
+    "needsReview": true
+  },
+  "sign.year": {
+    "text": "Año",
+    "needsReview": true
+  },
+  "sign.level": {
+    "text": "Nivel",
+    "needsReview": true
+  },
+  "sign.fromYear": {
+    "text": "Desde el año",
+    "needsReview": true
+  },
+  "sign.toYear": {
+    "text": "Hasta el año",
+    "needsReview": true
+  },
+  "sign.place": {
+    "text": "Lugar de nacimiento",
+    "needsReview": true
+  },
+  "sign.mother": {
+    "text": "Nombre de la madre (opcional)",
+    "needsReview": true
+  },
+  "sign.father": {
+    "text": "Nombre del padre (opcional)",
+    "needsReview": true
+  },
+  "sign.evidenceNote": {
+    "text": "Evidencia usada (la ve cada verificador)",
+    "needsReview": true
+  },
+  "sign.evidenceFiles": {
+    "text": "Archivos de evidencia (la huella se calcula en esta computadora, nunca se suben)",
+    "needsReview": true
+  },
+  "sign.evidenceDescription": {
+    "text": "Breve descripción de este archivo",
+    "needsReview": true
+  },
+  "sign.submit": {
+    "text": "Firmar registro",
+    "needsReview": true
+  },
+  "sign.declaredNote": {
+    "text": "Los registros DECLARED los crea el titular en su billetera, no una institución.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diploma",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Certificado de notas",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Acta de nacimiento",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "ISSUED",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "RECONSTRUCTED",
+    "needsReview": true
+  },
+  "trust.ISSUED.notice": {
+    "text": "Emitido por la institución a partir de sus propios registros.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Reconstruido a partir de evidencia conservada y confirmado por la institución.",
+    "needsReview": true
+  },
+  "result.title": {
+    "text": "Registro firmado",
+    "needsReview": true
+  },
+  "result.link": {
+    "text": "Enlace de verificación",
+    "needsReview": true
+  },
+  "result.copy": {
+    "text": "Copiar enlace",
+    "needsReview": true
+  },
+  "result.download": {
+    "text": "Descargar .dokiman.json",
+    "needsReview": true
+  },
+  "result.qrAlt": {
+    "text": "Código QR con el enlace de verificación del registro",
+    "needsReview": true
+  },
+  "result.meaning": {
+    "text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que un gobierno, universidad o empleador lo reconozca.",
+    "needsReview": true
+  },
+  "revoke.title": {
+    "text": "Revocar un registro",
+    "needsReview": true
+  },
+  "revoke.reason": {
+    "text": "Motivo",
+    "needsReview": true
+  },
+  "revoke.submit": {
+    "text": "Firmar solicitud de revocación",
+    "needsReview": true
+  },
+  "revoke.done": {
+    "text": "Solicitud de revocación firmada. Envíela al registro de Dokiman:",
+    "needsReview": true
+  },
+  "reason.SUPERSEDED": {
+    "text": "Reemplazado por un registro más reciente",
+    "needsReview": true
+  },
+  "reason.ERROR": {
+    "text": "Emitido por error",
+    "needsReview": true
+  },
+  "reason.FRAUD": {
+    "text": "Fraude",
+    "needsReview": true
+  },
+  "error.prefix": {
+    "text": "No se pudo completar:",
+    "needsReview": true
+  }
+}
