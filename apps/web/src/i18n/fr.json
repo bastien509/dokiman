@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Vérifié hors ligne, avec le registre enregistré sur cet appareil.",
+    "text": "Vérifié hors ligne, avec le registre enregistré sur cet appareil. Les révocations après cette date ne sont pas vérifiées.",
     "needsReview": true
   },
   "verify.online": {
@@ -776,7 +776,7 @@
     "needsReview": true
   },
   "checklists.notLegal": {
-    "text": "Dokiman ne donne aucun conseil juridique. Parlez à un avocat ou un représentant accrédité, jamais à un intermédiaire qui demande de l'argent pour « arranger » des papiers.",
+    "text": "Information générale, pas un conseil juridique. Les règles changent. Consultez la page officielle ou une organisation d’aide juridique qualifiée. Ne payez jamais un intermédiaire pour arranger des papiers.",
     "needsReview": true
   },
   "checklists.have": {
@@ -896,7 +896,7 @@
     "needsReview": true
   },
   "security.limits.1": {
-    "text": "Notre serveur envoie le code de l'application : vous faites confiance à ce code. Nous utilisons une politique de contenu stricte, sans script tiers ni statistiques.",
+    "text": "Notre serveur envoie le code de l’application : un serveur compromis pourrait envoyer du code qui vole votre phrase secrète. Nous utilisons une politique de contenu stricte, sans script tiers ni statistiques.",
     "needsReview": true
   },
   "security.limits.2": {

@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Verificado sin conexión, con el registro guardado en este dispositivo.",
+    "text": "Verificado sin conexión, con el registro guardado en este dispositivo. Las revocaciones posteriores a esa fecha no se verifican.",
     "needsReview": true
   },
   "verify.online": {
@@ -776,7 +776,7 @@
     "needsReview": true
   },
   "checklists.notLegal": {
-    "text": "Dokiman no da asesoría legal. Habla con un abogado o representante acreditado, nunca con un intermediario que pide dinero para \"arreglar\" papeles.",
+    "text": "Información general, no asesoría legal. Las reglas cambian. Consulta la página oficial o una organización de asistencia legal calificada. Nunca pagues a un intermediario para arreglar papeles.",
     "needsReview": true
   },
   "checklists.have": {
@@ -896,7 +896,7 @@
     "needsReview": true
   },
   "security.limits.1": {
-    "text": "Nuestro servidor envía el código de la app, así que confías en ese código. Usamos una política de contenido estricta, sin scripts de terceros ni analíticas.",
+    "text": "Nuestro servidor envía el código de la app, así que un servidor comprometido podría enviar código que robe tu frase secreta. Usamos una política de contenido estricta, sin scripts de terceros ni analíticas.",
     "needsReview": true
   },
   "security.limits.2": {

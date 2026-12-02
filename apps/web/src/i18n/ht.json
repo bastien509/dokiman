@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Verifye san entènèt, ak rejis ki sere sou aparèy sa a.",
+    "text": "Verifye san entènèt, ak rejis ki sere sou aparèy sa a. Nou pa tcheke anilasyon ki fèt apre dat sa a.",
     "needsReview": true
   },
   "verify.online": {
@@ -776,7 +776,7 @@
     "needsReview": true
   },
   "checklists.notLegal": {
-    "text": "Dokiman pa bay konsèy legal. Pale ak yon avoka oswa yon reprezantan akredite, pa janm ak yon entèmedyè k ap mande lajan pou l \"ranje\" papye.",
+    "text": "Enfòmasyon jeneral, se pa konsèy legal. Règ yo chanje. Tcheke paj ofisyèl la oswa mande yon òganizasyon èd legal ki kalifye. Pa janm peye yon entèmedyè pou l ranje papye.",
     "needsReview": true
   },
   "checklists.have": {
@@ -896,7 +896,7 @@
     "needsReview": true
   },
   "security.limits.1": {
-    "text": "Se sèvè nou an ki voye kòd aplikasyon an, kidonk ou fè kòd sa a konfyans. Nou sèvi ak yon règ kontni sevè, san script lòt moun ni estatistik.",
+    "text": "Se sèvè nou an ki voye kòd aplikasyon an, kidonk yon sèvè yo pirate ta ka voye kòd ki vòlè fraz sekrè ou. Nou sèvi ak yon règ kontni sevè, san script lòt moun ni estatistik.",
     "needsReview": true
   },
   "security.limits.2": {
