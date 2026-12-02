@@ -1,0 +1,34 @@
+{
+  "country": "US",
+  "name": { "en": "United States", "ht": "Etazini", "fr": "États-Unis", "es": "Estados Unidos" },
+  "lastChecked": "2026-12-02",
+  "allowedHosts": ["uscis.gov", "travel.state.gov", "studyinthestates.dhs.gov"],
+  "processes": [
+    {
+      "id": "us-tps-haiti",
+      "title": { "en": "Temporary Protected Status (TPS) for Haiti", "ht": "Estati pwoteksyon tanporè (TPS) pou Ayiti", "fr": "Statut de protection temporaire (TPS) pour Haïti", "es": "Estatus de Protección Temporal (TPS) para Haití" },
+      "officialUrl": "https://www.uscis.gov/humanitarian/temporary-protected-status/temporary-protected-status-designated-country-haiti",
+      "researchRef": "R2.US.1",
+      "status": "uncertain",
+      "statusNote": { "en": "In court through 2026 and it changes often. Read the USCIS page and talk to an accredited representative.", "ht": "Ka a nan tribinal epi l chanje souvan. Li paj USCIS la epi pale ak yon reprezantan akredite.", "fr": "Affaire en justice et elle change souvent. Lisez la page de l'USCIS et parlez à un représentant accrédité.", "es": "Está en los tribunales y cambia a menudo. Lea la página de USCIS y hable con un representante acreditado." },
+      "requires": [
+        { "doc": "PASSPORT", "when": "depends", "note": "or another identity document" },
+        { "doc": "BIRTH_CERTIFICATE", "when": "depends" }
+      ]
+    },
+    {
+      "id": "us-student-visa",
+      "title": { "en": "Student visa (F-1)", "ht": "Viza etidyan (F-1)", "fr": "Visa étudiant (F-1)", "es": "Visa de estudiante (F-1)" },
+      "officialUrl": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+      "researchRef": "R2.US.2",
+      "status": "current",
+      "requires": [
+        { "doc": "PASSPORT", "when": "always" },
+        { "doc": "ADMISSION_LETTER", "when": "always", "note": "Form I-20 from the school" },
+        { "doc": "PROOF_OF_FUNDS", "when": "always" },
+        { "doc": "TRANSCRIPT", "when": "depends", "note": "schools ask for transcripts and diplomas" },
+        { "doc": "DIPLOMA", "when": "depends" }
+      ]
+    }
+  ]
+}

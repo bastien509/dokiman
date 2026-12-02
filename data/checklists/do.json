@@ -1,0 +1,36 @@
+{
+  "country": "DO",
+  "name": { "en": "Dominican Republic", "ht": "Repiblik Dominikèn", "fr": "République dominicaine", "es": "República Dominicana" },
+  "lastChecked": "2026-12-02",
+  "allowedHosts": ["migracion.gob.do", "mescyt.gob.do", "mirex.gob.do", "internacionalizacion.unphu.edu.do"],
+  "processes": [
+    {
+      "id": "do-student-permit",
+      "title": { "en": "Student permit (DGM)", "ht": "Pèmi etidyan (DGM)", "fr": "Permis d'étudiant (DGM)", "es": "Permiso de estudiante (DGM)" },
+      "officialUrl": "https://migracion.gob.do/wp-content/uploads/2022/12/1.-INFORMACION-ADICIONAL-PERMISO-DE-ESTUDIANTE.pdf",
+      "researchRef": "R2.DO.1",
+      "status": "current",
+      "requires": [
+        { "doc": "PASSPORT", "when": "always", "note": "valid at least 6 months" },
+        { "doc": "STUDENT_VISA", "when": "always" },
+        { "doc": "ADMISSION_LETTER", "when": "always" },
+        { "doc": "HEALTH_INSURANCE", "when": "always" },
+        { "doc": "PROOF_OF_FUNDS", "when": "always" },
+        { "doc": "POLICE_RECORD", "when": "depends", "note": "Dominican police record if in the country more than 6 months" }
+      ]
+    },
+    {
+      "id": "do-student-visa-documents",
+      "title": { "en": "Documents from abroad for the student visa", "ht": "Dokiman ki soti aletranje pou viza etidyan", "fr": "Documents de l'étranger pour le visa d'étudiant", "es": "Documentos del extranjero para la visa de estudiante" },
+      "officialUrl": "https://internacionalizacion.unphu.edu.do/wp-content/uploads/2023/11/Requisitos-Visa-de-Estudiante-Universidad-Nacional-Pedro-Henriquez-Urena-2022.pdf",
+      "researchRef": "R2.DO.2",
+      "status": "uncertain",
+      "statusNote": { "en": "Listed by a university checklist, not confirmed on a DGM page.", "ht": "Se yon lis inivèsite, DGM pa konfime l.", "fr": "Liste d'une université, non confirmée par la DGM.", "es": "Lista de una universidad, no confirmada por la DGM." },
+      "requires": [
+        { "doc": "BIRTH_CERTIFICATE", "when": "always", "note": "apostilled or legalized, with translation" },
+        { "doc": "DIPLOMA", "when": "always", "note": "apostilled or legalized, with translation" },
+        { "doc": "TRANSCRIPT", "when": "always", "note": "apostilled or legalized, with translation" }
+      ]
+    }
+  ]
+}

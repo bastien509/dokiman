@@ -1,0 +1,934 @@
+{
+  "app.tagline": {
+    "text": "Tus documentos, a salvo del fuego",
+    "needsReview": true
+  },
+  "nav.home": {
+    "text": "Inicio",
+    "needsReview": true
+  },
+  "nav.verify": {
+    "text": "Verificar",
+    "needsReview": true
+  },
+  "nav.wallet": {
+    "text": "Billetera",
+    "needsReview": true
+  },
+  "nav.issuer": {
+    "text": "Escritorio escolar",
+    "needsReview": true
+  },
+  "nav.registry": {
+    "text": "Registro",
+    "needsReview": true
+  },
+  "nav.checklists": {
+    "text": "¿Qué necesito?",
+    "needsReview": true
+  },
+  "nav.security": {
+    "text": "Seguridad",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Idioma",
+    "needsReview": true
+  },
+  "demo.banner": {
+    "text": "DEMO: todos los nombres, escuelas y documentos aquí son ficticios. Nada en este sitio es un documento oficial.",
+    "needsReview": true
+  },
+  "review.notice": {
+    "text": "Esta traducción la redactó una IA y espera la revisión de un hablante nativo.",
+    "needsReview": true
+  },
+  "home.kicker": {
+    "text": "Haití · documentos · confianza",
+    "needsReview": true
+  },
+  "home.title": {
+    "text": "Documentos que sobreviven al fuego",
+    "needsReview": true
+  },
+  "home.lead": {
+    "text": "Las pandillas han quemado y saqueado escuelas, universidades y bibliotecas en Puerto Príncipe. Los estudiantes no pueden probar lo que estudiaron y los migrantes no pueden probar quiénes son. Dokiman permite que una escuela firme un documento, que el estudiante lo guarde en una billetera que solo él puede abrir, y que cualquiera lo verifique en segundos.",
+    "needsReview": true
+  },
+  "home.cta.verify": {
+    "text": "Verificar un documento",
+    "needsReview": true
+  },
+  "home.cta.wallet": {
+    "text": "Abrir mi billetera",
+    "needsReview": true
+  },
+  "home.cta.issuer": {
+    "text": "Probar el escritorio escolar",
+    "needsReview": true
+  },
+  "home.story.title": {
+    "text": "Conoce a Nadège (DEMO)",
+    "needsReview": true
+  },
+  "home.story.text": {
+    "text": "Nadège terminó enfermería en 2024. Ese año se quemó el archivo de su facultad. Ahora quiere trabajar en Canadá. Estos son sus documentos: uno emitido por su liceo, uno reconstruido por su universidad con las pruebas que quedan, uno que declaró con dos testigos y uno antiguo que fue revocado. Ábrelos y mira lo que ve un verificador.",
+    "needsReview": true
+  },
+  "home.facts.title": {
+    "text": "Por qué importa",
+    "needsReview": true
+  },
+  "home.fact1": {
+    "text": "47 escuelas destruidas en Puerto Príncipe en enero de 2025, después de 284 en 2024.",
+    "needsReview": true
+  },
+  "home.fact2": {
+    "text": "Más de 1.600 escuelas cerradas en Puerto Príncipe y alrededores en octubre de 2025.",
+    "needsReview": true
+  },
+  "home.fact3": {
+    "text": "Grupos armados saquearon la Biblioteca Nacional de Haití en abril de 2024.",
+    "needsReview": true
+  },
+  "home.fact.source": {
+    "text": "Fuente",
+    "needsReview": true
+  },
+  "home.trust.title": {
+    "text": "Tres niveles de confianza honestos",
+    "needsReview": true
+  },
+  "home.how.title": {
+    "text": "Cómo funciona",
+    "needsReview": true
+  },
+  "home.how.1": {
+    "text": "Una escuela o un registro civil firma el documento con su clave. La clave figura en un registro público.",
+    "needsReview": true
+  },
+  "home.how.2": {
+    "text": "El titular lo guarda en una billetera cifrada en su teléfono. Nuestro servidor solo guarda texto cifrado.",
+    "needsReview": true
+  },
+  "home.how.3": {
+    "text": "Una embajada, universidad o empleador escanea el QR y ve Válido, Alterado, Revocado o Emisor desconocido, incluso sin internet.",
+    "needsReview": true
+  },
+  "home.noai": {
+    "text": "Aquí ninguna IA decide nada. Cada veredicto sale de firmas que puedes verificar tú mismo.",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "Emitido",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "Reconstruido",
+    "needsReview": true
+  },
+  "trust.DECLARED": {
+    "text": "Declarado",
+    "needsReview": true
+  },
+  "trust.ISSUED.about": {
+    "text": "Emitido por la institución a partir de sus propios registros.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.about": {
+    "text": "Reconstruido con las pruebas que quedan y confirmado por la institución.",
+    "needsReview": true
+  },
+  "trust.DECLARED.about": {
+    "text": "Declarado por el titular con dos testigos. Ninguna institución lo confirma.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Reconstruido con las pruebas que quedan y confirmado por la institución. El archivo original ya no existe.",
+    "needsReview": true
+  },
+  "trust.DECLARED.notice": {
+    "text": "Declarado por el titular con dos testigos. Ninguna institución lo ha confirmado.",
+    "needsReview": true
+  },
+  "trust.DECLARED.witnessesNotChecked": {
+    "text": "No se verificaron los testigos. Abre el archivo completo del documento para verificar sus firmas.",
+    "needsReview": true
+  },
+  "verdict.VALID": {
+    "text": "Válido",
+    "needsReview": true
+  },
+  "verdict.ALTERED": {
+    "text": "Alterado",
+    "needsReview": true
+  },
+  "verdict.REVOKED": {
+    "text": "Revocado",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER": {
+    "text": "Emisor desconocido",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE": {
+    "text": "Ilegible",
+    "needsReview": true
+  },
+  "verdict.VALID.sub": {
+    "text": "La firma coincide y la clave que firmó está en el registro público.",
+    "needsReview": true
+  },
+  "verdict.ALTERED.sub": {
+    "text": "Algo en este documento cambió después de firmarse. No lo aceptes.",
+    "needsReview": true
+  },
+  "verdict.REVOKED.sub": {
+    "text": "El emisor anuló este documento. No lo aceptes.",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER.sub": {
+    "text": "La clave que firmó no está en el registro de Dokiman. Trata el documento como no verificado.",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE.sub": {
+    "text": "No es un documento de Dokiman, o está dañado.",
+    "needsReview": true
+  },
+  "reason.INPUT_FORMAT": {
+    "text": "El enlace o el texto no tiene el formato de Dokiman.",
+    "needsReview": true
+  },
+  "reason.ENVELOPE": {
+    "text": "El paquete firmado está dañado.",
+    "needsReview": true
+  },
+  "reason.CARD_NOT_CANONICAL": {
+    "text": "El texto del documento no está en su forma firmada.",
+    "needsReview": true
+  },
+  "reason.CARD_SCHEMA": {
+    "text": "Al documento le faltan campos o tiene campos inesperados.",
+    "needsReview": true
+  },
+  "reason.BODY_FORMAT": {
+    "text": "El archivo completo del documento está dañado.",
+    "needsReview": true
+  },
+  "reason.BODY_SCHEMA": {
+    "text": "Al archivo completo le faltan campos o tiene campos inesperados.",
+    "needsReview": true
+  },
+  "reason.SIGNATURE": {
+    "text": "La firma no coincide con el documento.",
+    "needsReview": true
+  },
+  "reason.KEY_ID_MISMATCH": {
+    "text": "La clave indicada en el documento no es la que lo firmó.",
+    "needsReview": true
+  },
+  "reason.BODY_WITHOUT_DIGEST": {
+    "text": "Se entregó un documento completo, pero la tarjeta no lo vincula.",
+    "needsReview": true
+  },
+  "reason.BODY_DIGEST": {
+    "text": "El documento completo (notas, pruebas o testigos) fue cambiado.",
+    "needsReview": true
+  },
+  "reason.BODY_RULES": {
+    "text": "El documento completo no corresponde a este nivel de confianza.",
+    "needsReview": true
+  },
+  "reason.WITNESS_SIGNATURE": {
+    "text": "La firma de un testigo no coincide.",
+    "needsReview": true
+  },
+  "reason.ISSUER_NOT_FOUND": {
+    "text": "Esta institución no está en el registro.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_FOUND": {
+    "text": "Esta clave de firma no está en el registro.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_ACTIVE": {
+    "text": "La clave no estaba activa en la fecha del documento.",
+    "needsReview": true
+  },
+  "reason.RECORD_REVOKED": {
+    "text": "El emisor revocó este documento.",
+    "needsReview": true
+  },
+  "reason.KEY_COMPROMISED": {
+    "text": "El emisor reportó esta clave como robada, así que todos sus documentos están revocados.",
+    "needsReview": true
+  },
+  "verify.title": {
+    "text": "Verificar un documento",
+    "needsReview": true
+  },
+  "verify.lead": {
+    "text": "Escanea el QR con la cámara de tu teléfono, pega el enlace o abre el archivo del documento. La verificación ocurre en este dispositivo. El documento nunca se envía a nuestro servidor.",
+    "needsReview": true
+  },
+  "verify.paste": {
+    "text": "Pega un enlace de Dokiman",
+    "needsReview": true
+  },
+  "verify.check": {
+    "text": "Verificar",
+    "needsReview": true
+  },
+  "verify.openFile": {
+    "text": "Abrir un archivo de documento",
+    "needsReview": true
+  },
+  "verify.scan": {
+    "text": "Escanear con la cámara",
+    "needsReview": true
+  },
+  "verify.scanStop": {
+    "text": "Detener la cámara",
+    "needsReview": true
+  },
+  "verify.scanUnsupported": {
+    "text": "Este navegador no puede escanear. Usa la cámara de tu teléfono o pega el enlace.",
+    "needsReview": true
+  },
+  "verify.cameraDenied": {
+    "text": "La cámara no está disponible. Pega el enlace.",
+    "needsReview": true
+  },
+  "verify.offlineSnapshot": {
+    "text": "Verificado sin conexión, con el registro guardado en este dispositivo.",
+    "needsReview": true
+  },
+  "verify.online": {
+    "text": "Verificado con el registro en línea.",
+    "needsReview": true
+  },
+  "verify.snapshot": {
+    "text": "Registro al {time}",
+    "needsReview": true
+  },
+  "verify.holder": {
+    "text": "Titular",
+    "needsReview": true
+  },
+  "verify.born": {
+    "text": "Nacimiento",
+    "needsReview": true
+  },
+  "verify.issuer": {
+    "text": "Emisor",
+    "needsReview": true
+  },
+  "verify.declaredAt": {
+    "text": "Institución declarada",
+    "needsReview": true
+  },
+  "verify.issued": {
+    "text": "Firmado el",
+    "needsReview": true
+  },
+  "verify.type": {
+    "text": "Documento",
+    "needsReview": true
+  },
+  "verify.evidence": {
+    "text": "Pruebas usadas",
+    "needsReview": true
+  },
+  "verify.witnesses": {
+    "text": "Testigos",
+    "needsReview": true
+  },
+  "verify.lines": {
+    "text": "Notas",
+    "needsReview": true
+  },
+  "verify.bodyChecked": {
+    "text": "Documento completo verificado: notas, pruebas y testigos coinciden con la tarjeta firmada.",
+    "needsReview": true
+  },
+  "verify.bodyNotChecked": {
+    "text": "Solo se verificó la tarjeta del QR. Las notas y pruebas están en el archivo completo.",
+    "needsReview": true
+  },
+  "verify.tamper": {
+    "text": "Alterar un byte",
+    "needsReview": true
+  },
+  "verify.tamperHint": {
+    "text": "Demo: cambia un carácter del documento firmado y verifícalo otra vez.",
+    "needsReview": true
+  },
+  "verify.tampered": {
+    "text": "Se cambió un carácter: {from} → {to}",
+    "needsReview": true
+  },
+  "verify.another": {
+    "text": "Verificar otro documento",
+    "needsReview": true
+  },
+  "verify.confirmed": {
+    "text": "Confirmado por la institución",
+    "needsReview": true
+  },
+  "verify.notConfirmed": {
+    "text": "No confirmado por ninguna institución",
+    "needsReview": true
+  },
+  "verify.empty": {
+    "text": "Todavía no hay nada que verificar.",
+    "needsReview": true
+  },
+  "verify.recordId": {
+    "text": "N.º de documento",
+    "needsReview": true
+  },
+  "verify.claims": {
+    "text": "Lo que el documento afirma. No confíes en él.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diploma",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Récord de notas",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Acta de nacimiento",
+    "needsReview": true
+  },
+  "subject.title": {
+    "text": "Título",
+    "needsReview": true
+  },
+  "subject.year": {
+    "text": "Año",
+    "needsReview": true
+  },
+  "subject.level": {
+    "text": "Programa",
+    "needsReview": true
+  },
+  "subject.years": {
+    "text": "Años",
+    "needsReview": true
+  },
+  "subject.place": {
+    "text": "Lugar de nacimiento",
+    "needsReview": true
+  },
+  "subject.mother": {
+    "text": "Madre",
+    "needsReview": true
+  },
+  "subject.father": {
+    "text": "Padre",
+    "needsReview": true
+  },
+  "registry.loading": {
+    "text": "Cargando el registro…",
+    "needsReview": true
+  },
+  "registry.offline": {
+    "text": "No se pudo conectar con el registro. Usando la copia guardada en este dispositivo.",
+    "needsReview": true
+  },
+  "registry.none": {
+    "text": "Todavía no hay copia del registro en este dispositivo. Conéctate una vez para verificar documentos.",
+    "needsReview": true
+  },
+  "registry.title": {
+    "text": "Registro público",
+    "needsReview": true
+  },
+  "registry.lead": {
+    "text": "Cada clave de escuela y de registro civil, y cada documento revocado, está en un libro donde solo se puede agregar. Cada entrada se encadena a la anterior y la firma el operador, así que quien guarde una copia más antigua detecta si se reescribe la historia.",
+    "needsReview": true
+  },
+  "registry.head": {
+    "text": "Cabeza actual",
+    "needsReview": true
+  },
+  "registry.operator": {
+    "text": "Clave del operador (incluida en la app)",
+    "needsReview": true
+  },
+  "registry.verified": {
+    "text": "Este dispositivo repasó las {n} entradas. Cada enlace y cada firma son correctos.",
+    "needsReview": true
+  },
+  "registry.failed": {
+    "text": "El libro no se verifica: {detail}",
+    "needsReview": true
+  },
+  "registry.issuers": {
+    "text": "Instituciones",
+    "needsReview": true
+  },
+  "registry.entries": {
+    "text": "Entradas del libro",
+    "needsReview": true
+  },
+  "registry.revoked": {
+    "text": "Documentos revocados",
+    "needsReview": true
+  },
+  "registry.keyActive": {
+    "text": "activa",
+    "needsReview": true
+  },
+  "registry.keyRetired": {
+    "text": "retirada el {date}",
+    "needsReview": true
+  },
+  "registry.keyCompromised": {
+    "text": "reportada como robada",
+    "needsReview": true
+  },
+  "registry.kind.SCHOOL": {
+    "text": "Escuela",
+    "needsReview": true
+  },
+  "registry.kind.CIVIL_REGISTRY": {
+    "text": "Registro civil",
+    "needsReview": true
+  },
+  "registry.validFrom": {
+    "text": "válida desde el {date}",
+    "needsReview": true
+  },
+  "wallet.title": {
+    "text": "Mi billetera",
+    "needsReview": true
+  },
+  "wallet.lead": {
+    "text": "Tus documentos y fotos de identificación, cifrados en este dispositivo antes de guardar nada. No podemos abrir tu billetera ni restablecer tu frase secreta.",
+    "needsReview": true
+  },
+  "wallet.new": {
+    "text": "Billetera nueva",
+    "needsReview": true
+  },
+  "wallet.existing": {
+    "text": "Ya tengo una billetera",
+    "needsReview": true
+  },
+  "wallet.create": {
+    "text": "Crear mi billetera",
+    "needsReview": true
+  },
+  "wallet.unlock": {
+    "text": "Abrir mi billetera",
+    "needsReview": true
+  },
+  "wallet.passphrase": {
+    "text": "Frase secreta (al menos 12 caracteres)",
+    "needsReview": true
+  },
+  "wallet.passphraseAgain": {
+    "text": "Repite la frase secreta",
+    "needsReview": true
+  },
+  "wallet.mismatch": {
+    "text": "Las frases secretas no coinciden.",
+    "needsReview": true
+  },
+  "wallet.tooShort": {
+    "text": "Usa al menos 12 caracteres.",
+    "needsReview": true
+  },
+  "wallet.wrong": {
+    "text": "Frase secreta o código de billetera incorrecto.",
+    "needsReview": true
+  },
+  "wallet.notFound": {
+    "text": "No hay ninguna billetera con este código.",
+    "needsReview": true
+  },
+  "wallet.code": {
+    "text": "Código de la billetera",
+    "needsReview": true
+  },
+  "wallet.codeHint": {
+    "text": "Anota este código. Con tu frase secreta abre tu billetera en otro teléfono.",
+    "needsReview": true
+  },
+  "wallet.noRecovery": {
+    "text": "Si olvidas la frase secreta, nadie podrá abrir esta billetera. Ni siquiera nosotros.",
+    "needsReview": true
+  },
+  "wallet.busy": {
+    "text": "Procesando…",
+    "needsReview": true
+  },
+  "wallet.lock": {
+    "text": "Bloquear",
+    "needsReview": true
+  },
+  "wallet.empty": {
+    "text": "Todavía no hay documentos. Agrega uno abajo.",
+    "needsReview": true
+  },
+  "wallet.addDemo": {
+    "text": "Agregar los documentos DEMO de Nadège",
+    "needsReview": true
+  },
+  "wallet.addLink": {
+    "text": "Agregar desde un enlace",
+    "needsReview": true
+  },
+  "wallet.addFile": {
+    "text": "Agregar un archivo de documento",
+    "needsReview": true
+  },
+  "wallet.addPhoto": {
+    "text": "Agregar una foto de identificación",
+    "needsReview": true
+  },
+  "wallet.photoKind": {
+    "text": "¿Qué es esta foto?",
+    "needsReview": true
+  },
+  "wallet.photoPassport": {
+    "text": "Pasaporte",
+    "needsReview": true
+  },
+  "wallet.photoOther": {
+    "text": "Otra identificación",
+    "needsReview": true
+  },
+  "wallet.photoStripped": {
+    "text": "Se quitaron los datos de ubicación y de cámara antes de cifrar.",
+    "needsReview": true
+  },
+  "wallet.saved": {
+    "text": "Guardado. Cifrado aquí y en el servidor.",
+    "needsReview": true
+  },
+  "wallet.savedLocal": {
+    "text": "Guardado en este dispositivo. La copia del servidor se actualizará cuando tengas conexión.",
+    "needsReview": true
+  },
+  "wallet.remove": {
+    "text": "Quitar",
+    "needsReview": true
+  },
+  "wallet.showQr": {
+    "text": "Código QR",
+    "needsReview": true
+  },
+  "wallet.download": {
+    "text": "Descargar archivo",
+    "needsReview": true
+  },
+  "wallet.share": {
+    "text": "Compartir 7 días",
+    "needsReview": true
+  },
+  "wallet.shareReady": {
+    "text": "Enlace para compartir, válido 7 días. La clave está después del # y nunca llega a nuestro servidor.",
+    "needsReview": true
+  },
+  "wallet.copy": {
+    "text": "Copiar",
+    "needsReview": true
+  },
+  "wallet.copied": {
+    "text": "Copiado",
+    "needsReview": true
+  },
+  "wallet.check": {
+    "text": "Verificar",
+    "needsReview": true
+  },
+  "wallet.badRecord": {
+    "text": "Esto no es un documento de Dokiman.",
+    "needsReview": true
+  },
+  "wallet.duplicate": {
+    "text": "Este documento ya está en tu billetera.",
+    "needsReview": true
+  },
+  "wallet.items": {
+    "text": "{n} elementos",
+    "needsReview": true
+  },
+  "share.title": {
+    "text": "Documentos compartidos",
+    "needsReview": true
+  },
+  "share.lead": {
+    "text": "Alguien compartió estos documentos contigo. Se descifraron en este dispositivo y cada uno se verifica abajo.",
+    "needsReview": true
+  },
+  "share.gone": {
+    "text": "Este enlace para compartir venció o fue borrado.",
+    "needsReview": true
+  },
+  "share.badKey": {
+    "text": "El enlace está incompleto: falta la parte después del # o es incorrecta.",
+    "needsReview": true
+  },
+  "issuer.title": {
+    "text": "Escritorio escolar (DEMO)",
+    "needsReview": true
+  },
+  "issuer.lead": {
+    "text": "Firma un documento como institución DEMO. En la vida real, la clave privada de una escuela nunca sale de su computadora: esa es la app Dokiman Desk para Kiro Crew. Aquí las claves DEMO son públicas para que puedas probar.",
+    "needsReview": true
+  },
+  "issuer.as": {
+    "text": "Firmar como",
+    "needsReview": true
+  },
+  "issuer.type": {
+    "text": "Documento",
+    "needsReview": true
+  },
+  "issuer.trust": {
+    "text": "Nivel de confianza",
+    "needsReview": true
+  },
+  "issuer.holderName": {
+    "text": "Nombre del titular (debe contener DEMO)",
+    "needsReview": true
+  },
+  "issuer.born": {
+    "text": "Fecha de nacimiento",
+    "needsReview": true
+  },
+  "issuer.diplomaTitle": {
+    "text": "Título del diploma",
+    "needsReview": true
+  },
+  "issuer.year": {
+    "text": "Año",
+    "needsReview": true
+  },
+  "issuer.level": {
+    "text": "Programa",
+    "needsReview": true
+  },
+  "issuer.fromYear": {
+    "text": "Desde el año",
+    "needsReview": true
+  },
+  "issuer.toYear": {
+    "text": "Hasta el año",
+    "needsReview": true
+  },
+  "issuer.place": {
+    "text": "Lugar de nacimiento",
+    "needsReview": true
+  },
+  "issuer.mother": {
+    "text": "Nombre de la madre",
+    "needsReview": true
+  },
+  "issuer.father": {
+    "text": "Nombre del padre",
+    "needsReview": true
+  },
+  "issuer.evidence": {
+    "text": "¿Qué pruebas que quedan se usaron?",
+    "needsReview": true
+  },
+  "issuer.sign": {
+    "text": "Firmar el documento",
+    "needsReview": true
+  },
+  "issuer.signed": {
+    "text": "Firmado con {key}. Entrega este QR o archivo al titular.",
+    "needsReview": true
+  },
+  "issuer.revoke": {
+    "text": "Revocar este documento",
+    "needsReview": true
+  },
+  "issuer.revoked": {
+    "text": "Revocado. Los verificadores ahora ven Revocado.",
+    "needsReview": true
+  },
+  "issuer.error": {
+    "text": "No se pudo firmar: {msg}",
+    "needsReview": true
+  },
+  "issuer.revokeError": {
+    "text": "No se pudo revocar: {msg}",
+    "needsReview": true
+  },
+  "issuer.demoOnly": {
+    "text": "En este sitio de demostración, los nombres deben contener DEMO.",
+    "needsReview": true
+  },
+  "checklists.title": {
+    "text": "¿Qué necesito?",
+    "needsReview": true
+  },
+  "checklists.lead": {
+    "text": "Requisitos oficiales de trámites comunes, con enlaces a las páginas del gobierno. Las reglas cambian, así que lee siempre la página oficial.",
+    "needsReview": true
+  },
+  "checklists.notLegal": {
+    "text": "Dokiman no da asesoría legal. Habla con un abogado o representante acreditado, nunca con un intermediario que pide dinero para \"arreglar\" papeles.",
+    "needsReview": true
+  },
+  "checklists.have": {
+    "text": "En tu billetera",
+    "needsReview": true
+  },
+  "checklists.missing": {
+    "text": "Aún necesitas",
+    "needsReview": true
+  },
+  "checklists.maybe": {
+    "text": "A veces se pide",
+    "needsReview": true
+  },
+  "checklists.uncertain": {
+    "text": "Reglas inciertas",
+    "needsReview": true
+  },
+  "checklists.official": {
+    "text": "Página oficial",
+    "needsReview": true
+  },
+  "checklists.checked": {
+    "text": "Revisado el {date}",
+    "needsReview": true
+  },
+  "checklists.openWallet": {
+    "text": "Abre tu billetera para ver qué documentos ya tienes.",
+    "needsReview": true
+  },
+  "doc.DIPLOMA": {
+    "text": "Diploma",
+    "needsReview": true
+  },
+  "doc.TRANSCRIPT": {
+    "text": "Récord de notas",
+    "needsReview": true
+  },
+  "doc.BIRTH_CERTIFICATE": {
+    "text": "Acta de nacimiento",
+    "needsReview": true
+  },
+  "doc.PASSPORT": {
+    "text": "Pasaporte",
+    "needsReview": true
+  },
+  "doc.STUDENT_VISA": {
+    "text": "Visa de estudiante",
+    "needsReview": true
+  },
+  "doc.ADMISSION_LETTER": {
+    "text": "Carta de admisión",
+    "needsReview": true
+  },
+  "doc.HEALTH_INSURANCE": {
+    "text": "Seguro médico",
+    "needsReview": true
+  },
+  "doc.PROOF_OF_FUNDS": {
+    "text": "Prueba de solvencia",
+    "needsReview": true
+  },
+  "doc.POLICE_RECORD": {
+    "text": "Certificado de no antecedentes",
+    "needsReview": true
+  },
+  "doc.TRANSLATION": {
+    "text": "Traducción",
+    "needsReview": true
+  },
+  "doc.ATTESTATION_LETTER": {
+    "text": "Carta de atestación provincial",
+    "needsReview": true
+  },
+  "security.title": {
+    "text": "Lo que nuestro servidor puede y no puede ver",
+    "needsReview": true
+  },
+  "security.lead": {
+    "text": "Dokiman está hecho para que perder nuestro servidor, o que alguien lo tome, no exponga tus papeles.",
+    "needsReview": true
+  },
+  "security.can": {
+    "text": "El servidor puede ver",
+    "needsReview": true
+  },
+  "security.can.1": {
+    "text": "Que existe una billetera, su tamaño y cuándo cambia.",
+    "needsReview": true
+  },
+  "security.can.2": {
+    "text": "Tu dirección IP y cuándo se abre un enlace compartido.",
+    "needsReview": true
+  },
+  "security.can.3": {
+    "text": "El registro público y la lista de documentos revocados. Todos pueden verlos.",
+    "needsReview": true
+  },
+  "security.cannot": {
+    "text": "El servidor no puede ver",
+    "needsReview": true
+  },
+  "security.cannot.1": {
+    "text": "Tu frase secreta ni nada de lo que hay en tu billetera.",
+    "needsReview": true
+  },
+  "security.cannot.2": {
+    "text": "Qué documento verificas. La verificación ocurre en tu dispositivo.",
+    "needsReview": true
+  },
+  "security.cannot.3": {
+    "text": "Lo que contiene un enlace compartido. Su clave queda después del # del enlace.",
+    "needsReview": true
+  },
+  "security.limits": {
+    "text": "Límites honestos",
+    "needsReview": true
+  },
+  "security.limits.1": {
+    "text": "Nuestro servidor envía el código de la app, así que confías en ese código. Usamos una política de contenido estricta, sin scripts de terceros ni analíticas.",
+    "needsReview": true
+  },
+  "security.limits.2": {
+    "text": "No hay recuperación de la frase secreta.",
+    "needsReview": true
+  },
+  "security.limits.3": {
+    "text": "Las claves de los emisores de demostración son públicas. Los emisores reales guardan sus claves en su propia máquina.",
+    "needsReview": true
+  },
+  "security.limits.4": {
+    "text": "El operador podría mostrar registros distintos a personas distintas. Compara la huella de la cabeza que aparece en la página del registro para detectarlo.",
+    "needsReview": true
+  },
+  "footer.text": {
+    "text": "Dokiman · Kiroween 2026 · solo datos DEMO · licencia MIT",
+    "needsReview": true
+  },
+  "footer.code": {
+    "text": "Código fuente",
+    "needsReview": true
+  },
+  "common.loading": {
+    "text": "Cargando…",
+    "needsReview": true
+  },
+  "common.close": {
+    "text": "Cerrar",
+    "needsReview": true
+  },
+  "common.error": {
+    "text": "Algo salió mal. Inténtalo de nuevo.",
+    "needsReview": true
+  }
+}

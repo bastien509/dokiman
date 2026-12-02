@@ -10,3 +10,4 @@ export * from "./registry.js";
 export * from "./verify.js";
 export * from "./describe.js";
 export * from "./vault.js";
+export * from "./checklists.js";

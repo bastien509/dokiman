@@ -1,0 +1,934 @@
+{
+  "app.tagline": {
+    "text": "Vos dossiers, à l'abri du feu",
+    "needsReview": true
+  },
+  "nav.home": {
+    "text": "Accueil",
+    "needsReview": true
+  },
+  "nav.verify": {
+    "text": "Vérifier",
+    "needsReview": true
+  },
+  "nav.wallet": {
+    "text": "Portefeuille",
+    "needsReview": true
+  },
+  "nav.issuer": {
+    "text": "Bureau de l'école",
+    "needsReview": true
+  },
+  "nav.registry": {
+    "text": "Registre",
+    "needsReview": true
+  },
+  "nav.checklists": {
+    "text": "De quoi ai-je besoin ?",
+    "needsReview": true
+  },
+  "nav.security": {
+    "text": "Sécurité",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Langue",
+    "needsReview": true
+  },
+  "demo.banner": {
+    "text": "DÉMO : tous les noms, écoles et dossiers ici sont fictifs. Rien sur ce site n'est un document officiel.",
+    "needsReview": true
+  },
+  "review.notice": {
+    "text": "Cette traduction a été rédigée par une IA et attend la relecture d'un locuteur natif.",
+    "needsReview": true
+  },
+  "home.kicker": {
+    "text": "Haïti · dossiers · confiance",
+    "needsReview": true
+  },
+  "home.title": {
+    "text": "Des dossiers qui survivent au feu",
+    "needsReview": true
+  },
+  "home.lead": {
+    "text": "Des gangs ont brûlé et pillé des écoles, des universités et des bibliothèques à Port-au-Prince. Les étudiants ne peuvent plus prouver ce qu'ils ont étudié, et les migrants ne peuvent pas prouver qui ils sont. Dokiman permet à une école de signer un dossier, à l'étudiant de le garder dans un portefeuille que lui seul peut ouvrir, et à n'importe qui de le vérifier en quelques secondes.",
+    "needsReview": true
+  },
+  "home.cta.verify": {
+    "text": "Vérifier un dossier",
+    "needsReview": true
+  },
+  "home.cta.wallet": {
+    "text": "Ouvrir mon portefeuille",
+    "needsReview": true
+  },
+  "home.cta.issuer": {
+    "text": "Essayer le bureau de l'école",
+    "needsReview": true
+  },
+  "home.story.title": {
+    "text": "Voici Nadège (DÉMO)",
+    "needsReview": true
+  },
+  "home.story.text": {
+    "text": "Nadège a terminé ses études d'infirmière en 2024. Cette année-là, les archives de sa faculté ont brûlé. Aujourd'hui, elle veut travailler au Canada. Voici ses dossiers : un délivré par son lycée, un reconstitué par son université à partir des preuves qui restent, un qu'elle a déclaré avec deux témoins, et un ancien qui a été révoqué. Ouvrez-les et voyez ce que voit un vérificateur.",
+    "needsReview": true
+  },
+  "home.facts.title": {
+    "text": "Pourquoi c'est important",
+    "needsReview": true
+  },
+  "home.fact1": {
+    "text": "47 écoles détruites à Port-au-Prince en janvier 2025, après 284 en 2024.",
+    "needsReview": true
+  },
+  "home.fact2": {
+    "text": "Plus de 1 600 écoles fermées à Port-au-Prince et alentour en octobre 2025.",
+    "needsReview": true
+  },
+  "home.fact3": {
+    "text": "La Bibliothèque nationale d'Haïti a été saccagée par des groupes armés en avril 2024.",
+    "needsReview": true
+  },
+  "home.fact.source": {
+    "text": "Source",
+    "needsReview": true
+  },
+  "home.trust.title": {
+    "text": "Trois niveaux de confiance honnêtes",
+    "needsReview": true
+  },
+  "home.how.title": {
+    "text": "Comment ça marche",
+    "needsReview": true
+  },
+  "home.how.1": {
+    "text": "Une école ou un état civil signe le dossier avec sa clé. La clé figure dans un registre public.",
+    "needsReview": true
+  },
+  "home.how.2": {
+    "text": "Le titulaire le garde dans un portefeuille chiffré sur son téléphone. Notre serveur ne stocke que du texte chiffré.",
+    "needsReview": true
+  },
+  "home.how.3": {
+    "text": "Une ambassade, une université ou un employeur scanne le QR et voit Valide, Altéré, Révoqué ou Émetteur inconnu, même hors ligne.",
+    "needsReview": true
+  },
+  "home.noai": {
+    "text": "Aucune IA ne décide quoi que ce soit ici. Chaque verdict vient de signatures que vous pouvez vérifier vous-même.",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "Délivré",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "Reconstitué",
+    "needsReview": true
+  },
+  "trust.DECLARED": {
+    "text": "Déclaré",
+    "needsReview": true
+  },
+  "trust.ISSUED.about": {
+    "text": "Délivré par l'établissement à partir de ses propres registres.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.about": {
+    "text": "Reconstitué à partir des preuves qui restent et confirmé par l'établissement.",
+    "needsReview": true
+  },
+  "trust.DECLARED.about": {
+    "text": "Déclaré par le titulaire avec deux témoins. Aucun établissement ne le confirme.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Reconstitué à partir des preuves qui restent et confirmé par l'établissement. Les archives d'origine ont disparu.",
+    "needsReview": true
+  },
+  "trust.DECLARED.notice": {
+    "text": "Déclaré par le titulaire avec deux témoins. Aucun établissement ne l'a confirmé.",
+    "needsReview": true
+  },
+  "trust.DECLARED.witnessesNotChecked": {
+    "text": "Les témoins n'ont pas été vérifiés. Ouvrez le fichier complet du dossier pour vérifier leurs signatures.",
+    "needsReview": true
+  },
+  "verdict.VALID": {
+    "text": "Valide",
+    "needsReview": true
+  },
+  "verdict.ALTERED": {
+    "text": "Altéré",
+    "needsReview": true
+  },
+  "verdict.REVOKED": {
+    "text": "Révoqué",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER": {
+    "text": "Émetteur inconnu",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE": {
+    "text": "Illisible",
+    "needsReview": true
+  },
+  "verdict.VALID.sub": {
+    "text": "La signature correspond et la clé de signature figure dans le registre public.",
+    "needsReview": true
+  },
+  "verdict.ALTERED.sub": {
+    "text": "Quelque chose a été modifié après la signature. Ne l'acceptez pas.",
+    "needsReview": true
+  },
+  "verdict.REVOKED.sub": {
+    "text": "L'émetteur a annulé ce dossier. Ne l'acceptez pas.",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER.sub": {
+    "text": "La clé de signature ne figure pas dans le registre Dokiman. Considérez le dossier comme non vérifié.",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE.sub": {
+    "text": "Ce n'est pas un dossier Dokiman, ou il est endommagé.",
+    "needsReview": true
+  },
+  "reason.INPUT_FORMAT": {
+    "text": "Le lien ou le texte n'est pas au format Dokiman.",
+    "needsReview": true
+  },
+  "reason.ENVELOPE": {
+    "text": "Le paquet signé est endommagé.",
+    "needsReview": true
+  },
+  "reason.CARD_NOT_CANONICAL": {
+    "text": "Le texte du dossier n'est pas sous sa forme signée.",
+    "needsReview": true
+  },
+  "reason.CARD_SCHEMA": {
+    "text": "Le dossier a des champs manquants ou inattendus.",
+    "needsReview": true
+  },
+  "reason.BODY_FORMAT": {
+    "text": "Le fichier complet du dossier est endommagé.",
+    "needsReview": true
+  },
+  "reason.BODY_SCHEMA": {
+    "text": "Le fichier complet a des champs manquants ou inattendus.",
+    "needsReview": true
+  },
+  "reason.SIGNATURE": {
+    "text": "La signature ne correspond pas au dossier.",
+    "needsReview": true
+  },
+  "reason.KEY_ID_MISMATCH": {
+    "text": "La clé nommée dans le dossier n'est pas celle qui l'a signé.",
+    "needsReview": true
+  },
+  "reason.BODY_WITHOUT_DIGEST": {
+    "text": "Un dossier complet a été fourni, mais la carte n'en lie aucun.",
+    "needsReview": true
+  },
+  "reason.BODY_DIGEST": {
+    "text": "Le dossier complet (notes, preuves ou témoins) a été modifié.",
+    "needsReview": true
+  },
+  "reason.BODY_RULES": {
+    "text": "Le dossier complet ne correspond pas à ce niveau de confiance.",
+    "needsReview": true
+  },
+  "reason.WITNESS_SIGNATURE": {
+    "text": "La signature d'un témoin ne correspond pas.",
+    "needsReview": true
+  },
+  "reason.ISSUER_NOT_FOUND": {
+    "text": "Cet établissement ne figure pas dans le registre.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_FOUND": {
+    "text": "Cette clé de signature ne figure pas dans le registre.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_ACTIVE": {
+    "text": "La clé n'était pas active à la date du dossier.",
+    "needsReview": true
+  },
+  "reason.RECORD_REVOKED": {
+    "text": "L'émetteur a révoqué ce dossier.",
+    "needsReview": true
+  },
+  "reason.KEY_COMPROMISED": {
+    "text": "L'émetteur a déclaré cette clé volée : tous ses dossiers sont révoqués.",
+    "needsReview": true
+  },
+  "verify.title": {
+    "text": "Vérifier un dossier",
+    "needsReview": true
+  },
+  "verify.lead": {
+    "text": "Scannez le QR avec l'appareil photo de votre téléphone, collez le lien ou ouvrez le fichier du dossier. La vérification se fait sur cet appareil. Le dossier n'est jamais envoyé à notre serveur.",
+    "needsReview": true
+  },
+  "verify.paste": {
+    "text": "Collez un lien Dokiman",
+    "needsReview": true
+  },
+  "verify.check": {
+    "text": "Vérifier",
+    "needsReview": true
+  },
+  "verify.openFile": {
+    "text": "Ouvrir un fichier de dossier",
+    "needsReview": true
+  },
+  "verify.scan": {
+    "text": "Scanner avec la caméra",
+    "needsReview": true
+  },
+  "verify.scanStop": {
+    "text": "Arrêter la caméra",
+    "needsReview": true
+  },
+  "verify.scanUnsupported": {
+    "text": "Ce navigateur ne sait pas scanner. Utilisez l'appareil photo du téléphone, ou collez le lien.",
+    "needsReview": true
+  },
+  "verify.cameraDenied": {
+    "text": "La caméra n'est pas disponible. Collez plutôt le lien.",
+    "needsReview": true
+  },
+  "verify.offlineSnapshot": {
+    "text": "Vérifié hors ligne, avec le registre enregistré sur cet appareil.",
+    "needsReview": true
+  },
+  "verify.online": {
+    "text": "Vérifié avec le registre en ligne.",
+    "needsReview": true
+  },
+  "verify.snapshot": {
+    "text": "Registre au {time}",
+    "needsReview": true
+  },
+  "verify.holder": {
+    "text": "Titulaire",
+    "needsReview": true
+  },
+  "verify.born": {
+    "text": "Né(e) le",
+    "needsReview": true
+  },
+  "verify.issuer": {
+    "text": "Émetteur",
+    "needsReview": true
+  },
+  "verify.declaredAt": {
+    "text": "Établissement déclaré",
+    "needsReview": true
+  },
+  "verify.issued": {
+    "text": "Signé le",
+    "needsReview": true
+  },
+  "verify.type": {
+    "text": "Document",
+    "needsReview": true
+  },
+  "verify.evidence": {
+    "text": "Preuves utilisées",
+    "needsReview": true
+  },
+  "verify.witnesses": {
+    "text": "Témoins",
+    "needsReview": true
+  },
+  "verify.lines": {
+    "text": "Notes",
+    "needsReview": true
+  },
+  "verify.bodyChecked": {
+    "text": "Dossier complet vérifié : notes, preuves et témoins correspondent à la carte signée.",
+    "needsReview": true
+  },
+  "verify.bodyNotChecked": {
+    "text": "Seule la carte du QR a été vérifiée. Les notes et preuves sont dans le fichier complet.",
+    "needsReview": true
+  },
+  "verify.tamper": {
+    "text": "Modifier un octet",
+    "needsReview": true
+  },
+  "verify.tamperHint": {
+    "text": "Démo : changez un caractère du dossier signé, puis vérifiez à nouveau.",
+    "needsReview": true
+  },
+  "verify.tampered": {
+    "text": "Un caractère a été changé : {from} → {to}",
+    "needsReview": true
+  },
+  "verify.another": {
+    "text": "Vérifier un autre dossier",
+    "needsReview": true
+  },
+  "verify.confirmed": {
+    "text": "Confirmé par l'établissement",
+    "needsReview": true
+  },
+  "verify.notConfirmed": {
+    "text": "Confirmé par aucun établissement",
+    "needsReview": true
+  },
+  "verify.empty": {
+    "text": "Rien à vérifier pour l'instant.",
+    "needsReview": true
+  },
+  "verify.recordId": {
+    "text": "N° du dossier",
+    "needsReview": true
+  },
+  "verify.claims": {
+    "text": "Ce que le dossier prétend. Ne vous y fiez pas.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diplôme",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Relevé de notes",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Acte de naissance",
+    "needsReview": true
+  },
+  "subject.title": {
+    "text": "Intitulé",
+    "needsReview": true
+  },
+  "subject.year": {
+    "text": "Année",
+    "needsReview": true
+  },
+  "subject.level": {
+    "text": "Programme",
+    "needsReview": true
+  },
+  "subject.years": {
+    "text": "Années",
+    "needsReview": true
+  },
+  "subject.place": {
+    "text": "Lieu de naissance",
+    "needsReview": true
+  },
+  "subject.mother": {
+    "text": "Mère",
+    "needsReview": true
+  },
+  "subject.father": {
+    "text": "Père",
+    "needsReview": true
+  },
+  "registry.loading": {
+    "text": "Chargement du registre…",
+    "needsReview": true
+  },
+  "registry.offline": {
+    "text": "Registre injoignable. Utilisation de la copie enregistrée sur cet appareil.",
+    "needsReview": true
+  },
+  "registry.none": {
+    "text": "Aucune copie du registre sur cet appareil. Connectez-vous une fois pour vérifier des dossiers.",
+    "needsReview": true
+  },
+  "registry.title": {
+    "text": "Registre public",
+    "needsReview": true
+  },
+  "registry.lead": {
+    "text": "Chaque clé d'école et d'état civil, et chaque dossier révoqué, se trouve dans un journal où l'on ne peut qu'ajouter. Chaque entrée est chaînée à la précédente et signée par l'opérateur : une histoire réécrite est détectée par quiconque a gardé une copie plus ancienne.",
+    "needsReview": true
+  },
+  "registry.head": {
+    "text": "Tête actuelle",
+    "needsReview": true
+  },
+  "registry.operator": {
+    "text": "Clé de l'opérateur (intégrée à l'application)",
+    "needsReview": true
+  },
+  "registry.verified": {
+    "text": "Cet appareil a rejoué les {n} entrées. Chaque maillon et chaque signature sont corrects.",
+    "needsReview": true
+  },
+  "registry.failed": {
+    "text": "Le journal ne se vérifie pas : {detail}",
+    "needsReview": true
+  },
+  "registry.issuers": {
+    "text": "Établissements",
+    "needsReview": true
+  },
+  "registry.entries": {
+    "text": "Entrées du journal",
+    "needsReview": true
+  },
+  "registry.revoked": {
+    "text": "Dossiers révoqués",
+    "needsReview": true
+  },
+  "registry.keyActive": {
+    "text": "active",
+    "needsReview": true
+  },
+  "registry.keyRetired": {
+    "text": "retirée le {date}",
+    "needsReview": true
+  },
+  "registry.keyCompromised": {
+    "text": "déclarée volée",
+    "needsReview": true
+  },
+  "registry.kind.SCHOOL": {
+    "text": "École",
+    "needsReview": true
+  },
+  "registry.kind.CIVIL_REGISTRY": {
+    "text": "État civil",
+    "needsReview": true
+  },
+  "registry.validFrom": {
+    "text": "valable depuis le {date}",
+    "needsReview": true
+  },
+  "wallet.title": {
+    "text": "Mon portefeuille",
+    "needsReview": true
+  },
+  "wallet.lead": {
+    "text": "Vos dossiers et photos de pièces d'identité, chiffrés sur cet appareil avant tout enregistrement. Nous ne pouvons pas ouvrir votre portefeuille ni réinitialiser votre phrase secrète.",
+    "needsReview": true
+  },
+  "wallet.new": {
+    "text": "Nouveau portefeuille",
+    "needsReview": true
+  },
+  "wallet.existing": {
+    "text": "J'ai déjà un portefeuille",
+    "needsReview": true
+  },
+  "wallet.create": {
+    "text": "Créer mon portefeuille",
+    "needsReview": true
+  },
+  "wallet.unlock": {
+    "text": "Ouvrir mon portefeuille",
+    "needsReview": true
+  },
+  "wallet.passphrase": {
+    "text": "Phrase secrète (au moins 12 caractères)",
+    "needsReview": true
+  },
+  "wallet.passphraseAgain": {
+    "text": "Répétez la phrase secrète",
+    "needsReview": true
+  },
+  "wallet.mismatch": {
+    "text": "Les phrases secrètes ne correspondent pas.",
+    "needsReview": true
+  },
+  "wallet.tooShort": {
+    "text": "Utilisez au moins 12 caractères.",
+    "needsReview": true
+  },
+  "wallet.wrong": {
+    "text": "Phrase secrète ou code du portefeuille incorrect.",
+    "needsReview": true
+  },
+  "wallet.notFound": {
+    "text": "Aucun portefeuille avec ce code.",
+    "needsReview": true
+  },
+  "wallet.code": {
+    "text": "Code du portefeuille",
+    "needsReview": true
+  },
+  "wallet.codeHint": {
+    "text": "Notez ce code. Avec votre phrase secrète, il ouvre votre portefeuille sur un autre téléphone.",
+    "needsReview": true
+  },
+  "wallet.noRecovery": {
+    "text": "Si vous oubliez la phrase secrète, personne ne pourra ouvrir ce portefeuille. Pas même nous.",
+    "needsReview": true
+  },
+  "wallet.busy": {
+    "text": "En cours…",
+    "needsReview": true
+  },
+  "wallet.lock": {
+    "text": "Verrouiller",
+    "needsReview": true
+  },
+  "wallet.empty": {
+    "text": "Aucun dossier pour l'instant. Ajoutez-en un ci-dessous.",
+    "needsReview": true
+  },
+  "wallet.addDemo": {
+    "text": "Ajouter les dossiers DÉMO de Nadège",
+    "needsReview": true
+  },
+  "wallet.addLink": {
+    "text": "Ajouter depuis un lien",
+    "needsReview": true
+  },
+  "wallet.addFile": {
+    "text": "Ajouter un fichier de dossier",
+    "needsReview": true
+  },
+  "wallet.addPhoto": {
+    "text": "Ajouter une photo de pièce d'identité",
+    "needsReview": true
+  },
+  "wallet.photoKind": {
+    "text": "Qu'est-ce que cette photo ?",
+    "needsReview": true
+  },
+  "wallet.photoPassport": {
+    "text": "Passeport",
+    "needsReview": true
+  },
+  "wallet.photoOther": {
+    "text": "Autre pièce d'identité",
+    "needsReview": true
+  },
+  "wallet.photoStripped": {
+    "text": "Les données de lieu et d'appareil ont été retirées avant le chiffrement.",
+    "needsReview": true
+  },
+  "wallet.saved": {
+    "text": "Enregistré. Chiffré ici et sur le serveur.",
+    "needsReview": true
+  },
+  "wallet.savedLocal": {
+    "text": "Enregistré sur cet appareil. La copie du serveur se mettra à jour quand vous serez en ligne.",
+    "needsReview": true
+  },
+  "wallet.remove": {
+    "text": "Retirer",
+    "needsReview": true
+  },
+  "wallet.showQr": {
+    "text": "Code QR",
+    "needsReview": true
+  },
+  "wallet.download": {
+    "text": "Télécharger le fichier",
+    "needsReview": true
+  },
+  "wallet.share": {
+    "text": "Partager 7 jours",
+    "needsReview": true
+  },
+  "wallet.shareReady": {
+    "text": "Lien de partage, valable 7 jours. La clé est après le # et n'atteint jamais notre serveur.",
+    "needsReview": true
+  },
+  "wallet.copy": {
+    "text": "Copier",
+    "needsReview": true
+  },
+  "wallet.copied": {
+    "text": "Copié",
+    "needsReview": true
+  },
+  "wallet.check": {
+    "text": "Vérifier",
+    "needsReview": true
+  },
+  "wallet.badRecord": {
+    "text": "Ce n'est pas un dossier Dokiman.",
+    "needsReview": true
+  },
+  "wallet.duplicate": {
+    "text": "Ce dossier est déjà dans votre portefeuille.",
+    "needsReview": true
+  },
+  "wallet.items": {
+    "text": "{n} éléments",
+    "needsReview": true
+  },
+  "share.title": {
+    "text": "Dossiers partagés",
+    "needsReview": true
+  },
+  "share.lead": {
+    "text": "Quelqu'un a partagé ces dossiers avec vous. Ils ont été déchiffrés sur cet appareil et chacun est vérifié ci-dessous.",
+    "needsReview": true
+  },
+  "share.gone": {
+    "text": "Ce lien de partage a expiré ou a été supprimé.",
+    "needsReview": true
+  },
+  "share.badKey": {
+    "text": "Le lien est incomplet : la partie après # manque ou est fausse.",
+    "needsReview": true
+  },
+  "issuer.title": {
+    "text": "Bureau de l'école (DÉMO)",
+    "needsReview": true
+  },
+  "issuer.lead": {
+    "text": "Signez un dossier en tant qu'établissement DÉMO. En vrai, la clé privée d'une école ne quitte jamais son ordinateur : c'est l'application Dokiman Desk pour Kiro Crew. Ici, les clés DÉMO sont publiques pour que vous puissiez essayer.",
+    "needsReview": true
+  },
+  "issuer.as": {
+    "text": "Signer en tant que",
+    "needsReview": true
+  },
+  "issuer.type": {
+    "text": "Document",
+    "needsReview": true
+  },
+  "issuer.trust": {
+    "text": "Niveau de confiance",
+    "needsReview": true
+  },
+  "issuer.holderName": {
+    "text": "Nom du titulaire (doit contenir DEMO)",
+    "needsReview": true
+  },
+  "issuer.born": {
+    "text": "Date de naissance",
+    "needsReview": true
+  },
+  "issuer.diplomaTitle": {
+    "text": "Intitulé du diplôme",
+    "needsReview": true
+  },
+  "issuer.year": {
+    "text": "Année",
+    "needsReview": true
+  },
+  "issuer.level": {
+    "text": "Programme",
+    "needsReview": true
+  },
+  "issuer.fromYear": {
+    "text": "De l'année",
+    "needsReview": true
+  },
+  "issuer.toYear": {
+    "text": "À l'année",
+    "needsReview": true
+  },
+  "issuer.place": {
+    "text": "Lieu de naissance",
+    "needsReview": true
+  },
+  "issuer.mother": {
+    "text": "Nom de la mère",
+    "needsReview": true
+  },
+  "issuer.father": {
+    "text": "Nom du père",
+    "needsReview": true
+  },
+  "issuer.evidence": {
+    "text": "Quelles preuves restantes ont été utilisées ?",
+    "needsReview": true
+  },
+  "issuer.sign": {
+    "text": "Signer le dossier",
+    "needsReview": true
+  },
+  "issuer.signed": {
+    "text": "Signé avec {key}. Donnez ce QR ou ce fichier au titulaire.",
+    "needsReview": true
+  },
+  "issuer.revoke": {
+    "text": "Révoquer ce dossier",
+    "needsReview": true
+  },
+  "issuer.revoked": {
+    "text": "Révoqué. Les vérificateurs voient maintenant Révoqué.",
+    "needsReview": true
+  },
+  "issuer.error": {
+    "text": "Impossible de signer : {msg}",
+    "needsReview": true
+  },
+  "issuer.revokeError": {
+    "text": "Impossible de révoquer : {msg}",
+    "needsReview": true
+  },
+  "issuer.demoOnly": {
+    "text": "Sur ce site de démo, les noms doivent contenir DEMO.",
+    "needsReview": true
+  },
+  "checklists.title": {
+    "text": "De quoi ai-je besoin ?",
+    "needsReview": true
+  },
+  "checklists.lead": {
+    "text": "Les exigences officielles des démarches courantes, avec les liens vers les pages gouvernementales. Les règles changent : lisez toujours la page officielle.",
+    "needsReview": true
+  },
+  "checklists.notLegal": {
+    "text": "Dokiman ne donne aucun conseil juridique. Parlez à un avocat ou un représentant accrédité, jamais à un intermédiaire qui demande de l'argent pour « arranger » des papiers.",
+    "needsReview": true
+  },
+  "checklists.have": {
+    "text": "Dans votre portefeuille",
+    "needsReview": true
+  },
+  "checklists.missing": {
+    "text": "Encore nécessaire",
+    "needsReview": true
+  },
+  "checklists.maybe": {
+    "text": "Parfois nécessaire",
+    "needsReview": true
+  },
+  "checklists.uncertain": {
+    "text": "Règles incertaines",
+    "needsReview": true
+  },
+  "checklists.official": {
+    "text": "Page officielle",
+    "needsReview": true
+  },
+  "checklists.checked": {
+    "text": "Vérifié le {date}",
+    "needsReview": true
+  },
+  "checklists.openWallet": {
+    "text": "Ouvrez votre portefeuille pour voir les documents que vous avez déjà.",
+    "needsReview": true
+  },
+  "doc.DIPLOMA": {
+    "text": "Diplôme",
+    "needsReview": true
+  },
+  "doc.TRANSCRIPT": {
+    "text": "Relevé de notes",
+    "needsReview": true
+  },
+  "doc.BIRTH_CERTIFICATE": {
+    "text": "Acte de naissance",
+    "needsReview": true
+  },
+  "doc.PASSPORT": {
+    "text": "Passeport",
+    "needsReview": true
+  },
+  "doc.STUDENT_VISA": {
+    "text": "Visa d'étudiant",
+    "needsReview": true
+  },
+  "doc.ADMISSION_LETTER": {
+    "text": "Lettre d'admission",
+    "needsReview": true
+  },
+  "doc.HEALTH_INSURANCE": {
+    "text": "Assurance maladie",
+    "needsReview": true
+  },
+  "doc.PROOF_OF_FUNDS": {
+    "text": "Preuve de ressources",
+    "needsReview": true
+  },
+  "doc.POLICE_RECORD": {
+    "text": "Casier judiciaire",
+    "needsReview": true
+  },
+  "doc.TRANSLATION": {
+    "text": "Traduction",
+    "needsReview": true
+  },
+  "doc.ATTESTATION_LETTER": {
+    "text": "Lettre d'attestation provinciale",
+    "needsReview": true
+  },
+  "security.title": {
+    "text": "Ce que notre serveur peut voir, et ne peut pas voir",
+    "needsReview": true
+  },
+  "security.lead": {
+    "text": "Dokiman est conçu pour que la perte de notre serveur, ou sa prise de contrôle, n'expose pas vos papiers.",
+    "needsReview": true
+  },
+  "security.can": {
+    "text": "Le serveur peut voir",
+    "needsReview": true
+  },
+  "security.can.1": {
+    "text": "Qu'un portefeuille existe, sa taille et quand il change.",
+    "needsReview": true
+  },
+  "security.can.2": {
+    "text": "Votre adresse IP, et quand un lien de partage est ouvert.",
+    "needsReview": true
+  },
+  "security.can.3": {
+    "text": "Le registre public et la liste des dossiers révoqués. Tout le monde le peut.",
+    "needsReview": true
+  },
+  "security.cannot": {
+    "text": "Le serveur ne peut pas voir",
+    "needsReview": true
+  },
+  "security.cannot.1": {
+    "text": "Votre phrase secrète, ni rien de ce qui est dans votre portefeuille.",
+    "needsReview": true
+  },
+  "security.cannot.2": {
+    "text": "Quel dossier vous vérifiez. La vérification se fait sur votre appareil.",
+    "needsReview": true
+  },
+  "security.cannot.3": {
+    "text": "Ce que contient un lien de partage. Sa clé reste après le # du lien.",
+    "needsReview": true
+  },
+  "security.limits": {
+    "text": "Limites honnêtes",
+    "needsReview": true
+  },
+  "security.limits.1": {
+    "text": "Notre serveur envoie le code de l'application : vous faites confiance à ce code. Nous utilisons une politique de contenu stricte, sans script tiers ni statistiques.",
+    "needsReview": true
+  },
+  "security.limits.2": {
+    "text": "Il n'y a pas de récupération de phrase secrète.",
+    "needsReview": true
+  },
+  "security.limits.3": {
+    "text": "Les clés des émetteurs de démo sont publiques. Les vrais émetteurs gardent leurs clés sur leur propre machine.",
+    "needsReview": true
+  },
+  "security.limits.4": {
+    "text": "L'opérateur pourrait montrer des registres différents à différentes personnes. Comparez l'empreinte de tête affichée sur la page du registre pour le détecter.",
+    "needsReview": true
+  },
+  "footer.text": {
+    "text": "Dokiman · Kiroween 2026 · données DÉMO uniquement · licence MIT",
+    "needsReview": true
+  },
+  "footer.code": {
+    "text": "Code source",
+    "needsReview": true
+  },
+  "common.loading": {
+    "text": "Chargement…",
+    "needsReview": true
+  },
+  "common.close": {
+    "text": "Fermer",
+    "needsReview": true
+  },
+  "common.error": {
+    "text": "Un problème est survenu. Réessayez.",
+    "needsReview": true
+  }
+}

@@ -132,3 +132,24 @@ Claude Code was building `apps/web`, the demo seed and the UI at the same time. 
 **Open**
 - The owner needs to trust and enable `dokiman-desk` in the dashboard's App Store, then do one signing run in the real page; I'll record it. To remove it: `kirocrew app uninstall dokiman-desk`.
 - T3.4: offline queue and sending revocations to the API (DSK-5).
+
+## 2026-12-02 (about 18:40 to 19:20 UTC): website, API, demo data, deploy (Claude Code, not a Kiro surface)
+The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's spec and style, while Kiro built `crew-app/` in parallel. Nothing below is a Kiro feature; no Kiro hook fired for these files, because they were written outside Kiro.
+
+**Done**
+- `apps/web` (T3.1, T4.1 to T4.9): Hono API (public logs with signed heads, issuer-signed revocations countersigned by the operator, ciphertext-only vault with an auth-key hash, expiring share links, CSP and security headers, same-origin and JSON-only writes, per-IP rate limit, size caps) and a React SPA in the founder's "A · Archive paper" design: home with Nadège's DEMO story, verifier (paste, file, camera via BarcodeDetector, "Tamper one byte"), wallet (create/unlock, records, ID photos re-encoded to drop EXIF, QR, file, share link with the key in the fragment), school desk (signs in the browser with the public DEMO key, revokes), registry viewer (replays and verifies the logs on the device against the operator key built into the bundle), checklists, security page, PWA shell.
+- Every verdict sentence comes from `describeResult()` keys. One honesty fix found on screen: an ALTERED record first still showed "confirmed by the institution" from its trust notice. Now only VALID or REVOKED records show trust notices, evidence and grades; anything else shows "What this record claims. Do not trust it." with a struck-through stamp.
+- i18n: 233 keys in en, ht, fr, es; non-English drafted by Claude Code, every string `needsReview: true`.
+- T2.11: `packages/core/src/checklists.ts` and `test/checklists/allowlist.test.ts` (the file Kiro's checklist hook runs), with the five countries in `data/checklists/` from `docs/research.md`.
+- T3.2: DEMO cast in `apps/web/src/lib/demo.ts`, seeding in `apps/web/server/seed.ts` (3 DEMO institutions, 4 keys, one KEY_ROTATE signed by the old key, one SUPERSEDED revocation). Showcase records are protected from public revocation so the demo keeps working.
+- T5.1: DNS, nginx + Let's Encrypt, PM2 `dokiman` on 127.0.0.1:4095. Live at https://dokiman.amah.ai. Steps in `deploy/README.md`.
+
+**Tests**
+- `apps/web`: 14 passed (Nadège's 4 records give VALID, VALID+body, VALID+witnesses, REVOKED against the seeded API; revocation refusals: protected record 403, bad signature 400, retired key 403, other issuer's key 403, duplicate 409; cross-origin 403; vault 401/409; share expiry and delete token; CSP without `unsafe`; i18n parity).
+- `packages/core` checklists: 9 passed.
+- Live site checked with headless Chrome (`scripts/screenshots.mjs`): every page, tamper, phone in Kreyòl. Not yet: a real phone, axe-core, airplane mode.
+
+**What went wrong**
+- A heredoc with French apostrophes broke the shell; the checklist files were written with the editor instead.
+- The first build failed type-checking on a `Uint8Array<ArrayBufferLike>` passed to WebCrypto; copied into a fresh `Uint8Array`.
+- The Windows PC locked for a while during the session, so recordings from that window show the lock screen.

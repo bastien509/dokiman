@@ -1,0 +1,934 @@
+{
+  "app.tagline": {
+    "text": "Dokiman ou yo, an sekirite lwen dife a",
+    "needsReview": true
+  },
+  "nav.home": {
+    "text": "Akèy",
+    "needsReview": true
+  },
+  "nav.verify": {
+    "text": "Verifye",
+    "needsReview": true
+  },
+  "nav.wallet": {
+    "text": "Bous mwen",
+    "needsReview": true
+  },
+  "nav.issuer": {
+    "text": "Biwo lekòl",
+    "needsReview": true
+  },
+  "nav.registry": {
+    "text": "Rejis",
+    "needsReview": true
+  },
+  "nav.checklists": {
+    "text": "Kisa m bezwen?",
+    "needsReview": true
+  },
+  "nav.security": {
+    "text": "Sekirite",
+    "needsReview": true
+  },
+  "lang.label": {
+    "text": "Lang",
+    "needsReview": true
+  },
+  "demo.banner": {
+    "text": "DEMO: tout non, lekòl ak dokiman isit la se envante yo ye. Anyen sou sit sa a pa yon dokiman ofisyèl.",
+    "needsReview": true
+  },
+  "review.notice": {
+    "text": "Se yon IA ki ekri tradiksyon sa a. L ap tann yon moun ki pale lang lan revize l.",
+    "needsReview": true
+  },
+  "home.kicker": {
+    "text": "Ayiti · dokiman · konfyans",
+    "needsReview": true
+  },
+  "home.title": {
+    "text": "Dokiman ki chape anba dife",
+    "needsReview": true
+  },
+  "home.lead": {
+    "text": "Gang yo boule epi piye lekòl, inivèsite ak bibliyotèk nan Pòtoprens. Etidyan pa ka pwouve sa yo te etidye, epi moun k ap emigre pa ka pwouve kiyès yo ye. Dokiman pèmèt yon lekòl siyen yon dosye, pèmèt etidyan an kenbe l nan yon bous se li sèl ki ka louvri, epi pèmèt nenpòt moun verifye l nan kèk segonn.",
+    "needsReview": true
+  },
+  "home.cta.verify": {
+    "text": "Verifye yon dosye",
+    "needsReview": true
+  },
+  "home.cta.wallet": {
+    "text": "Louvri bous mwen",
+    "needsReview": true
+  },
+  "home.cta.issuer": {
+    "text": "Eseye biwo lekòl la",
+    "needsReview": true
+  },
+  "home.story.title": {
+    "text": "Men Nadège (DEMO)",
+    "needsReview": true
+  },
+  "home.story.text": {
+    "text": "Nadège fin etidye enfimyè an 2024. Ane sa a, achiv fakilte l la boule. Kounye a li vle travay Kanada. Men dosye l yo: youn lise l bay, youn inivèsite l refè ak prèv ki rete yo, youn li deklare ak de temwen, ak yon ansyen ki te anile. Louvri yo epi gade sa yon verifikatè wè.",
+    "needsReview": true
+  },
+  "home.facts.title": {
+    "text": "Poukisa sa enpòtan",
+    "needsReview": true
+  },
+  "home.fact1": {
+    "text": "47 lekòl detwi nan Pòtoprens an janvye 2025, apre 284 an 2024.",
+    "needsReview": true
+  },
+  "home.fact2": {
+    "text": "Plis pase 1 600 lekòl fèmen nan Pòtoprens ak zòn alantou an oktòb 2025.",
+    "needsReview": true
+  },
+  "home.fact3": {
+    "text": "Gwoup ame te piye Bibliyotèk nasyonal Ayiti an avril 2024.",
+    "needsReview": true
+  },
+  "home.fact.source": {
+    "text": "Sous",
+    "needsReview": true
+  },
+  "home.trust.title": {
+    "text": "Twa nivo konfyans onèt",
+    "needsReview": true
+  },
+  "home.how.title": {
+    "text": "Kijan sa mache",
+    "needsReview": true
+  },
+  "home.how.1": {
+    "text": "Yon lekòl oswa yon biwo leta sivil siyen dosye a ak kle li. Kle a nan yon rejis piblik.",
+    "needsReview": true
+  },
+  "home.how.2": {
+    "text": "Moun nan kenbe l nan yon bous ki ankripte sou telefòn li. Sèvè nou an sere sèlman tèks ankripte.",
+    "needsReview": true
+  },
+  "home.how.3": {
+    "text": "Yon anbasad, yon inivèsite oswa yon patwon eskane QR la epi wè Valab, Modifye, Anile oswa Moun ki bay li pa konnen, menm san entènèt.",
+    "needsReview": true
+  },
+  "home.noai": {
+    "text": "Pa gen okenn IA k ap deside anyen isit la. Chak verdik soti nan siyati ou ka verifye tèt ou.",
+    "needsReview": true
+  },
+  "trust.ISSUED": {
+    "text": "Bay",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED": {
+    "text": "Refè",
+    "needsReview": true
+  },
+  "trust.DECLARED": {
+    "text": "Deklare",
+    "needsReview": true
+  },
+  "trust.ISSUED.about": {
+    "text": "Enstitisyon an bay li apati pwòp rejis li.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.about": {
+    "text": "Refè ak prèv ki rete yo epi enstitisyon an konfime l.",
+    "needsReview": true
+  },
+  "trust.DECLARED.about": {
+    "text": "Moun nan deklare l ak de temwen. Pa gen enstitisyon ki konfime l.",
+    "needsReview": true
+  },
+  "trust.RECONSTRUCTED.notice": {
+    "text": "Refè ak prèv ki rete yo epi enstitisyon an konfime l. Achiv orijinal la pa la ankò.",
+    "needsReview": true
+  },
+  "trust.DECLARED.notice": {
+    "text": "Moun nan deklare l ak de temwen. Okenn enstitisyon pa konfime l.",
+    "needsReview": true
+  },
+  "trust.DECLARED.witnessesNotChecked": {
+    "text": "Yo pa verifye temwen yo. Louvri fichye konplè dosye a pou verifye siyati yo.",
+    "needsReview": true
+  },
+  "verdict.VALID": {
+    "text": "Valab",
+    "needsReview": true
+  },
+  "verdict.ALTERED": {
+    "text": "Modifye",
+    "needsReview": true
+  },
+  "verdict.REVOKED": {
+    "text": "Anile",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER": {
+    "text": "Moun ki bay li pa konnen",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE": {
+    "text": "Pa ka li l",
+    "needsReview": true
+  },
+  "verdict.VALID.sub": {
+    "text": "Siyati a koresponn epi kle ki siyen an nan rejis piblik la.",
+    "needsReview": true
+  },
+  "verdict.ALTERED.sub": {
+    "text": "Yon bagay chanje nan dosye sa a apre yo te siyen l. Pa aksepte l.",
+    "needsReview": true
+  },
+  "verdict.REVOKED.sub": {
+    "text": "Moun ki te bay dosye a anile l. Pa aksepte l.",
+    "needsReview": true
+  },
+  "verdict.UNKNOWN_ISSUER.sub": {
+    "text": "Kle ki siyen an pa nan rejis Dokiman an. Konsidere dosye a pa verifye.",
+    "needsReview": true
+  },
+  "verdict.UNREADABLE.sub": {
+    "text": "Sa a pa yon dosye Dokiman, oswa li domaje.",
+    "needsReview": true
+  },
+  "reason.INPUT_FORMAT": {
+    "text": "Lyen an oswa tèks la pa nan fòma Dokiman.",
+    "needsReview": true
+  },
+  "reason.ENVELOPE": {
+    "text": "Pake siyen an domaje.",
+    "needsReview": true
+  },
+  "reason.CARD_NOT_CANONICAL": {
+    "text": "Tèks dosye a pa nan fòm yo te siyen l la.",
+    "needsReview": true
+  },
+  "reason.CARD_SCHEMA": {
+    "text": "Dosye a manke kèk chan oswa li gen chan ki pa ta dwe la.",
+    "needsReview": true
+  },
+  "reason.BODY_FORMAT": {
+    "text": "Fichye konplè dosye a domaje.",
+    "needsReview": true
+  },
+  "reason.BODY_SCHEMA": {
+    "text": "Fichye konplè a manke kèk chan oswa li gen chan ki pa ta dwe la.",
+    "needsReview": true
+  },
+  "reason.SIGNATURE": {
+    "text": "Siyati a pa koresponn ak dosye a.",
+    "needsReview": true
+  },
+  "reason.KEY_ID_MISMATCH": {
+    "text": "Kle ki nonmen nan dosye a se pa kle ki siyen l la.",
+    "needsReview": true
+  },
+  "reason.BODY_WITHOUT_DIGEST": {
+    "text": "Yo bay yon dosye konplè, men kat la pa mare ak okenn.",
+    "needsReview": true
+  },
+  "reason.BODY_DIGEST": {
+    "text": "Dosye konplè a (nòt, prèv oswa temwen) chanje.",
+    "needsReview": true
+  },
+  "reason.BODY_RULES": {
+    "text": "Dosye konplè a pa mache ak nivo konfyans sa a.",
+    "needsReview": true
+  },
+  "reason.WITNESS_SIGNATURE": {
+    "text": "Siyati yon temwen pa koresponn.",
+    "needsReview": true
+  },
+  "reason.ISSUER_NOT_FOUND": {
+    "text": "Enstitisyon sa a pa nan rejis la.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_FOUND": {
+    "text": "Kle siyati sa a pa nan rejis la.",
+    "needsReview": true
+  },
+  "reason.KEY_NOT_ACTIVE": {
+    "text": "Kle a pa t aktif nan dat dosye a.",
+    "needsReview": true
+  },
+  "reason.RECORD_REVOKED": {
+    "text": "Moun ki te bay dosye a anile l.",
+    "needsReview": true
+  },
+  "reason.KEY_COMPROMISED": {
+    "text": "Enstitisyon an di yo vòlè kle sa a, kidonk tout dosye l yo anile.",
+    "needsReview": true
+  },
+  "verify.title": {
+    "text": "Verifye yon dosye",
+    "needsReview": true
+  },
+  "verify.lead": {
+    "text": "Eskane QR la ak kamera telefòn ou, kole lyen an, oswa louvri fichye dosye a. Verifikasyon an fèt sou aparèy sa a. Dosye a pa janm ale sou sèvè nou an.",
+    "needsReview": true
+  },
+  "verify.paste": {
+    "text": "Kole yon lyen Dokiman",
+    "needsReview": true
+  },
+  "verify.check": {
+    "text": "Verifye",
+    "needsReview": true
+  },
+  "verify.openFile": {
+    "text": "Louvri yon fichye dosye",
+    "needsReview": true
+  },
+  "verify.scan": {
+    "text": "Eskane ak kamera",
+    "needsReview": true
+  },
+  "verify.scanStop": {
+    "text": "Fèmen kamera a",
+    "needsReview": true
+  },
+  "verify.scanUnsupported": {
+    "text": "Navigatè sa a pa ka eskane. Sèvi ak kamera telefòn ou, oswa kole lyen an.",
+    "needsReview": true
+  },
+  "verify.cameraDenied": {
+    "text": "Kamera a pa disponib. Kole lyen an pito.",
+    "needsReview": true
+  },
+  "verify.offlineSnapshot": {
+    "text": "Verifye san entènèt, ak rejis ki sere sou aparèy sa a.",
+    "needsReview": true
+  },
+  "verify.online": {
+    "text": "Verifye ak rejis an liy lan.",
+    "needsReview": true
+  },
+  "verify.snapshot": {
+    "text": "Rejis la jan l te ye {time}",
+    "needsReview": true
+  },
+  "verify.holder": {
+    "text": "Pwopriyetè",
+    "needsReview": true
+  },
+  "verify.born": {
+    "text": "Fèt",
+    "needsReview": true
+  },
+  "verify.issuer": {
+    "text": "Enstitisyon",
+    "needsReview": true
+  },
+  "verify.declaredAt": {
+    "text": "Enstitisyon deklare",
+    "needsReview": true
+  },
+  "verify.issued": {
+    "text": "Siyen",
+    "needsReview": true
+  },
+  "verify.type": {
+    "text": "Dokiman",
+    "needsReview": true
+  },
+  "verify.evidence": {
+    "text": "Prèv yo itilize",
+    "needsReview": true
+  },
+  "verify.witnesses": {
+    "text": "Temwen",
+    "needsReview": true
+  },
+  "verify.lines": {
+    "text": "Nòt",
+    "needsReview": true
+  },
+  "verify.bodyChecked": {
+    "text": "Dosye konplè a verifye: nòt, prèv ak temwen koresponn ak kat siyen an.",
+    "needsReview": true
+  },
+  "verify.bodyNotChecked": {
+    "text": "Se kat QR la sèlman ki verifye. Nòt ak prèv yo nan fichye konplè a.",
+    "needsReview": true
+  },
+  "verify.tamper": {
+    "text": "Chanje yon oktè",
+    "needsReview": true
+  },
+  "verify.tamperHint": {
+    "text": "Demo: chanje yon karaktè nan dosye siyen an, epi verifye l ankò.",
+    "needsReview": true
+  },
+  "verify.tampered": {
+    "text": "Yo chanje yon karaktè: {from} → {to}",
+    "needsReview": true
+  },
+  "verify.another": {
+    "text": "Verifye yon lòt dosye",
+    "needsReview": true
+  },
+  "verify.confirmed": {
+    "text": "Enstitisyon an konfime l",
+    "needsReview": true
+  },
+  "verify.notConfirmed": {
+    "text": "Okenn enstitisyon pa konfime l",
+    "needsReview": true
+  },
+  "verify.empty": {
+    "text": "Pa gen anyen pou verifye pou kounye a.",
+    "needsReview": true
+  },
+  "verify.recordId": {
+    "text": "Nimewo dosye",
+    "needsReview": true
+  },
+  "verify.claims": {
+    "text": "Sa dosye a pretann. Pa fè l konfyans.",
+    "needsReview": true
+  },
+  "type.DIPLOMA": {
+    "text": "Diplòm",
+    "needsReview": true
+  },
+  "type.TRANSCRIPT": {
+    "text": "Relve nòt",
+    "needsReview": true
+  },
+  "type.BIRTH_CERTIFICATE": {
+    "text": "Batistè",
+    "needsReview": true
+  },
+  "subject.title": {
+    "text": "Tit",
+    "needsReview": true
+  },
+  "subject.year": {
+    "text": "Ane",
+    "needsReview": true
+  },
+  "subject.level": {
+    "text": "Pwogram",
+    "needsReview": true
+  },
+  "subject.years": {
+    "text": "Ane yo",
+    "needsReview": true
+  },
+  "subject.place": {
+    "text": "Kote li fèt",
+    "needsReview": true
+  },
+  "subject.mother": {
+    "text": "Manman",
+    "needsReview": true
+  },
+  "subject.father": {
+    "text": "Papa",
+    "needsReview": true
+  },
+  "registry.loading": {
+    "text": "N ap chaje rejis la…",
+    "needsReview": true
+  },
+  "registry.offline": {
+    "text": "Nou pa ka jwenn rejis la. N ap sèvi ak kopi ki sou aparèy sa a.",
+    "needsReview": true
+  },
+  "registry.none": {
+    "text": "Pa gen kopi rejis la sou aparèy sa a ankò. Konekte yon fwa pou verifye dosye.",
+    "needsReview": true
+  },
+  "registry.title": {
+    "text": "Rejis piblik",
+    "needsReview": true
+  },
+  "registry.lead": {
+    "text": "Chak kle lekòl ak leta sivil, ak chak dosye ki anile, nan yon jounal kote ou ka sèlman ajoute. Chak liy mare ak sa ki anvan l epi operatè a siyen l, kidonk nenpòt moun ki kenbe yon ansyen kopi ap wè si yo reekri istwa a.",
+    "needsReview": true
+  },
+  "registry.head": {
+    "text": "Tèt jounal la kounye a",
+    "needsReview": true
+  },
+  "registry.operator": {
+    "text": "Kle operatè a (anndan aplikasyon an)",
+    "needsReview": true
+  },
+  "registry.verified": {
+    "text": "Aparèy sa a rejwe tout {n} liy yo. Chak chèn ak chak siyati bon.",
+    "needsReview": true
+  },
+  "registry.failed": {
+    "text": "Jounal la pa verifye: {detail}",
+    "needsReview": true
+  },
+  "registry.issuers": {
+    "text": "Enstitisyon",
+    "needsReview": true
+  },
+  "registry.entries": {
+    "text": "Liy jounal la",
+    "needsReview": true
+  },
+  "registry.revoked": {
+    "text": "Dosye ki anile",
+    "needsReview": true
+  },
+  "registry.keyActive": {
+    "text": "aktif",
+    "needsReview": true
+  },
+  "registry.keyRetired": {
+    "text": "retire {date}",
+    "needsReview": true
+  },
+  "registry.keyCompromised": {
+    "text": "yo di yo vòlè l",
+    "needsReview": true
+  },
+  "registry.kind.SCHOOL": {
+    "text": "Lekòl",
+    "needsReview": true
+  },
+  "registry.kind.CIVIL_REGISTRY": {
+    "text": "Leta sivil",
+    "needsReview": true
+  },
+  "registry.validFrom": {
+    "text": "valab depi {date}",
+    "needsReview": true
+  },
+  "wallet.title": {
+    "text": "Bous mwen",
+    "needsReview": true
+  },
+  "wallet.lead": {
+    "text": "Dosye ou yo ak foto pyès idantite ou, ankripte sou aparèy sa a anvan nou sere anyen. Nou pa ka louvri bous ou, epi nou pa ka chanje fraz sekrè ou.",
+    "needsReview": true
+  },
+  "wallet.new": {
+    "text": "Nouvo bous",
+    "needsReview": true
+  },
+  "wallet.existing": {
+    "text": "Mwen gen yon bous deja",
+    "needsReview": true
+  },
+  "wallet.create": {
+    "text": "Kreye bous mwen",
+    "needsReview": true
+  },
+  "wallet.unlock": {
+    "text": "Louvri bous mwen",
+    "needsReview": true
+  },
+  "wallet.passphrase": {
+    "text": "Fraz sekrè (omwen 12 karaktè)",
+    "needsReview": true
+  },
+  "wallet.passphraseAgain": {
+    "text": "Tape fraz sekrè a ankò",
+    "needsReview": true
+  },
+  "wallet.mismatch": {
+    "text": "De fraz sekrè yo pa menm.",
+    "needsReview": true
+  },
+  "wallet.tooShort": {
+    "text": "Sèvi ak omwen 12 karaktè.",
+    "needsReview": true
+  },
+  "wallet.wrong": {
+    "text": "Fraz sekrè a oswa kòd bous la pa bon.",
+    "needsReview": true
+  },
+  "wallet.notFound": {
+    "text": "Pa gen bous ak kòd sa a.",
+    "needsReview": true
+  },
+  "wallet.code": {
+    "text": "Kòd bous la",
+    "needsReview": true
+  },
+  "wallet.codeHint": {
+    "text": "Ekri kòd sa a. Avèk fraz sekrè ou, li louvri bous ou sou yon lòt telefòn.",
+    "needsReview": true
+  },
+  "wallet.noRecovery": {
+    "text": "Si ou bliye fraz sekrè a, pèsonn pa ka louvri bous sa a. Menm nou.",
+    "needsReview": true
+  },
+  "wallet.busy": {
+    "text": "N ap travay…",
+    "needsReview": true
+  },
+  "wallet.lock": {
+    "text": "Fèmen",
+    "needsReview": true
+  },
+  "wallet.empty": {
+    "text": "Pa gen dosye ankò. Ajoute youn anba a.",
+    "needsReview": true
+  },
+  "wallet.addDemo": {
+    "text": "Ajoute dosye DEMO Nadège yo",
+    "needsReview": true
+  },
+  "wallet.addLink": {
+    "text": "Ajoute apati yon lyen",
+    "needsReview": true
+  },
+  "wallet.addFile": {
+    "text": "Ajoute yon fichye dosye",
+    "needsReview": true
+  },
+  "wallet.addPhoto": {
+    "text": "Ajoute yon foto pyès idantite",
+    "needsReview": true
+  },
+  "wallet.photoKind": {
+    "text": "Kisa foto sa a ye?",
+    "needsReview": true
+  },
+  "wallet.photoPassport": {
+    "text": "Paspò",
+    "needsReview": true
+  },
+  "wallet.photoOther": {
+    "text": "Lòt pyès idantite",
+    "needsReview": true
+  },
+  "wallet.photoStripped": {
+    "text": "Nou retire done kote ak kamera anvan nou ankripte l.",
+    "needsReview": true
+  },
+  "wallet.saved": {
+    "text": "Sere. Ankripte isit la ak sou sèvè a.",
+    "needsReview": true
+  },
+  "wallet.savedLocal": {
+    "text": "Sere sou aparèy sa a. Kopi sèvè a ap mete ajou lè ou gen entènèt.",
+    "needsReview": true
+  },
+  "wallet.remove": {
+    "text": "Retire",
+    "needsReview": true
+  },
+  "wallet.showQr": {
+    "text": "Kòd QR",
+    "needsReview": true
+  },
+  "wallet.download": {
+    "text": "Telechaje fichye a",
+    "needsReview": true
+  },
+  "wallet.share": {
+    "text": "Pataje pou 7 jou",
+    "needsReview": true
+  },
+  "wallet.shareReady": {
+    "text": "Lyen pataj, valab 7 jou. Kle a apre # la epi li pa janm rive sou sèvè nou an.",
+    "needsReview": true
+  },
+  "wallet.copy": {
+    "text": "Kopye",
+    "needsReview": true
+  },
+  "wallet.copied": {
+    "text": "Kopye",
+    "needsReview": true
+  },
+  "wallet.check": {
+    "text": "Verifye",
+    "needsReview": true
+  },
+  "wallet.badRecord": {
+    "text": "Sa a pa yon dosye Dokiman.",
+    "needsReview": true
+  },
+  "wallet.duplicate": {
+    "text": "Dosye sa a deja nan bous ou.",
+    "needsReview": true
+  },
+  "wallet.items": {
+    "text": "{n} eleman",
+    "needsReview": true
+  },
+  "share.title": {
+    "text": "Dosye yo pataje",
+    "needsReview": true
+  },
+  "share.lead": {
+    "text": "Yon moun pataje dosye sa yo avè w. Yo dekripte sou aparèy sa a epi chak verifye anba a.",
+    "needsReview": true
+  },
+  "share.gone": {
+    "text": "Lyen pataj sa a ekspire oswa yo efase l.",
+    "needsReview": true
+  },
+  "share.badKey": {
+    "text": "Lyen an pa konplè: pati apre # la manke oswa li pa bon.",
+    "needsReview": true
+  },
+  "issuer.title": {
+    "text": "Biwo lekòl (DEMO)",
+    "needsReview": true
+  },
+  "issuer.lead": {
+    "text": "Siyen yon dosye tankou yon enstitisyon DEMO. Nan reyalite, kle prive yon lekòl pa janm kite òdinatè pa l: se aplikasyon Dokiman Desk pou Kiro Crew la. Isit la, kle DEMO yo piblik pou w ka eseye.",
+    "needsReview": true
+  },
+  "issuer.as": {
+    "text": "Siyen kòm",
+    "needsReview": true
+  },
+  "issuer.type": {
+    "text": "Dokiman",
+    "needsReview": true
+  },
+  "issuer.trust": {
+    "text": "Nivo konfyans",
+    "needsReview": true
+  },
+  "issuer.holderName": {
+    "text": "Non pwopriyetè a (fòk li gen DEMO)",
+    "needsReview": true
+  },
+  "issuer.born": {
+    "text": "Dat nesans",
+    "needsReview": true
+  },
+  "issuer.diplomaTitle": {
+    "text": "Tit diplòm nan",
+    "needsReview": true
+  },
+  "issuer.year": {
+    "text": "Ane",
+    "needsReview": true
+  },
+  "issuer.level": {
+    "text": "Pwogram",
+    "needsReview": true
+  },
+  "issuer.fromYear": {
+    "text": "Soti nan ane",
+    "needsReview": true
+  },
+  "issuer.toYear": {
+    "text": "Rive nan ane",
+    "needsReview": true
+  },
+  "issuer.place": {
+    "text": "Kote li fèt",
+    "needsReview": true
+  },
+  "issuer.mother": {
+    "text": "Non manman",
+    "needsReview": true
+  },
+  "issuer.father": {
+    "text": "Non papa",
+    "needsReview": true
+  },
+  "issuer.evidence": {
+    "text": "Ki prèv ki rete yo te itilize?",
+    "needsReview": true
+  },
+  "issuer.sign": {
+    "text": "Siyen dosye a",
+    "needsReview": true
+  },
+  "issuer.signed": {
+    "text": "Siyen ak {key}. Bay pwopriyetè a QR sa a oswa fichye a.",
+    "needsReview": true
+  },
+  "issuer.revoke": {
+    "text": "Anile dosye sa a",
+    "needsReview": true
+  },
+  "issuer.revoked": {
+    "text": "Anile. Verifikatè yo wè Anile kounye a.",
+    "needsReview": true
+  },
+  "issuer.error": {
+    "text": "Nou pa ka siyen: {msg}",
+    "needsReview": true
+  },
+  "issuer.revokeError": {
+    "text": "Nou pa ka anile: {msg}",
+    "needsReview": true
+  },
+  "issuer.demoOnly": {
+    "text": "Sou sit demo sa a, non yo dwe gen DEMO.",
+    "needsReview": true
+  },
+  "checklists.title": {
+    "text": "Kisa m bezwen?",
+    "needsReview": true
+  },
+  "checklists.lead": {
+    "text": "Kondisyon ofisyèl pou demach ki pi souvan, ak lyen pou paj gouvènman yo. Règ yo chanje, kidonk toujou li paj ofisyèl la.",
+    "needsReview": true
+  },
+  "checklists.notLegal": {
+    "text": "Dokiman pa bay konsèy legal. Pale ak yon avoka oswa yon reprezantan akredite, pa janm ak yon entèmedyè k ap mande lajan pou l \"ranje\" papye.",
+    "needsReview": true
+  },
+  "checklists.have": {
+    "text": "Nan bous ou",
+    "needsReview": true
+  },
+  "checklists.missing": {
+    "text": "Toujou bezwen",
+    "needsReview": true
+  },
+  "checklists.maybe": {
+    "text": "Pafwa yo mande l",
+    "needsReview": true
+  },
+  "checklists.uncertain": {
+    "text": "Règ yo pa klè",
+    "needsReview": true
+  },
+  "checklists.official": {
+    "text": "Paj ofisyèl",
+    "needsReview": true
+  },
+  "checklists.checked": {
+    "text": "Verifye {date}",
+    "needsReview": true
+  },
+  "checklists.openWallet": {
+    "text": "Louvri bous ou pou wè ki dokiman ou genyen deja.",
+    "needsReview": true
+  },
+  "doc.DIPLOMA": {
+    "text": "Diplòm",
+    "needsReview": true
+  },
+  "doc.TRANSCRIPT": {
+    "text": "Relve nòt",
+    "needsReview": true
+  },
+  "doc.BIRTH_CERTIFICATE": {
+    "text": "Batistè",
+    "needsReview": true
+  },
+  "doc.PASSPORT": {
+    "text": "Paspò",
+    "needsReview": true
+  },
+  "doc.STUDENT_VISA": {
+    "text": "Viza etidyan",
+    "needsReview": true
+  },
+  "doc.ADMISSION_LETTER": {
+    "text": "Lèt admisyon",
+    "needsReview": true
+  },
+  "doc.HEALTH_INSURANCE": {
+    "text": "Asirans sante",
+    "needsReview": true
+  },
+  "doc.PROOF_OF_FUNDS": {
+    "text": "Prèv lajan",
+    "needsReview": true
+  },
+  "doc.POLICE_RECORD": {
+    "text": "Sètifika polis",
+    "needsReview": true
+  },
+  "doc.TRANSLATION": {
+    "text": "Tradiksyon",
+    "needsReview": true
+  },
+  "doc.ATTESTATION_LETTER": {
+    "text": "Lèt atestasyon pwovens",
+    "needsReview": true
+  },
+  "security.title": {
+    "text": "Sa sèvè nou an ka wè ak sa li pa ka wè",
+    "needsReview": true
+  },
+  "security.lead": {
+    "text": "Nou bati Dokiman pou menm si nou pèdi sèvè a, oswa yon moun pran l, papye ou yo pa parèt.",
+    "needsReview": true
+  },
+  "security.can": {
+    "text": "Sèvè a ka wè",
+    "needsReview": true
+  },
+  "security.can.1": {
+    "text": "Ke yon bous egziste, ki gwosè li, ak ki lè li chanje.",
+    "needsReview": true
+  },
+  "security.can.2": {
+    "text": "Adrès IP ou, ak ki lè yon moun louvri yon lyen pataj.",
+    "needsReview": true
+  },
+  "security.can.3": {
+    "text": "Rejis piblik la ak lis dosye ki anile yo. Tout moun ka wè l.",
+    "needsReview": true
+  },
+  "security.cannot": {
+    "text": "Sèvè a pa ka wè",
+    "needsReview": true
+  },
+  "security.cannot.1": {
+    "text": "Fraz sekrè ou, ni anyen ki nan bous ou.",
+    "needsReview": true
+  },
+  "security.cannot.2": {
+    "text": "Ki dosye w ap verifye. Verifikasyon an fèt sou aparèy ou.",
+    "needsReview": true
+  },
+  "security.cannot.3": {
+    "text": "Sa ki nan yon lyen pataj. Kle li rete apre # la nan lyen an.",
+    "needsReview": true
+  },
+  "security.limits": {
+    "text": "Limit onèt",
+    "needsReview": true
+  },
+  "security.limits.1": {
+    "text": "Se sèvè nou an ki voye kòd aplikasyon an, kidonk ou fè kòd sa a konfyans. Nou sèvi ak yon règ kontni sevè, san script lòt moun ni estatistik.",
+    "needsReview": true
+  },
+  "security.limits.2": {
+    "text": "Pa gen fason pou rekipere fraz sekrè a.",
+    "needsReview": true
+  },
+  "security.limits.3": {
+    "text": "Kle enstitisyon demo yo piblik. Vrè enstitisyon yo kenbe kle yo sou pwòp machin yo.",
+    "needsReview": true
+  },
+  "security.limits.4": {
+    "text": "Operatè a ta ka montre diferan rejis bay diferan moun. Konpare anprent tèt la ki sou paj rejis la pou w detekte sa.",
+    "needsReview": true
+  },
+  "footer.text": {
+    "text": "Dokiman · Kiroween 2026 · done DEMO sèlman · lisans MIT",
+    "needsReview": true
+  },
+  "footer.code": {
+    "text": "Kòd sous",
+    "needsReview": true
+  },
+  "common.loading": {
+    "text": "N ap chaje…",
+    "needsReview": true
+  },
+  "common.close": {
+    "text": "Fèmen",
+    "needsReview": true
+  },
+  "common.error": {
+    "text": "Gen yon pwoblèm. Eseye ankò.",
+    "needsReview": true
+  }
+}

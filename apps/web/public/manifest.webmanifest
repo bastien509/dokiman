@@ -1,0 +1,10 @@
+{
+  "name": "Dokiman",
+  "short_name": "Dokiman",
+  "description": "Verifiable records for Haitians: signed by schools, kept in an encrypted wallet, checked by QR. Demo data is synthetic.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EDE0",
+  "theme_color": "#1B2A44",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

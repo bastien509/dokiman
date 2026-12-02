@@ -1,0 +1,32 @@
+{
+  "country": "BR",
+  "name": { "en": "Brazil", "ht": "Brezil", "fr": "Brésil", "es": "Brasil" },
+  "lastChecked": "2026-12-02",
+  "allowedHosts": ["gov.br", "help.unhcr.org"],
+  "processes": [
+    {
+      "id": "br-humanitarian-family-visa",
+      "title": { "en": "Humanitarian and family-reunion visa for Haitians", "ht": "Viza imanitè ak rejwenn fanmi pou Ayisyen", "fr": "Visa humanitaire et de regroupement familial pour Haïtiens", "es": "Visa humanitaria y de reunión familiar para haitianos" },
+      "officialUrl": "https://www.gov.br/mre/en/contact-us/press-area/press-releases/advancement-in-the-migratory-policy-of-humanitarian-shelter-and-family-reunion-in-favor-of-haitians-and-stateless-people-residing-in-haiti-joint-note-from-the-mre-and-mjsp",
+      "researchRef": "R2.BR.1",
+      "status": "uncertain",
+      "statusNote": { "en": "Rules change often; since December 2025 humanitarian visas depend on community sponsors (UNHCR). Check before acting.", "ht": "Règ yo chanje souvan. Tcheke anvan ou aji.", "fr": "Les règles changent souvent. Vérifiez avant d'agir.", "es": "Las reglas cambian a menudo. Verifique antes de actuar." },
+      "requires": [
+        { "doc": "PASSPORT", "when": "always", "note": "valid travel document" },
+        { "doc": "BIRTH_CERTIFICATE", "when": "depends", "note": "to prove the family link" },
+        { "doc": "POLICE_RECORD", "when": "depends" }
+      ]
+    },
+    {
+      "id": "br-document-regularization",
+      "title": { "en": "Documents for Haitians already in Brazil (UNHCR guide)", "ht": "Dokiman pou Ayisyen ki deja Brezil (gid UNHCR)", "fr": "Documents pour Haïtiens déjà au Brésil (guide du HCR)", "es": "Documentos para haitianos ya en Brasil (guía de ACNUR)" },
+      "officialUrl": "https://help.unhcr.org/brazil/informativos-para/haitian-population/documentation-haitian/",
+      "researchRef": "R2.BR.2",
+      "status": "current",
+      "requires": [
+        { "doc": "PASSPORT", "when": "depends" },
+        { "doc": "BIRTH_CERTIFICATE", "when": "depends" }
+      ]
+    }
+  ]
+}
