@@ -2,7 +2,7 @@
 
 **Records that survive the fire.** A Haitian school or civil registry signs a digital record, the holder keeps it in a wallet encrypted on their phone, and anyone can scan a QR code to check whether it is valid, altered or revoked, and which trust level stands behind it.
 
-**Live demo, no login:** https://dokiman.amah.ai · Kiroween 2026 · Built with **Kiro** (IDE) and **Kiro Crew** · "Dokiman" is Haitian Creole for "document".
+**Live demo, no login:** https://dokiman.amah.ai · Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE) and **Kiro Crew** · "Dokiman" is Haitian Creole for "document".
 
 > **Honesty statement.** Every institution, person, key and record here is synthetic and marked **DEMO**. A *Valid* check means a record is unchanged since it was signed, by a key that the public registry lists for that issuer. It does **not** mean the facts are true or that any government, university or employer recognizes the record. The country checklists are general information with official links, not legal advice. Rules: [`.kiro/steering/honesty.md`](.kiro/steering/honesty.md).
 
@@ -77,6 +77,15 @@ flowchart LR
 - **One core, two languages.** `packages/core` (TypeScript) holds every rule: canonical JSON, the record schemas, trust-level rules, signing, the log, `verify()`, the vault. The desk re-implements only signing in Python and is held to the core by shared test vectors.
 - **The QR is the record.** `https://dokiman.amah.ai/v#<envelope>`: the signed card sits in the URL fragment, which browsers never send to the server, so checking a record tells the server nothing about it.
 - **Rotation keeps old records valid; compromise does not.** A school can rotate its key (signed by the old key); records issued before stay Valid. A key reported stolen revokes everything it signed.
+
+## Why Frankenstein
+
+Dokiman is stitched together from parts that do not usually meet, and each seam is tested:
+
+- **TypeScript and Python sign the same bytes.** The core (`packages/core`, TypeScript) and Dokiman Desk (`crew-app`, Python in Kiro Crew) both read the same [shared test vectors](packages/core/test-vectors/dokiman-v1.json). The desk reproduces every signed vector record byte for byte ([`crew-app/tests/test_vectors.py`](crew-app/tests/test_vectors.py)), and the core fails if the vector file drifts from its code ([`packages/core/test/vectors.test.ts`](packages/core/test/vectors.test.ts)). Getting there took a restricted canonical JSON that both languages encode the same way.
+- **A hash-chained public log.** Editing, removing, inserting or reordering any entry breaks verification at that entry, and a rewritten history is reported as a fork ([`packages/core/test/log.test.ts`](packages/core/test/log.test.ts)).
+- **AES-GCM encryption in the browser.** The wallet round-trips any item, and a changed byte, a wrong passphrase or an item moved to another slot fails ([`packages/core/test/vault.test.ts`](packages/core/test/vault.test.ts)).
+- **QR codes that verify offline.** The QR link carries the whole signed record, and `verify()` runs on the device against a saved copy of the registry and says it is offline ([`packages/core/test/sign.test.ts`](packages/core/test/sign.test.ts), [`packages/core/test/verify.test.ts`](packages/core/test/verify.test.ts)).
 
 ## Measured results
 

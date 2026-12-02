@@ -167,7 +167,7 @@ nginx: TLS, static `dist/` with long cache for hashed assets and no cache for `i
 | A compromised server serves malicious JS | vault passphrase theft | CSP, no third-party code, stated openly |
 
 ## 15. Answers from the founder (2026-12-02)
-1. Deadline confirmed: Fri 4 Dec 2026, 2:00 pm PT. Category: Resurrection, unless the founder changes it.
+1. Deadline confirmed: Fri 4 Dec 2026, 2:00 pm PT. Category: Resurrection at first; changed by the founder to **Frankenstein** later on 2026-12-02 (see `.kiro/steering/product.md`).
 2. Extra verdicts (13.1) and the `DECLARED` model (13.2) approved.
 3. Licence MIT, copyright Petiht. Commits authored by `bastien509`.
 4. The founder reviews Kreyòl, French and Spanish later; strings keep `needsReview: true` until then.

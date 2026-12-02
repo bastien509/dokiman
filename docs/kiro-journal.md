@@ -183,3 +183,16 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - Kiro's shell died again (exit 256). As on 2026-12-01, 64 Git Bash processes had piled up; the founder approved ending them. That also restarted Kiro Crew's gateway, so the desk keystore came back locked (expected).
 - **Observed, recorded on video:** in the real Kiro Crew dashboard, the desk unlocked its keystore (DEMO passphrase in the ignored `.secrets/`), used the imported public DEMO key `AlNOvECE2hM` (Lycée DEMO Soleil 2026, the key in the live registry), and signed an `ISSUED` DEMO diploma for "Mackenson DEMO Pierre". The page scrolls and every section shows in full. Its verification link, opened on https://dokiman.amah.ai, gives **Valid**, issuer "Lycée DEMO Soleil, Port-au-Prince", "Confirmed by the institution". So the Python desk and the TypeScript core agree in production, not only in the test vectors.
 - Not observed: sending a revocation from the desk to the API (T3.4 is still open).
+
+## 2026-12-02 (about 22:40 UTC): Kiroween category changed to Frankenstein (was Resurrection)
+**Decision (founder, relayed by the user):** Dokiman enters Kiroween 2026 in the **Frankenstein** category, not Resurrection.
+**Reason:** Dokiman stitches together parts that do not normally go together: a TypeScript core and web app, a Python Kiro Crew app (Dokiman Desk) that must produce byte-identical Ed25519 signatures, a hash-chained public log, AES-GCM encryption in the browser, and QR codes that verify offline.
+
+**What I did**
+- Searched the repo (`git grep -i resurrection`, `git grep -i category`). Dokiman's category was stated in 2 files: `.kiro/steering/product.md` and `.kiro/specs/dokiman/design.md` (section 15). The other hits were in this journal: the Step 1 open question "choose the Kiroween category" and the approval line "category Resurrection". Those are records of what was decided then, so I left them as they are; this entry records the change.
+- `.kiro/steering/product.md`: category set to Frankenstein, with one sentence on what is stitched together and why the seams are hard (they must agree to the byte).
+- `.kiro/specs/dokiman/design.md`: section 15 now says Resurrection at first, changed to Frankenstein.
+- `README.md`: "category **Frankenstein**" in the header line, and a new "Why Frankenstein" section. Each claim in it links a file that proves it: the shared vectors (`packages/core/test-vectors/dokiman-v1.json`), `crew-app/tests/test_vectors.py`, `packages/core/test/vectors.test.ts`, `log.test.ts`, `vault.test.ts`, `sign.test.ts` and `verify.test.ts`.
+- No code and no test changed. `tasks.md` does not mention the category.
+
+**Note on the previous step:** the two journal edits I made with the file editor while the shell was down (the corrected time "19:20 to 19:35 UTC" and the "What went wrong after the commit" note) were committed in `0d1fbbc`, which I did not make. I checked with `git log` and `grep` that they are in the history. The shell works again in this session.

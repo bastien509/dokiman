@@ -2,7 +2,7 @@
 inclusion: always
 ---
 # DOKIMAN: product
-Hackathon: Kiroween 2026 (Devpost), project 3 of this workspace. Deadline: **Friday 4 December 2026, 2:00 pm PT** (confirmed by the founder, 2026-12-02). Category: **Resurrection** (bringing lost Haitian archives back to life), unless the founder changes it. Everything is built from scratch inside this repo. Licence: MIT, copyright Petiht. Commits are authored by `bastien509`.
+Hackathon: Kiroween 2026 (Devpost), project 3 of this workspace. Deadline: **Friday 4 December 2026, 2:00 pm PT** (confirmed by the founder, 2026-12-02). Category: **Frankenstein** (changed from Resurrection by the founder, 2026-12-02). Dokiman stitches together a TypeScript core and web app, a Python Kiro Crew app (Dokiman Desk) that must produce byte-identical Ed25519 signatures, a hash-chained public log, AES-GCM encryption in the browser and QR codes that verify offline; the hard part is that the seams must agree to the byte, so a record signed in Python verifies in TypeScript, held together by shared test vectors that both test suites run. Everything is built from scratch inside this repo. Licence: MIT, copyright Petiht. Commits are authored by `bastien509`.
 
 "Dokiman" is Haitian Creole (Kreyòl) for "document".
 
