@@ -154,7 +154,7 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - The first build failed type-checking on a `Uint8Array<ArrayBufferLike>` passed to WebCrypto; copied into a fresh `Uint8Array`.
 - The Windows PC locked for a while during the session, so recordings from that window show the lock screen.
 
-## 2026-12-02 (about 19:40 UTC): desk page layout bug, found by the founder in Kiro Crew
+## 2026-12-02 (about 19:20 to 19:35 UTC): desk page layout bug, found by the founder in Kiro Crew
 **What happened.** With `dokiman-desk` trusted and enabled in Kiro Crew (done by the founder, not by me), the page could not scroll and every section was squeezed to fit the window, so the "Sign a record" form was cut off. The founder found the cause: the scroll container in `DeskPage.tsx` was a flex column (`overflow-y-auto flex-1 min-h-0 flex flex-col gap-4`), and its children shrank instead of overflowing.
 - **Why the cards could shrink to almost nothing:** I read the dashboard's own code. Its `Card` (`static/dist/assets/ui-*.js`) renders `card-glow ...`, and its CSS (`assets/src-*.css`) has `.card-glow{position:relative;overflow:hidden}`. A flex item with `overflow: hidden` has a minimum height of 0, so with `flex-shrink: 1` the column squeezed every card into the window.
 - **This was my bug from T3.3.** I never rendered the page in a bounded host. My T3.3 entry said the page in the dashboard was "not observed", and this is what that gap hid.
@@ -173,3 +173,13 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 
 **Installed app not updated, on purpose**
 - `kirocrew app update` is not available on native Windows (seen earlier today). The only CLI route is uninstall plus install, and Kiro Crew's `manager_uninstall.py` says uninstall removes the app's `agent.apps_trusted` grant. That would drop the trust the founder just gave, so I asked first and did not reinstall. The Kiro Crew CLI's own advice is to press Update (or Sync) on the app's page in the dashboard; `installed.json` records the source as `<repo>/crew-app`.
+
+**What went wrong after the commit**
+- The fix was committed as `d8047af`, with this entry's header wrongly saying "about 19:40 UTC" (it was 19:35). When I tried to correct the time and amend the commit, every `execute_bash` call started to return exit code 256 with no output, even `echo alive`. That is the same symptom as the Git Bash crash recorded in Facturastein's journal on 2026-12-01. The correction above was made with the file editor and is **not committed**: the amend never ran. `d8047af` itself was created before the shell died (git printed its hash).
+
+## 2026-12-02 (about 20:40 to 21:00 UTC): first real desk run inside Kiro Crew (Claude Code, not a Kiro surface)
+- **Correction to the entry above:** the layout bug and its cause were found by Claude Code while driving the founder's Kiro Crew window, not by the founder. The founder's part was trusting and enabling the app.
+- The fixed build reached Kiro Crew through the app's **Sync** menu item ("Synced Dokiman Desk from its source directory"). The trust grant was kept; no reinstall.
+- Kiro's shell died again (exit 256). As on 2026-12-01, 64 Git Bash processes had piled up; the founder approved ending them. That also restarted Kiro Crew's gateway, so the desk keystore came back locked (expected).
+- **Observed, recorded on video:** in the real Kiro Crew dashboard, the desk unlocked its keystore (DEMO passphrase in the ignored `.secrets/`), used the imported public DEMO key `AlNOvECE2hM` (Lycée DEMO Soleil 2026, the key in the live registry), and signed an `ISSUED` DEMO diploma for "Mackenson DEMO Pierre". The page scrolls and every section shows in full. Its verification link, opened on https://dokiman.amah.ai, gives **Valid**, issuer "Lycée DEMO Soleil, Port-au-Prince", "Confirmed by the institution". So the Python desk and the TypeScript core agree in production, not only in the test vectors.
+- Not observed: sending a revocation from the desk to the API (T3.4 is still open).
