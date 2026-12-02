@@ -36,7 +36,28 @@ function Field({ label, children }: { label: string; children: (id: string) => R
     </div>
   )
 }
-const inputCls = 'border rounded px-2 py-2 text-sm bg-transparent min-h-[44px]'
+const inputCls = 'border rounded px-2 py-2 text-sm bg-transparent'
+/** 44 px touch target (tech.md), inline because arbitrary Tailwind values may be missing from the dashboard CSS. */
+const TOUCH = { minHeight: 44 } as const
+
+// Page layout in inline styles: the dashboard's CSS is not guaranteed to have every
+// Tailwind utility. The page fills the host's bounded column; the scroll area is a grid
+// whose rows take their content height (gridAutoRows: max-content), so no section is
+// squeezed. A flex column shrank them: the dashboard's Card has `.card-glow
+// { overflow: hidden }`, which sets its minimum height to 0 (bug found in Kiro Crew,
+// 2026-12-02). Checked by test/layout.test.mjs.
+const PAGE_STYLE = { display: 'flex', flexDirection: 'column', flex: '1 1 0%', minHeight: 0 } as const
+const SCROLL_STYLE = {
+  flex: '1 1 0%',
+  minHeight: 0,
+  overflowY: 'auto',
+  display: 'grid',
+  gridTemplateColumns: 'minmax(0, 1fr)',
+  gridAutoRows: 'max-content',
+  alignContent: 'start',
+  rowGap: 16,
+  padding: '0 24px 32px',
+} as const
 
 export default function DeskPage({ desk }: { desk: DeskApi }) {
   const [lang, setLang] = useState<Lang>(initialLang)
@@ -90,14 +111,14 @@ export default function DeskPage({ desk }: { desk: DeskApi }) {
   }
 
   return (
-    <div lang={lang} className="flex flex-col min-h-0 flex-1">
+    <div lang={lang} style={PAGE_STYLE}>
       <PageHeader title={t('app.title')} subtitle={t('app.subtitle')} />
-      <div className="px-6 pb-8 overflow-y-auto flex-1 min-h-0 flex flex-col gap-4">
+      <div data-testid="dk-scroll" style={SCROLL_STYLE}>
         <div className="flex items-center gap-2">
           <label htmlFor="dk-lang" className="text-sm">
             {t('lang.label')}
           </label>
-          <select id="dk-lang" className={inputCls} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
+          <select id="dk-lang" className={inputCls} style={TOUCH} value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             {LANGS.map((l) => (
               <option key={l} value={l}>
                 {LANG_NAMES[l]}
@@ -167,7 +188,7 @@ function KeystoreCard({ t, health, busy, run, desk }: Ctx & { health: Health | n
         >
           <Field label={t('keystore.passphrase')}>
             {(id) => (
-              <input id={id} className={inputCls} type="password" autoComplete="off" value={pass} onChange={(e) => setPass(e.target.value)} />
+              <input id={id} className={inputCls} style={TOUCH} type="password" autoComplete="off" value={pass} onChange={(e) => setPass(e.target.value)} />
             )}
           </Field>
           {!ks?.exists && <p className="text-sm text-muted mb-2">{t('keystore.passphraseHint')}</p>}
@@ -199,9 +220,9 @@ function KeysCard({ t, keys, busy, run, desk }: Ctx & { keys: KeyInfo[] }) {
         </ul>
       )}
       <p className="text-sm text-muted mb-2">{t('keys.registryNote')}</p>
-      <Field label={t('keys.label')}>{(id) => <input id={id} className={inputCls} value={label} onChange={(e) => setLabel(e.target.value)} />}</Field>
+      <Field label={t('keys.label')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={label} onChange={(e) => setLabel(e.target.value)} />}</Field>
       <Field label={t('keys.issuerId')}>
-        {(id) => <input id={id} className={`${inputCls} font-mono`} value={issuerId} onChange={(e) => setIssuerId(e.target.value)} />}
+        {(id) => <input id={id} className={`${inputCls} font-mono`} style={TOUCH} value={issuerId} onChange={(e) => setIssuerId(e.target.value)} />}
       </Field>
       <div className="flex gap-2 flex-wrap mb-3">
         <Btn disabled={busy || !label.includes('DEMO')} onClick={() => run(() => desk.generateKey(clean(label), clean(issuerId)))}>
@@ -209,7 +230,7 @@ function KeysCard({ t, keys, busy, run, desk }: Ctx & { keys: KeyInfo[] }) {
         </Btn>
       </div>
       <Field label={t('keys.seedHex')}>
-        {(id) => <input id={id} className={`${inputCls} font-mono`} type="password" autoComplete="off" value={seed} onChange={(e) => setSeed(e.target.value.trim())} />}
+        {(id) => <input id={id} className={`${inputCls} font-mono`} style={TOUCH} type="password" autoComplete="off" value={seed} onChange={(e) => setSeed(e.target.value.trim())} />}
       </Field>
       <Btn
         disabled={busy || !/^[0-9a-f]{64}$/i.test(seed) || !label.includes('DEMO')}
@@ -287,7 +308,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
         <CardTitle>{t('sign.title')}</CardTitle>
         <Field label={t('sign.key')}>
           {(id) => (
-            <select id={id} className={inputCls} value={keyId} onChange={(e) => setKeyId(e.target.value)}>
+            <select id={id} className={inputCls} style={TOUCH} value={keyId} onChange={(e) => setKeyId(e.target.value)}>
               {keys.map((k) => (
                 <option key={k.keyId} value={k.keyId}>
                   {k.label} ({k.issuerId})
@@ -298,7 +319,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
         </Field>
         <Field label={t('sign.type')}>
           {(id) => (
-            <select id={id} className={inputCls} value={type} onChange={(e) => setType(e.target.value as RecordType)}>
+            <select id={id} className={inputCls} style={TOUCH} value={type} onChange={(e) => setType(e.target.value as RecordType)}>
               {(['DIPLOMA', 'TRANSCRIPT', 'BIRTH_CERTIFICATE'] as const).map((x) => (
                 <option key={x} value={x}>
                   {t(`type.${x}`)}
@@ -309,41 +330,41 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
         </Field>
         <Field label={t('sign.trust')}>
           {(id) => (
-            <select id={id} className={inputCls} value={trust} onChange={(e) => setTrust(e.target.value as Trust)}>
+            <select id={id} className={inputCls} style={TOUCH} value={trust} onChange={(e) => setTrust(e.target.value as Trust)}>
               <option value="ISSUED">{t('trust.ISSUED')}</option>
               <option value="RECONSTRUCTED">{t('trust.RECONSTRUCTED')}</option>
             </select>
           )}
         </Field>
         <p className="text-sm text-muted mb-3">{t(`trust.${trust}.notice`)} {t('sign.declaredNote')}</p>
-        <Field label={t('sign.recordId')}>{(id) => <input id={id} className={`${inputCls} font-mono`} value={recordId} readOnly />}</Field>
-        <Field label={t('sign.issued')}>{(id) => <input id={id} className={inputCls} type="date" value={issued} onChange={(e) => setIssued(e.target.value)} />}</Field>
-        <Field label={t('sign.holderName')}>{(id) => <input id={id} className={inputCls} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />}</Field>
-        <Field label={t('sign.holderBorn')}>{(id) => <input id={id} className={inputCls} type="date" value={born} onChange={(e) => setBorn(e.target.value)} />}</Field>
+        <Field label={t('sign.recordId')}>{(id) => <input id={id} className={`${inputCls} font-mono`} style={TOUCH} value={recordId} readOnly />}</Field>
+        <Field label={t('sign.issued')}>{(id) => <input id={id} className={inputCls} style={TOUCH} type="date" value={issued} onChange={(e) => setIssued(e.target.value)} />}</Field>
+        <Field label={t('sign.holderName')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />}</Field>
+        <Field label={t('sign.holderBorn')}>{(id) => <input id={id} className={inputCls} style={TOUCH} type="date" value={born} onChange={(e) => setBorn(e.target.value)} />}</Field>
         {type === 'DIPLOMA' && (
           <>
-            <Field label={t('sign.title.field')}>{(id) => <input id={id} className={inputCls} value={f.title} maxLength={120} onChange={set('title')} />}</Field>
-            <Field label={t('sign.year')}>{(id) => <input id={id} className={inputCls} inputMode="numeric" value={f.year} onChange={set('year')} />}</Field>
+            <Field label={t('sign.title.field')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={f.title} maxLength={120} onChange={set('title')} />}</Field>
+            <Field label={t('sign.year')}>{(id) => <input id={id} className={inputCls} style={TOUCH} inputMode="numeric" value={f.year} onChange={set('year')} />}</Field>
           </>
         )}
         {type === 'TRANSCRIPT' && (
           <>
-            <Field label={t('sign.level')}>{(id) => <input id={id} className={inputCls} value={f.level} maxLength={80} onChange={set('level')} />}</Field>
-            <Field label={t('sign.fromYear')}>{(id) => <input id={id} className={inputCls} inputMode="numeric" value={f.fromYear} onChange={set('fromYear')} />}</Field>
-            <Field label={t('sign.toYear')}>{(id) => <input id={id} className={inputCls} inputMode="numeric" value={f.toYear} onChange={set('toYear')} />}</Field>
+            <Field label={t('sign.level')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={f.level} maxLength={80} onChange={set('level')} />}</Field>
+            <Field label={t('sign.fromYear')}>{(id) => <input id={id} className={inputCls} style={TOUCH} inputMode="numeric" value={f.fromYear} onChange={set('fromYear')} />}</Field>
+            <Field label={t('sign.toYear')}>{(id) => <input id={id} className={inputCls} style={TOUCH} inputMode="numeric" value={f.toYear} onChange={set('toYear')} />}</Field>
           </>
         )}
         {type === 'BIRTH_CERTIFICATE' && (
           <>
-            <Field label={t('sign.place')}>{(id) => <input id={id} className={inputCls} value={f.place} maxLength={80} onChange={set('place')} />}</Field>
-            <Field label={t('sign.mother')}>{(id) => <input id={id} className={inputCls} value={f.mother} maxLength={80} onChange={set('mother')} />}</Field>
-            <Field label={t('sign.father')}>{(id) => <input id={id} className={inputCls} value={f.father} maxLength={80} onChange={set('father')} />}</Field>
+            <Field label={t('sign.place')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={f.place} maxLength={80} onChange={set('place')} />}</Field>
+            <Field label={t('sign.mother')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={f.mother} maxLength={80} onChange={set('mother')} />}</Field>
+            <Field label={t('sign.father')}>{(id) => <input id={id} className={inputCls} style={TOUCH} value={f.father} maxLength={80} onChange={set('father')} />}</Field>
           </>
         )}
         {trust === 'RECONSTRUCTED' && (
           <>
             <Field label={t('sign.evidenceNote')}>
-              {(id) => <input id={id} className={inputCls} value={evidenceNote} maxLength={140} onChange={(e) => setEvidenceNote(e.target.value)} />}
+              {(id) => <input id={id} className={inputCls} style={TOUCH} value={evidenceNote} maxLength={140} onChange={(e) => setEvidenceNote(e.target.value)} />}
             </Field>
             <Field label={t('sign.evidenceFiles')}>
               {(id) => (
@@ -365,7 +386,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
                 {(id) => (
                   <input
                     id={id}
-                    className={inputCls}
+                    className={inputCls} style={TOUCH}
                     maxLength={140}
                     value={ev.description}
                     onChange={(e) => setEvidence(evidence.map((x, j) => (j === i ? { ...x, description: e.target.value } : x)))}
@@ -416,7 +437,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
         <Notice k="result.meaning" />
         <Field label={t('revoke.reason')}>
           {(id) => (
-            <select id={id} className={inputCls} value={reason} onChange={(e) => setReason(e.target.value)}>
+            <select id={id} className={inputCls} style={TOUCH} value={reason} onChange={(e) => setReason(e.target.value)}>
               {(['SUPERSEDED', 'ERROR', 'FRAUD'] as const).map((r) => (
                 <option key={r} value={r}>
                   {t(`reason.${r}`)}

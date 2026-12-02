@@ -3595,7 +3595,26 @@ function Field({ label, children }) {
 		}), children(id)]
 	});
 }
-var inputCls = "border rounded px-2 py-2 text-sm bg-transparent min-h-[44px]";
+var inputCls = "border rounded px-2 py-2 text-sm bg-transparent";
+/** 44 px touch target (tech.md), inline because arbitrary Tailwind values may be missing from the dashboard CSS. */
+var TOUCH = { minHeight: 44 };
+var PAGE_STYLE = {
+	display: "flex",
+	flexDirection: "column",
+	flex: "1 1 0%",
+	minHeight: 0
+};
+var SCROLL_STYLE = {
+	flex: "1 1 0%",
+	minHeight: 0,
+	overflowY: "auto",
+	display: "grid",
+	gridTemplateColumns: "minmax(0, 1fr)",
+	gridAutoRows: "max-content",
+	alignContent: "start",
+	rowGap: 16,
+	padding: "0 24px 32px"
+};
 function DeskPage({ desk }) {
 	const [lang, setLang] = useState(initialLang);
 	const t = translator(lang);
@@ -3646,12 +3665,13 @@ function DeskPage({ desk }) {
 	};
 	return /* @__PURE__ */ jsxs("div", {
 		lang,
-		className: "flex flex-col min-h-0 flex-1",
+		style: PAGE_STYLE,
 		children: [/* @__PURE__ */ jsx(PageHeader, {
 			title: t("app.title"),
 			subtitle: t("app.subtitle")
 		}), /* @__PURE__ */ jsxs("div", {
-			className: "px-6 pb-8 overflow-y-auto flex-1 min-h-0 flex flex-col gap-4",
+			"data-testid": "dk-scroll",
+			style: SCROLL_STYLE,
 			children: [
 				/* @__PURE__ */ jsxs("div", {
 					className: "flex items-center gap-2",
@@ -3662,6 +3682,7 @@ function DeskPage({ desk }) {
 					}), /* @__PURE__ */ jsx("select", {
 						id: "dk-lang",
 						className: inputCls,
+						style: TOUCH,
 						value: lang,
 						onChange: (e) => setLang(e.target.value),
 						children: LANGS.map((l) => /* @__PURE__ */ jsx("option", {
@@ -3755,6 +3776,7 @@ function KeystoreCard({ t, health, busy, run, desk }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						type: "password",
 						autoComplete: "off",
 						value: pass,
@@ -3803,6 +3825,7 @@ function KeysCard({ t, keys, busy, run, desk }) {
 			children: (id) => /* @__PURE__ */ jsx("input", {
 				id,
 				className: inputCls,
+				style: TOUCH,
 				value: label,
 				onChange: (e) => setLabel(e.target.value)
 			})
@@ -3812,6 +3835,7 @@ function KeysCard({ t, keys, busy, run, desk }) {
 			children: (id) => /* @__PURE__ */ jsx("input", {
 				id,
 				className: `${inputCls} font-mono`,
+				style: TOUCH,
 				value: issuerId,
 				onChange: (e) => setIssuerId(e.target.value)
 			})
@@ -3829,6 +3853,7 @@ function KeysCard({ t, keys, busy, run, desk }) {
 			children: (id) => /* @__PURE__ */ jsx("input", {
 				id,
 				className: `${inputCls} font-mono`,
+				style: TOUCH,
 				type: "password",
 				autoComplete: "off",
 				value: seed,
@@ -3940,6 +3965,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("select", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: keyId,
 					onChange: (e) => setKeyId(e.target.value),
 					children: keys.map((k) => /* @__PURE__ */ jsxs("option", {
@@ -3958,6 +3984,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("select", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: type,
 					onChange: (e) => setType(e.target.value),
 					children: [
@@ -3975,6 +4002,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsxs("select", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: trust,
 					onChange: (e) => setTrust(e.target.value),
 					children: [/* @__PURE__ */ jsx("option", {
@@ -3999,6 +4027,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: `${inputCls} font-mono`,
+					style: TOUCH,
 					value: recordId,
 					readOnly: true
 				})
@@ -4008,6 +4037,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					type: "date",
 					value: issued,
 					onChange: (e) => setIssued(e.target.value)
@@ -4018,6 +4048,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: name,
 					maxLength: 80,
 					onChange: (e) => setName(e.target.value)
@@ -4028,6 +4059,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					type: "date",
 					value: born,
 					onChange: (e) => setBorn(e.target.value)
@@ -4038,6 +4070,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: f.title,
 					maxLength: 120,
 					onChange: set("title")
@@ -4047,6 +4080,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("input", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					inputMode: "numeric",
 					value: f.year,
 					onChange: set("year")
@@ -4058,6 +4092,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						value: f.level,
 						maxLength: 80,
 						onChange: set("level")
@@ -4068,6 +4103,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						inputMode: "numeric",
 						value: f.fromYear,
 						onChange: set("fromYear")
@@ -4078,6 +4114,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						inputMode: "numeric",
 						value: f.toYear,
 						onChange: set("toYear")
@@ -4090,6 +4127,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						value: f.place,
 						maxLength: 80,
 						onChange: set("place")
@@ -4100,6 +4138,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						value: f.mother,
 						maxLength: 80,
 						onChange: set("mother")
@@ -4110,6 +4149,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						value: f.father,
 						maxLength: 80,
 						onChange: set("father")
@@ -4122,6 +4162,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						value: evidenceNote,
 						maxLength: 140,
 						onChange: (e) => setEvidenceNote(e.target.value)
@@ -4151,6 +4192,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 					children: (id) => /* @__PURE__ */ jsx("input", {
 						id,
 						className: inputCls,
+						style: TOUCH,
 						maxLength: 140,
 						value: ev.description,
 						onChange: (e) => setEvidence(evidence.map((x, j) => j === i ? {
@@ -4295,6 +4337,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 				children: (id) => /* @__PURE__ */ jsx("select", {
 					id,
 					className: inputCls,
+					style: TOUCH,
 					value: reason,
 					onChange: (e) => setReason(e.target.value),
 					children: [

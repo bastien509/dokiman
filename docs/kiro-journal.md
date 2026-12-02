@@ -153,3 +153,23 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - A heredoc with French apostrophes broke the shell; the checklist files were written with the editor instead.
 - The first build failed type-checking on a `Uint8Array<ArrayBufferLike>` passed to WebCrypto; copied into a fresh `Uint8Array`.
 - The Windows PC locked for a while during the session, so recordings from that window show the lock screen.
+
+## 2026-12-02 (about 19:40 UTC): desk page layout bug, found by the founder in Kiro Crew
+**What happened.** With `dokiman-desk` trusted and enabled in Kiro Crew (done by the founder, not by me), the page could not scroll and every section was squeezed to fit the window, so the "Sign a record" form was cut off. The founder found the cause: the scroll container in `DeskPage.tsx` was a flex column (`overflow-y-auto flex-1 min-h-0 flex flex-col gap-4`), and its children shrank instead of overflowing.
+- **Why the cards could shrink to almost nothing:** I read the dashboard's own code. Its `Card` (`static/dist/assets/ui-*.js`) renders `card-glow ...`, and its CSS (`assets/src-*.css`) has `.card-glow{position:relative;overflow:hidden}`. A flex item with `overflow: hidden` has a minimum height of 0, so with `flex-shrink: 1` the column squeezed every card into the window.
+- **This was my bug from T3.3.** I never rendered the page in a bounded host. My T3.3 entry said the page in the dashboard was "not observed", and this is what that gap hid.
+
+**Fix** (`crew-app/ui/src/DeskPage.tsx`)
+- Page and scroll area now use inline styles. The scroll area is a grid with `gridAutoRows: 'max-content'`, `alignContent: 'start'` and `overflowY: 'auto'`, inside a page column with `flex: 1 1 0%` and `minHeight: 0`. Grid rows take their content height, so sections keep their natural height and the area scrolls.
+- The one Tailwind arbitrary value, `min-h-[44px]` on inputs, is now an inline `minHeight: 44` on all 23 inputs, for the same reason (the dashboard's CSS may not have it).
+- `ui/dist/index.mjs` rebuilt (Vite 8.3.4).
+
+**Test, written before the fix and seen failing on the old layout**
+- `crew-app/ui/test/layout.test.mjs` (`npm run test:layout`) builds a harness with Vite: DeskPage in a 600 px tall shell, with stub host modules whose `Card` copies the dashboard's class list, the dashboard's `.card-glow` rule, and a fake API so every section renders. It opens the harness in headless Chrome over the DevTools protocol (no npm dependency).
+- **On the old layout it failed:** 5 cards clipped (for example "Sign a record": content 701 px, shown 90 px), the container did not scroll (552 px of content in 552 px), and the "Sign record" button stayed at 1032 px, below the 600 px view.
+- **After the fix it passes:** every card shows its full height, content 1,906 px in a 552 px view, the container scrolls, and the button is inside the view after scrolling.
+- `crew-app/tests/test_ui_layout.py` runs that browser test from pytest (skipped when there is no Chrome/Edge or no `node_modules`). It also checks that there are no Tailwind arbitrary values in `ui/src`, that the scroll area keeps the grid style, and that `dist` contains the fix. pytest: **51 passed**.
+- Limit: the harness copies the dashboard's Card and the one CSS rule that matters, not the whole dashboard. **The fix inside the real dashboard is not observed yet.**
+
+**Installed app not updated, on purpose**
+- `kirocrew app update` is not available on native Windows (seen earlier today). The only CLI route is uninstall plus install, and Kiro Crew's `manager_uninstall.py` says uninstall removes the app's `agent.apps_trusted` grant. That would drop the trust the founder just gave, so I asked first and did not reinstall. The Kiro Crew CLI's own advice is to press Update (or Sync) on the app's page in the dashboard; `installed.json` records the source as `<repo>/crew-app`.
