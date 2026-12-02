@@ -8,9 +8,9 @@ Today is Wed 2 Dec 2026. Assumed deadline: Fri 4 Dec 2026, 2:00 pm PT (to confir
 - [x] T1.4 First journal entry.
 - [x] T1.5 User approval (design.md section 15, answered 2026-12-02), `LICENSE` (MIT, Petiht), `git init` and first commit.
 
-## Step 1b: research (Wed 2 Dec night) P0
-- [ ] T1b.1 `docs/research.md`: sources for the problem statement (school and archive destruction, document loss, intermediaries), each with URL and access date. Claims without a source are dropped from the README. [honesty]
-- [ ] T1b.2 Per country (DO, CL, BR, CA, US): 1 to 3 processes a Haitian student or graduate is likely to face (study, work, status, credential recognition), required documents, official URL, access date, and whether the process is uncertain or litigated. Allowlisted official domains per country. [CHK-1, CHK-2, CHK-6]
+## Step 1b: research (Wed 2 Dec) P0. Done by Claude Code (not Kiro), committed at the founder's request.
+- [x] T1b.1 `docs/research.md`: sources for the problem statement (school and archive destruction, document loss, intermediaries), each with URL and access date. Claims without a source are dropped from the README. [honesty]
+- [x] T1b.2 Per country (DO, CL, BR, CA, US): 1 to 3 processes a Haitian student or graduate is likely to face (study, work, status, credential recognition), required documents, official URL, access date, and whether the process is uncertain or litigated. Allowlisted official domains per country. [CHK-1, CHK-2, CHK-6]
 
 ## Step 2: core engine and property tests (Thu 3 Dec morning) P0
 Exit: `npm test` passes; a script prints a demo record URL, verifies it, then verifies a tampered copy as `ALTERED`.

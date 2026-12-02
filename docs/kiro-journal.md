@@ -73,4 +73,8 @@ Real entries only. If something did not happen, it says "not observed". Dates ar
 
 **Open items**
 - T2.9 (property 8, QR scan spike), T2.11 (checklists), T2.12 (hooks), T2.13 (honesty and secret-scan scripts).
-- Whether to commit `docs/research.md` as it is (founder's call).
+- ~~Whether to commit `docs/research.md`~~ decided, see the next entry.
+
+## 2026-12-02 (about 18:40 UTC): `docs/research.md` committed (task T1b, not Kiro)
+- `docs/research.md` (task T1b, sources for the problem statement and country processes) was **written by Claude Code, not by Kiro**, as its own header says. The founder asked me to commit it as it is and to credit it that way. I did not edit it and did not check its sources.
+- T1b.1 and T1b.2 in `tasks.md` are marked done with that credit. T2.11 (checklist files and the allowlist test) still has to turn that research into `data/checklists/*.json`.
