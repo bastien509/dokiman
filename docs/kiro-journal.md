@@ -78,3 +78,21 @@ Real entries only. If something did not happen, it says "not observed". Dates ar
 ## 2026-12-02 (about 18:40 UTC): `docs/research.md` committed (task T1b, not Kiro)
 - `docs/research.md` (task T1b, sources for the problem statement and country processes) was **written by Claude Code, not by Kiro**, as its own header says. The founder asked me to commit it as it is and to credit it that way. I did not edit it and did not check its sources.
 - T1b.1 and T1b.2 in `tasks.md` are marked done with that credit. T2.11 (checklist files and the allowlist test) still has to turn that research into `data/checklists/*.json`.
+
+## 2026-12-02 (about 18:35 UTC): T2.12, agent hooks
+**Kiro features actually used**
+- **Agent hooks, created with the `createHook` tool** (v2 hook files):
+  - `.kiro/hooks/core-tests-on-save.json`: PostFileSave, matcher `packages[\\/]core[\\/]src[\\/]`, runs `node scripts/hook-run.mjs core-tests-on-save test FC_RUNS=50`, timeout 300 s.
+  - `.kiro/hooks/checklist-allowlist-on-save.json`: PostFileSave, matcher `data[\\/]checklists[\\/]`, runs `node scripts/hook-run.mjs checklist-allowlist-on-save test:checklists`, timeout 120 s.
+  - The tool replied for both: "The hook will be active on the next session start." **Firing: not observed.** It needs a new session and a real save of a matching file.
+- `scripts/hook-run.mjs` is adapted from Facturastein's runner. It appends a timestamped record (exit code, env, the stdin event, the test summary) to `logs/hooks.log`, which git ignores.
+
+**What I checked, and how**
+- Matchers, tested with Node's `RegExp` on sample paths: the core matcher accepts `packages\core\src\verify.ts` and `packages/core/src/vault.ts` and rejects `packages/core/test/...`; the checklist matcher accepts `data\checklists\do.json` and `data/checklists/README.md`. Neither matches `apps/web/...`.
+- **I ran both commands by hand** (event text `{"manual":"run by the agent, not by a hook"}`, so the log records cannot be mistaken for hook firings):
+  - core tests at `FC_RUNS=50`: exit 0, 6 files, 93 tests passed, 21 s (the full 1,000-run suite takes about 208 s).
+  - checklist allowlist: exit 1, "No test files found". Correct for now: T2.11 has not written `test/checklists.test.ts`, and the runner adds a NOTE saying this is a failure, not a pass.
+
+**What went wrong**
+- My first manual run printed only `stdin is not a tty`, exit 1, and wrote no log. In this Git Bash, `node` is aliased to `winpty node.exe`, and winpty refuses redirected or piped stdin. `node.exe` directly works. The hook commands still say `node`, as in Facturastein, where hooks with `node` were observed firing; whether Kiro's hook runner sees the alias here is not known until a hook fires.
+- The checklist hook also fires on `data/checklists/README.md`. Harmless, so I left it.

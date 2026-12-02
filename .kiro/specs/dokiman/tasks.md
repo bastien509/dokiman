@@ -25,7 +25,7 @@ Exit: `npm test` passes; a script prints a demo record URL, verifies it, then ve
 - [ ] T2.9 QR size: property 8 over max-size cards; **spike** generate QR images and scan them with a phone camera; set the final limit. [QR-2]
 - [x] T2.10 Shared test vectors in `packages/core/test-vectors/` (cards, envelopes, signatures, log entries, with fixed DEMO seed keys). [DSK-3]
 - [ ] T2.11 Checklist model + matching function + allowlist test (runs on whatever data exists). [CHK-3, CHK-4] P1
-- [ ] T2.12 Hooks with `createHook`: on save of `packages/core/src/**` run core tests (`FC_RUNS=50`); on save of `data/checklists/**` run the allowlist test. Record in the journal whether each fired, or "not observed". P1
+- [~] T2.12 (both hooks created with createHook 2026-12-02; firing NOT observed yet, needs a new session and a real save) Hooks with `createHook`: on save of `packages/core/src/**` run core tests (`FC_RUNS=50`); on save of `data/checklists/**` run the allowlist test. Record in the journal whether each fired, or "not observed". P1
 - [ ] T2.13 `scripts/check-honesty.mjs` and `scripts/scan-secrets.mjs`. [HON-1..3, SEC-4] P1
 - [x] T2.14 Journal entry. Commit. (T2.9 and T2.11 to T2.13 were not in this round and stay open.)
 

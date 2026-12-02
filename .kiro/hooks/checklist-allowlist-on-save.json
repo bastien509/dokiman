@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "checklist allowlist on save",
+      "trigger": "PostFileSave",
+      "description": "When a file under data/checklists is saved, run the checklist test (every official link's host must be in that country's allowlist, CHK-3) and append a timestamped result to logs/hooks.log. Until task T2.11 writes test/checklists.test.ts, this hook reports a failure (no test file), never a pass.",
+      "matcher": "data[\\\\/]checklists[\\\\/]",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hook-run.mjs checklist-allowlist-on-save test:checklists",
+        "timeout": 120
+      }
+    }
+  ]
+}
