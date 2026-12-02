@@ -42,11 +42,11 @@ Canonical JSON (REC-3), all keys ASCII, strings NFC, integers only. Fields (caps
 Grades and other numbers are integers or strings (for example `"14/20"`), never floats, so TS and Python canonicalize identically.
 
 ### 2.2 Body (optional, not in the QR)
-Canonical JSON with transcript lines, the evidence list (`{ kind, description, sha256 }`, REC-8, ISS-3), and for `DECLARED` the two witness attestations (`{ name, relation, contact, key, sig }`, each signing `"dokiman/witness/v1" || 0x00 || SHA-256(canonicalCard)`). The body travels in the `.dokiman.json` file, the wallet and share links.
+Canonical JSON with transcript lines, the evidence list (`{ kind, description, sha256 }`, REC-8, ISS-3), and for `DECLARED` the two witness attestations (`{ name, relation, contact, key, sig }`, each signing `"dokiman/witness/v1" || 0x00 || SHA-256(canonical card without bodyDigest)`). The card without `bodyDigest` is used because the body holds the witness signatures, so signing the full card would be circular (found while writing `issue.ts`, Step 2). The body travels in the `.dokiman.json` file, the wallet and share links.
 
 ### 2.3 Envelope and QR
-`envelope = 0x01 (version) || n (1 byte) || n × (keyId 8 bytes || sig 64 bytes) || canonicalCard`, base64url-encoded into `https://dokiman.amah.ai/v#<envelope>`. The fragment never reaches the server, so opening the link verifies locally and sends nothing about the record. A phone camera opens the URL directly.
-Size: a typical card is about 300 to 400 bytes of JSON plus 73 bytes per signature; base64url adds a third. The limit in QR-2 (900 bytes of URL) is a working number; T2.9 measures real scans on a low-end phone and the limit is lowered if scans fail. CBOR was considered to shrink the card; rejected for now because JSON keeps the Python mirror trivial.
+`envelope = 0x01 (version) || n (1 byte) || n × (keyId 8 bytes || sig 64 bytes) || canonicalCard`, with exactly one signature in v1, base64url-encoded into `https://dokiman.amah.ai/v#<envelope>`. The fragment never reaches the server, so opening the link verifies locally and sends nothing about the record. A phone camera opens the URL directly.
+Size: a typical card is about 300 to 400 bytes of JSON plus 2 header bytes and 72 bytes per signature; base64url adds a third. The limit in QR-2 (900 bytes of URL) is a working number; T2.9 measures real scans on a low-end phone and the limit is lowered if scans fail. CBOR was considered to shrink the card; rejected for now because JSON keeps the Python mirror trivial.
 
 ### 2.4 Signing
 - Message: `"dokiman/record/v1" || 0x00 || canonicalCard` (REC-4). Ed25519 via `@noble/curves` in TS and `cryptography` in Python. Signatures are deterministic, so vectors can pin exact signature bytes.
@@ -91,10 +91,11 @@ Head = { stream, seq, hash, at, sig(operator) }
 ## 5. Vault (VLT)
 ```
 salt(16), params -> PBKDF2-SHA256(passphrase, 600,000) -> master (32 bytes)
-HKDF(master, "dokiman/vault/wrap/v1")           -> wrapKey (AES-256-GCM)
-HKDF(master, "dokiman/vault/auth/v1")           -> authKey; server stores SHA-256(authKey)
-dataKey = random(32), wrapped by wrapKey
-item: AES-256-GCM(dataKey, iv=random(12), aad = vaultId || itemId || v)
+HKDF-SHA256(master, salt = vaultId, info "dokiman/vault/wrap/v1") -> wrapKey (AES-256-GCM)
+HKDF-SHA256(master, salt = vaultId, info "dokiman/vault/auth/v1") -> authKey; server stores SHA-256(authKey)
+dataKey = random(32), wrapped by wrapKey, aad = "dokiman/vault/wrap/v1" || 0x00 || vaultId
+item: AES-256-GCM(dataKey, iv=random(12), aad = "dokiman/vault/item/v1" || 0x00 || vaultId || itemId)
+passphrase is NFC-normalized before PBKDF2, so the same words typed on different keyboards unlock
 ```
 - **KDF decision (founder, 2026-12-02):** WebCrypto PBKDF2-SHA256 with 600,000 iterations (the OWASP figure for PBKDF2-HMAC-SHA256), no extra dependency, available in Node and every target browser. The phone timing spike was skipped on purpose. PBKDF2 is not memory-hard, so a stolen ciphertext is cheaper to brute-force with GPUs than with Argon2id; that is stated in the security page. **Argon2id is a planned upgrade**: the header stores `{ kdf: "PBKDF2-SHA256", iterations, salt }`, so a new `kdf` value can be added without breaking old vaults. Unlocking refuses unknown KDFs and iteration counts below 600,000 (a hostile server could otherwise serve a weak header).
 - Server sees: vault ID, header (salt, KDF params), wrapped data key, item IDs, sizes, IVs, ciphertext, timestamps, and the auth key hash. Writes require the auth key. The auth key hash allows an offline guessing attack at the same Argon2id cost as the ciphertext does; no new weakness, stated in the security page.

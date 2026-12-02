@@ -20,7 +20,7 @@ Glossary:
 - **REC-6** THE SYSTEM SHALL give each record a random 128-bit ID supplied by the caller's random source.
 - **REC-7** WHERE a record is created with a DEMO key THE SYSTEM SHALL set `demo: true` in the card, and SHALL refuse to sign a card with `demo: false` using a DEMO key.
 - **REC-8** WHEN the trust level is `RECONSTRUCTED` THE SYSTEM SHALL require a non-empty evidence note in the card and an evidence list (description, kind, SHA-256 of each file) in the body. Evidence files themselves SHALL NOT be embedded.
-- **REC-9** WHEN the trust level is `DECLARED` THE SYSTEM SHALL require the card to be signed by the holder's wallet key, SHALL carry the holder public key in the card, and SHALL require two witness attestations in the body, each signed by a different witness key over the card digest.
+- **REC-9** WHEN the trust level is `DECLARED` THE SYSTEM SHALL require the card to be signed by the holder's wallet key, SHALL carry the holder public key in the card, and SHALL require two witness attestations in the body, each signed by a different witness key over the digest of the card without `bodyDigest`.
 - **REC-10** IF a card names an institution AND the trust level is `DECLARED` THEN THE SYSTEM SHALL store it as `declaredInstitution`, never as `issuerId`.
 - **REC-11** `packages/core` SHALL do no network or file I/O and SHALL take time and randomness as parameters.
 

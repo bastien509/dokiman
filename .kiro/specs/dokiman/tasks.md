@@ -14,20 +14,20 @@ Today is Wed 2 Dec 2026. Assumed deadline: Fri 4 Dec 2026, 2:00 pm PT (to confir
 
 ## Step 2: core engine and property tests (Thu 3 Dec morning) P0
 Exit: `npm test` passes; a script prints a demo record URL, verifies it, then verifies a tampered copy as `ALTERED`.
-- [ ] T2.1 Monorepo scaffold: root `package.json` (workspaces), `tsconfig.base.json`, Vitest, `packages/core` skeleton, pinned versions, `npm audit` clean. [structure]
-- [ ] T2.2 KDF: WebCrypto PBKDF2-SHA256, 600,000 iterations (founder decision; phone spike skipped). Header records KDF and parameters; unlock refuses unknown KDFs and weaker parameters. Argon2id later. [VLT-1]
-- [ ] T2.3 Canonical JSON (restricted JCS) + NFC checks; property 2 (TS part). [REC-3]
-- [ ] T2.4 Record schemas (zod) for 3 types and 3 trust levels, caps, DEMO rule, `DECLARED` and `RECONSTRUCTED` rules. [REC-1, REC-2, REC-5..10]
-- [ ] T2.5 Envelope, Ed25519 sign/verify, key IDs; property 1. [REC-4, QR-1, QR-3]
-- [ ] T2.6 Generic hash-chained log, registry ops, revocation ops, head, fork detection; property 4. [REG-1..5, RVK-1]
-- [ ] T2.7 `verify()` with precedence, offline flag, reasons; properties 5, 6, 7. [VER-1..7]
-- [ ] T2.8 Vault format: KDF, HKDF, wrap, AES-GCM with AAD, passphrase change; property 3. [VLT-1..6]
+- [x] T2.1 Monorepo scaffold: root `package.json` (workspaces), `tsconfig.base.json`, Vitest, `packages/core` skeleton, pinned versions, `npm audit` clean. [structure]
+- [x] T2.2 KDF: WebCrypto PBKDF2-SHA256, 600,000 iterations (founder decision; phone spike skipped). Header records KDF and parameters; unlock refuses unknown KDFs and weaker parameters. Argon2id later. [VLT-1]
+- [x] T2.3 Canonical JSON (restricted JCS) + NFC checks; property 2 (TS part). Strict base64url (one text form per byte string). [REC-3]
+- [x] T2.4 Record schemas (zod) for 3 types and 3 trust levels, caps, DEMO rule, `DECLARED` and `RECONSTRUCTED` rules. [REC-1, REC-2, REC-5..10]
+- [x] T2.5 Envelope, Ed25519 sign/verify (strict RFC 8032, `zip215: false`), key IDs; property 1 plus an exhaustive single-bit sweep. [REC-4, QR-1, QR-3]
+- [x] T2.6 Generic hash-chained log, registry ops, revocation ops, head, fork detection; property 4. [REG-1..5, RVK-1]
+- [x] T2.7 `verify()` with precedence, offline flag, reasons; `describeResult()` presentation model; properties 5, 6, 7. [VER-1..7, VER-12..14 in core]
+- [x] T2.8 Vault format: KDF, HKDF, wrap, AES-GCM with AAD, passphrase change; property 3. [VLT-1..6]
 - [ ] T2.9 QR size: property 8 over max-size cards; **spike** generate QR images and scan them with a phone camera; set the final limit. [QR-2]
-- [ ] T2.10 Shared test vectors in `packages/core/test-vectors/` (cards, envelopes, signatures, log entries, with fixed DEMO seed keys). [DSK-3]
+- [x] T2.10 Shared test vectors in `packages/core/test-vectors/` (cards, envelopes, signatures, log entries, with fixed DEMO seed keys). [DSK-3]
 - [ ] T2.11 Checklist model + matching function + allowlist test (runs on whatever data exists). [CHK-3, CHK-4] P1
 - [ ] T2.12 Hooks with `createHook`: on save of `packages/core/src/**` run core tests (`FC_RUNS=50`); on save of `data/checklists/**` run the allowlist test. Record in the journal whether each fired, or "not observed". P1
 - [ ] T2.13 `scripts/check-honesty.mjs` and `scripts/scan-secrets.mjs`. [HON-1..3, SEC-4] P1
-- [ ] T2.14 Journal entry. Commit.
+- [x] T2.14 Journal entry. Commit. (T2.9 and T2.11 to T2.13 were not in this round and stay open.)
 
 ## Step 3: API, demo data, issuer desk (Thu 3 Dec midday)
 - [ ] T3.1 Hono API: log read/append, revocation append with issuer signature check, operator countersign, vault and share blob routes, limits, CSP headers; tests with in-memory store. [REG-6, REG-7, RVK-2, RVK-3, VLT-4, SHR-1, SHR-2, SEC-1..3] P0

@@ -1,0 +1,20 @@
+{
+  "name": "dokiman",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Verifiable document wallet for Haitians: signed records, encrypted wallet, offline verifier. Demo data is synthetic.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "vectors": "npm run vectors -w @dokiman/core"
+  }
+}

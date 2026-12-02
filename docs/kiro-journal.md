@@ -37,3 +37,40 @@ Real entries only. If something did not happen, it says "not observed". Dates ar
 6. Supply the visual design before Step 4 (UI).
 
 **Approval (founder, 2026-12-02, relayed by the user):** deadline Fri 4 Dec 2026, 2:00 pm PT confirmed; category Resurrection; `UNKNOWN_ISSUER`, `UNREADABLE` and the `DECLARED` model approved; licence MIT, copyright Petiht, commits by `bastien509`; translations reviewed by the founder later (`needsReview: true` until then); DNS, nginx, Let's Encrypt TLS and the proxy to `127.0.0.1:4095` set up by the founder, Node 22 on the VPS (I have not checked any of that from here); visual design "A · Archive paper" added to `docs/brief.md`. KDF changed by the founder: PBKDF2-SHA256 600,000 now, Argon2id later, phone spike skipped. Steering and spec updated to match, `LICENSE` copied from Facturastein.
+
+## 2026-12-02 (from about 18:00 UTC): T1.5 and Step 2, core engine + property tests
+**Kiro features actually used**
+- **Kiro IDE agent session**, shell and file tools only. Wrote `packages/core` (13 source files including `index.ts`, 6 test files plus `test/helpers.ts`, 2 vector scripts) and ran Vitest from the session.
+- **Steering**: I followed `tech.md` (pure core, contexts for every signature, 1,000 runs per property, `FC_RUNS` only for hooks) and `honesty.md` (DEMO labels, no issuer name on `DECLARED`). That is my reading of the rules, not a measured effect. After I edited `product.md` and `tech.md` with the founder's answers, I did **not** see the updated content injected again into the session ("not observed").
+- **Spec**: updated `requirements.md` (VLT-1, REC-9), `design.md` (sections 2.2, 2.3, 5, 8, 13, 14, 15) and ticked `tasks.md`. Still edited by hand, not through the IDE's spec UI.
+- **Not used / not observed**: hooks (T2.12 not in this round), MCP, custom agents, powers, Kiro CLI, Kiro Crew apps (only the bundled Python was run, see below).
+
+**Done**
+- T1.5: `LICENSE` (MIT, Petiht, copied from Facturastein), `.gitattributes` (LF), `git init -b main`, first commit `094b010` by `bastien509 <petitsebastien509@gmail.com>` (from the global git config, same as Facturastein).
+- T2.1 to T2.8 and T2.10. Pinned versions: `@noble/curves` 2.4.0, `@noble/hashes` 2.4.0, `zod` 4.6.7, `fast-check` 4.11.0, `vitest` 5.1.2, `typescript` 5.9.3 (npm's latest is 7.0.2; I stayed on 5.9.3 like Facturastein), `tsx` 4.23.15, `@types/node` 22.20.7. `npm install` reported 0 vulnerabilities.
+- `npm run typecheck`: clean. `npm test` from the root: **6 files, 93 tests passed, 207.8 s** (log properties alone about 166 s, signing about 73 s, verify about 66 s, vault about 4.5 s).
+- Properties 1 to 7 from `tech.md` exist with 1,000 runs each. Property 3's passphrase properties use 1,000 PBKDF2 iterations through a test-only option (`iterations`/`minIterations`); the real 600,000-iteration path is covered by example tests. Property 8 (QR size, T2.9) is **not written**.
+- Extra beyond the properties: an exhaustive sweep that flips each of the 8 bits of every byte of one `ISSUED`, one `RECONSTRUCTED` and one `DECLARED` envelope; none stays `VALID`.
+- Cross-language check, done by hand and **not yet a test**: I ran Kiro Crew's bundled Python 3.12.16 with `cryptography` against `test-vectors/dokiman-v1.json`. Python's Ed25519 signatures over the vector messages were byte-identical for the 4 genuine records, and differed for the vector with a flipped bit, as expected. The Python canonical encoder does not exist yet (T3.3).
+
+**Decisions**
+- Strict Ed25519 verification (`zip215: false`), the same rule OpenSSL uses in the Python desk, so both sides accept the same signatures.
+- Strict base64url (no padding, zero trailing bits), so each byte string has one text form and a changed link character cannot decode to the same bytes.
+- Canonical object keys must start with a letter, which rules out `__proto__` and similar keys coming out of `JSON.parse`.
+- Text caps count Unicode code points, the way Python's `len()` does, not UTF-16 units.
+- The passphrase is NFC-normalized before PBKDF2. HKDF uses the vault ID as salt.
+- `describeResult()` in core decides what the UI may show. It never shows an issuer name for `DECLARED`, and shows the registry name only when that issuer's key verified the signature (not on `ALTERED`).
+- Unlocking refuses an unknown KDF or fewer than 600,000 iterations, because a hostile server could serve a weakened header.
+
+**What went wrong or surprised me**
+- **Design bug found while coding:** in design.md, witnesses signed the full card, but the card holds `bodyDigest`, and the body holds the witness signatures, so that was circular. Witnesses now sign the card without `bodyDigest`. Spec updated (REC-9, design 2.2).
+- **Cross-language difference found by the vector generator's self-check:** `{"a":1.0}` was meant as an invalid-value vector, but JavaScript's `JSON.parse` reads `1.0` as the integer 1, so `canonicalize` accepted it, while Python's `json.loads` reads a float. Moved to a new `parseInvalid` vector group checked against the exact text with `parseCanonical`, which rejects it in both languages. The Python desk must check the text too, not only the parsed value.
+- **Property 7 failed on its first run**, counterexample `undefined`, after 85 runs. It was a test bug: `undefined` means "no body offered", and `VALID` is right. I filtered it out. No property test has found a bug in product code yet.
+- `npm install` run inside `packages/core` produced a lockfile without rolldown's Windows binding, and Vitest failed at startup with "Cannot find native binding" (npm issue 4828). Fixed by deleting `node_modules` and `package-lock.json`, both created by me minutes earlier, and running `npm install` from the root.
+- One of my Python edit scripts passed an invalid `newline` argument to `open()`, and `test/sign.test.ts` ended up as 0 bytes. I rewrote the file in full from my own text and re-ran it (17 passed).
+- A clumsy helper I wrote in `verify.test.ts` (an import in the middle of the file) was replaced with `keyFromSecret` before the first run.
+- An untracked `docs/research.md` appeared in the repo during this step. Its header says it was compiled by Claude Code, not by Kiro. I did not write or commit it.
+
+**Open items**
+- T2.9 (property 8, QR scan spike), T2.11 (checklists), T2.12 (hooks), T2.13 (honesty and secret-scan scripts).
+- Whether to commit `docs/research.md` as it is (founder's call).
