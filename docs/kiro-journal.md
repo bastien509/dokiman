@@ -196,3 +196,11 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - No code and no test changed. `tasks.md` does not mention the category.
 
 **Note on the previous step:** the two journal edits I made with the file editor while the shell was down (the corrected time "19:20 to 19:35 UTC" and the "What went wrong after the commit" note) were committed in `0d1fbbc`, which I did not make. I checked with `git log` and `grep` that they are in the history. The shell works again in this session.
+
+## 2026-12-02 (about 22:44 UTC): design.md fixed for Kiro's spec format checker
+**Kiro feature observed:** the Kiro IDE's Problems panel listed 7 "Kiro Spec Format" diagnostics on `.kiro/specs/dokiman/design.md` (and the same 7 on a session snapshot of it under `~/.kiro/sessions/`). Errors: missing `## Overview`, `## Architecture`, `## Components and Interfaces`, `## Data Models`. Warnings: missing `## Correctness Properties`, `## Error Handling`, `## Testing Strategy`. This is the first time the IDE was seen checking this hand-written spec; in Step 1 I had written "not observed: the IDE recognizing this folder as a spec".
+
+**What I changed** (only `design.md` and this journal; no code, no test)
+- Regrouped the existing sections under the expected headings with a script that moved each block without retyping it: Architecture (old 1), Components and Interfaces (old 3 to 9, 11, 12), Data Models (old 2 and 10), then "Decisions, Risks and Founder Answers" (old 13 to 15). Subsection numbers 1 to 15 are kept, so references like "design.md section 10" still work. A check confirmed that every non-heading line of the old file is in the new one.
+- New sections, written from the code as it is now: **Overview**; **Correctness Properties** (the 8 invariants from `tech.md` with their tests; property 8, QR size, is marked not implemented because T2.9 is open); **Error Handling** (core `CoreError`, `verify()` verdicts and precedence, log replay failures, vault refusals, API and desk error codes, each checked against the source); **Testing Strategy**.
+- Whether the diagnostics are gone in the Problems panel: **not observed by me** (I cannot see the panel). The snapshot copy under `~/.kiro/sessions/` is Kiro's own file and I did not edit it.
