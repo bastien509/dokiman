@@ -42,6 +42,7 @@ from desk.signing import CRYPTO_AVAILABLE, CryptoUnavailable, SigningError, issu
 APP_NAME = "dokiman-desk"
 VERSION = "0.1.0"
 MAX_BODY = 64 * 1024
+DRAIN_LIMIT = 1024 * 1024
 logger = logging.getLogger(APP_NAME)
 
 # ---------------------------------------------------------------------------
@@ -196,6 +197,11 @@ def make_handler(desk: Desk) -> type[BaseHTTPRequestHandler]:
             route = self.path.split("?", 1)[0].rstrip("/") or "/"
             length = int(self.headers.get("Content-Length") or 0)
             if length > MAX_BODY:
+                # Read and drop a moderately oversized body before answering, so the client
+                # is not cut off while still sending (seen as ConnectionAbortedError on Windows).
+                if length <= DRAIN_LIMIT:
+                    self.rfile.read(length)
+                self.close_connection = True
                 self._json(413, {"error": "request too large", "code": "TOO_LARGE"})
                 return
             raw = self.rfile.read(length) if length else b""
