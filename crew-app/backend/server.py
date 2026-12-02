@@ -18,7 +18,9 @@ Routes (as the backend sees them):
   POST /api/keys                 {label, issuerId, demo}         generate a key
   POST /api/keys/import          {label, issuerId, demo, seedHex} import a DEMO seed
   POST /api/records              {keyId, card, body?}            sign a record
-  POST /api/revocations          {keyId, recordId, reason}       sign a revocation request
+  POST /api/revocations          {keyId, recordId, reason}       sign, queue and send a revocation
+  GET  /api/outbox                                               queued and sent revocations
+  POST /api/outbox/flush         {}                              send what is still queued
 """
 from __future__ import annotations
 
@@ -37,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from desk.canonical import CanonicalError  # noqa: E402
 from desk.keystore import Keystore, KeystoreError  # noqa: E402
+from desk.outbox import Outbox, OutboxError  # noqa: E402
 from desk.signing import CRYPTO_AVAILABLE, CryptoUnavailable, SigningError, issue_record, revocation_request  # noqa: E402
 
 APP_NAME = "dokiman-desk"
@@ -100,8 +103,9 @@ def _str(body: dict[str, Any], key: str) -> str:
 class Desk:
     """The routes, independent of HTTP so tests can call them directly."""
 
-    def __init__(self, keystore: Keystore) -> None:
+    def __init__(self, keystore: Keystore, outbox: Outbox | None = None) -> None:
         self.ks = keystore
+        self.outbox = outbox or Outbox(keystore.path.parent.parent)
 
     def health(self) -> dict[str, Any]:
         return {
@@ -117,6 +121,8 @@ class Desk:
     def handle(self, method: str, route: str, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
         if method == "GET" and route in ("/health", "/api/health"):
             return 200, self.health()
+        if method == "GET" and route == "/api/outbox":
+            return 200, {"items": self.outbox.items()}
         if method == "GET" and route == "/api/keys":
             return 200, {"keys": [k.public() for k in self.ks.list_keys()], "keystore": self.ks.status()}
         if method != "POST":
@@ -150,7 +156,12 @@ class Desk:
         if route == "/api/revocations":
             key, info = self.ks.signing_key(_str(body, "keyId"))
             req = revocation_request(info.issuer_id, _str(body, "recordId"), _str(body, "reason"), key)
-            return 200, {"request": req, "submitTo": "https://dokiman.amah.ai/api/revocations/entries"}
+            self.outbox.add(req)
+            items = self.outbox.flush()
+            item = next(i for i in items if i["request"]["data"] == req["data"])
+            return 200, {"request": req, "outbox": item}
+        if route == "/api/outbox/flush":
+            return 200, {"items": self.outbox.flush()}
         raise ApiError(404, "NOT_FOUND")
 
 
@@ -214,7 +225,7 @@ def make_handler(desk: Desk) -> type[BaseHTTPRequestHandler]:
                     raise ApiError(400, "BAD_REQUEST", "JSON object expected")
                 status, data = desk.handle(method, route, body)
                 self._json(status, data)
-            except (ApiError, KeystoreError, SigningError, CanonicalError, CryptoUnavailable) as exc:
+            except (ApiError, KeystoreError, SigningError, CanonicalError, CryptoUnavailable, OutboxError) as exc:
                 code = getattr(exc, "code", "BAD_REQUEST")
                 status = getattr(exc, "status", None) or _STATUS_FOR.get(code, 503 if code == "CRYPTO_UNAVAILABLE" else 400)
                 self._json(status, {"error": getattr(exc, "message", str(exc)), "code": code})

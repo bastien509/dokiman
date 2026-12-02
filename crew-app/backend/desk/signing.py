@@ -32,6 +32,8 @@ CTX = {
 ENVELOPE_VERSION = 1
 MAX_ENVELOPE_BYTES = 2048
 VERIFY_URL_PREFIX = "https://dokiman.amah.ai/v#"
+# Same limit as MAX_URL_CHARS in packages/core/src/envelope.ts (QR-2).
+MAX_URL_CHARS = 900
 
 
 class CryptoUnavailable(RuntimeError):
@@ -144,6 +146,12 @@ def issue_record(card: dict[str, Any], key: IssuerKey, body: dict[str, Any] | No
     card_bytes = card_text.encode("utf-8")
     sig = key.sign(CTX["record"], card_bytes)
     envelope = encode_envelope(key_id_of(key.public_key), sig, card_bytes)
+    url_length = len(VERIFY_URL_PREFIX) + len(b64u_encode(envelope))
+    if url_length > MAX_URL_CHARS:
+        raise SigningError(
+            "CARD_TOO_LARGE",
+            f"the verification link would be {url_length} characters (limit {MAX_URL_CHARS}); shorten the text fields",
+        )
     out: dict[str, Any] = {
         "card": draft,
         "cardText": card_text,

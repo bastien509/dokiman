@@ -8,6 +8,7 @@ export type CoreErrorCode =
   | "DEMO_RULE"
   | "BODY_MISMATCH"
   | "ENVELOPE_INVALID"
+  | "CARD_TOO_LARGE"
   | "LOG_INVALID"
   | "VAULT_UNSUPPORTED_KDF"
   | "VAULT_WEAK_KDF"

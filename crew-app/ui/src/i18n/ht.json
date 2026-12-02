@@ -244,11 +244,7 @@
     "needsReview": true
   },
   "revoke.submit": {
-    "text": "Siyen demann anilasyon an",
-    "needsReview": true
-  },
-  "revoke.done": {
-    "text": "Demann anilasyon siyen. Voye l bay rejis Dokiman an:",
+    "text": "Siyen epi voye anilasyon an",
     "needsReview": true
   },
   "reason.SUPERSEDED": {
@@ -265,6 +261,30 @@
   },
   "error.prefix": {
     "text": "Pa t kapab fini:",
+    "needsReview": true
+  },
+  "outbox.title": {
+    "text": "Anilasyon biwo sa a voye",
+    "needsReview": true
+  },
+  "outbox.sent": {
+    "text": "nan rejis piblik la",
+    "needsReview": true
+  },
+  "outbox.queued": {
+    "text": "ap tann: pa t ka jwenn rejis la; l ap voye ankò",
+    "needsReview": true
+  },
+  "outbox.already": {
+    "text": "te deja anile",
+    "needsReview": true
+  },
+  "outbox.rejected": {
+    "text": "rejis la refize l",
+    "needsReview": true
+  },
+  "outbox.flush": {
+    "text": "Voye anilasyon k ap tann yo kounye a",
     "needsReview": true
   }
 }

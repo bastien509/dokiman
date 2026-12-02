@@ -76,6 +76,16 @@ def test_caps_count_code_points_and_text_must_be_nfc_and_trimmed():
     assert code(with_(holder={"name": "a\nb", "born": "2004-03-02"})) == "SCHEMA_INVALID"
 
 
+def test_link_size_limit_matches_core():
+    # Same card and outcome as packages/core/test/qr.test.ts: 2,144 characters, refused.
+    big = "😀" * 80
+    card = with_(type="BIRTH_CERTIFICATE", holder={"name": big, "born": "2004-03-02"}, subject={"place": big, "mother": big, "father": big})
+    with pytest.raises(SigningError) as e:
+        issue_record(card, KEY)
+    assert e.value.code == "CARD_TOO_LARGE"
+    assert "2144 characters (limit 900)" in str(e.value)
+
+
 def test_strict_base64url():
     assert b64u_encode(bytes([255])) == "_w"
     for bad in ("_x", "_w==", "a", "a+b/", "a b"):

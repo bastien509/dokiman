@@ -244,11 +244,7 @@
     "needsReview": true
   },
   "revoke.submit": {
-    "text": "Firmar solicitud de revocación",
-    "needsReview": true
-  },
-  "revoke.done": {
-    "text": "Solicitud de revocación firmada. Envíela al registro de Dokiman:",
+    "text": "Firmar y enviar la revocación",
     "needsReview": true
   },
   "reason.SUPERSEDED": {
@@ -265,6 +261,30 @@
   },
   "error.prefix": {
     "text": "No se pudo completar:",
+    "needsReview": true
+  },
+  "outbox.title": {
+    "text": "Revocaciones enviadas desde este escritorio",
+    "needsReview": true
+  },
+  "outbox.sent": {
+    "text": "en el registro público",
+    "needsReview": true
+  },
+  "outbox.queued": {
+    "text": "en espera: no se pudo contactar el registro; se enviará de nuevo",
+    "needsReview": true
+  },
+  "outbox.already": {
+    "text": "ya revocado",
+    "needsReview": true
+  },
+  "outbox.rejected": {
+    "text": "rechazado por el registro",
+    "needsReview": true
+  },
+  "outbox.flush": {
+    "text": "Enviar ahora las revocaciones en espera",
     "needsReview": true
   }
 }

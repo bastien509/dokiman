@@ -67,7 +67,9 @@ function deskApi(api) {
 			keyId,
 			recordId,
 			reason
-		})
+		}),
+		outbox: () => get("/outbox"),
+		flush: () => post("/outbox/flush", {})
 	};
 }
 // src/i18n/en.json
@@ -133,12 +135,17 @@ var en_default = {
 	"result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean any government, university or employer recognizes it.",
 	"revoke.title": "Revoke a record",
 	"revoke.reason": "Reason",
-	"revoke.submit": "Sign revocation request",
-	"revoke.done": "Signed revocation request. Send it to the Dokiman registry:",
+	"revoke.submit": "Sign and send revocation",
 	"reason.SUPERSEDED": "Replaced by a newer record",
 	"reason.ERROR": "Issued in error",
 	"reason.FRAUD": "Fraud",
-	"error.prefix": "Could not complete:"
+	"error.prefix": "Could not complete:",
+	"outbox.title": "Revocations sent from this desk",
+	"outbox.sent": "in the public registry",
+	"outbox.queued": "waiting: the registry could not be reached; it will be sent again",
+	"outbox.already": "already revoked",
+	"outbox.rejected": "refused by the registry",
+	"outbox.flush": "Send waiting revocations now"
 };
 // src/i18n/es.json
 var es_default = {
@@ -387,11 +394,7 @@ var es_default = {
 		"needsReview": true
 	},
 	"revoke.submit": {
-		"text": "Firmar solicitud de revocación",
-		"needsReview": true
-	},
-	"revoke.done": {
-		"text": "Solicitud de revocación firmada. Envíela al registro de Dokiman:",
+		"text": "Firmar y enviar la revocación",
 		"needsReview": true
 	},
 	"reason.SUPERSEDED": {
@@ -408,6 +411,30 @@ var es_default = {
 	},
 	"error.prefix": {
 		"text": "No se pudo completar:",
+		"needsReview": true
+	},
+	"outbox.title": {
+		"text": "Revocaciones enviadas desde este escritorio",
+		"needsReview": true
+	},
+	"outbox.sent": {
+		"text": "en el registro público",
+		"needsReview": true
+	},
+	"outbox.queued": {
+		"text": "en espera: no se pudo contactar el registro; se enviará de nuevo",
+		"needsReview": true
+	},
+	"outbox.already": {
+		"text": "ya revocado",
+		"needsReview": true
+	},
+	"outbox.rejected": {
+		"text": "rechazado por el registro",
+		"needsReview": true
+	},
+	"outbox.flush": {
+		"text": "Enviar ahora las revocaciones en espera",
 		"needsReview": true
 	}
 };
@@ -658,11 +685,7 @@ var fr_default = {
 		"needsReview": true
 	},
 	"revoke.submit": {
-		"text": "Signer la demande de révocation",
-		"needsReview": true
-	},
-	"revoke.done": {
-		"text": "Demande de révocation signée. Envoyez-la au registre Dokiman :",
+		"text": "Signer et envoyer la révocation",
 		"needsReview": true
 	},
 	"reason.SUPERSEDED": {
@@ -679,6 +702,30 @@ var fr_default = {
 	},
 	"error.prefix": {
 		"text": "Impossible de terminer :",
+		"needsReview": true
+	},
+	"outbox.title": {
+		"text": "Révocations envoyées depuis ce bureau",
+		"needsReview": true
+	},
+	"outbox.sent": {
+		"text": "dans le registre public",
+		"needsReview": true
+	},
+	"outbox.queued": {
+		"text": "en attente : registre injoignable ; nouvel envoi prévu",
+		"needsReview": true
+	},
+	"outbox.already": {
+		"text": "déjà révoqué",
+		"needsReview": true
+	},
+	"outbox.rejected": {
+		"text": "refusé par le registre",
+		"needsReview": true
+	},
+	"outbox.flush": {
+		"text": "Envoyer maintenant les révocations en attente",
 		"needsReview": true
 	}
 };
@@ -929,11 +976,7 @@ var ht_default = {
 		"needsReview": true
 	},
 	"revoke.submit": {
-		"text": "Siyen demann anilasyon an",
-		"needsReview": true
-	},
-	"revoke.done": {
-		"text": "Demann anilasyon siyen. Voye l bay rejis Dokiman an:",
+		"text": "Siyen epi voye anilasyon an",
 		"needsReview": true
 	},
 	"reason.SUPERSEDED": {
@@ -950,6 +993,30 @@ var ht_default = {
 	},
 	"error.prefix": {
 		"text": "Pa t kapab fini:",
+		"needsReview": true
+	},
+	"outbox.title": {
+		"text": "Anilasyon biwo sa a voye",
+		"needsReview": true
+	},
+	"outbox.sent": {
+		"text": "nan rejis piblik la",
+		"needsReview": true
+	},
+	"outbox.queued": {
+		"text": "ap tann: pa t ka jwenn rejis la; l ap voye ankò",
+		"needsReview": true
+	},
+	"outbox.already": {
+		"text": "te deja anile",
+		"needsReview": true
+	},
+	"outbox.rejected": {
+		"text": "rejis la refize l",
+		"needsReview": true
+	},
+	"outbox.flush": {
+		"text": "Voye anilasyon k ap tann yo kounye a",
 		"needsReview": true
 	}
 };
@@ -3892,7 +3959,10 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 	const [evidence, setEvidence] = useState([]);
 	const [result, setResult] = useState(null);
 	const [reason, setReason] = useState("SUPERSEDED");
-	const [revocation, setRevocation] = useState(null);
+	const [outbox, setOutbox] = useState([]);
+	useEffect(() => {
+		desk.outbox().then((o) => setOutbox(o.items)).catch(() => void 0);
+	}, [desk]);
 	const key = keys.find((k) => k.keyId === keyId) ?? keys[0];
 	const set = (k) => (e) => setF({
 		...f,
@@ -4353,18 +4423,36 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 			/* @__PURE__ */ jsx(Btn, {
 				disabled: busy || !result,
 				onClick: () => run(async () => {
-					const out = await desk.revoke(key.keyId, result.card.id, reason);
-					setRevocation(`${out.submitTo}\n${JSON.stringify(out.request, null, 2)}`);
+					await desk.revoke(key.keyId, result.card.id, reason);
+					setOutbox((await desk.outbox()).items);
 				}),
 				children: t("revoke.submit")
 			}),
-			revocation && /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx("p", {
-				className: "text-sm mt-2",
-				children: t("revoke.done")
-			}), /* @__PURE__ */ jsx("pre", {
-				className: "text-xs whitespace-pre-wrap break-all",
-				children: revocation
-			})] })
+			outbox.length > 0 && /* @__PURE__ */ jsxs("div", {
+				className: "mt-2",
+				children: [
+					/* @__PURE__ */ jsx("h4", {
+						className: "text-sm font-semibold",
+						children: t("outbox.title")
+					}),
+					/* @__PURE__ */ jsx("ul", {
+						className: "text-sm",
+						"aria-live": "polite",
+						children: outbox.map((it) => /* @__PURE__ */ jsxs("li", { children: [
+							/* @__PURE__ */ jsx("code", { children: it.request.data.recordId }),
+							" · ",
+							t(`outbox.${it.status}`),
+							it.seq !== void 0 && ` (#${it.seq})`,
+							it.lastError && it.status !== "sent" && ` · ${it.lastError}`
+						] }, `${it.request.data.issuerId}/${it.request.data.recordId}`))
+					}),
+					outbox.some((it) => it.status === "queued") && /* @__PURE__ */ jsx(Btn, {
+						disabled: busy,
+						onClick: () => run(async () => setOutbox((await desk.flush()).items)),
+						children: t("outbox.flush")
+					})
+				]
+			})
 		] })
 	] });
 }

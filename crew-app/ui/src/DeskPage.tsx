@@ -1,6 +1,6 @@
 import { Btn, Card, CardTitle, PageHeader } from '@kirocrew/app-sdk/ui'
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react'
-import type { DeskApi, Health, KeyInfo, SignedRecord } from './api'
+import type { DeskApi, Health, KeyInfo, OutboxItem, SignedRecord } from './api'
 import { initialLang, LANG_NAMES, LANGS, type Lang, message, type MessageKey, translator } from './i18n'
 import { Qr } from './Qr'
 
@@ -260,7 +260,10 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
   const [evidence, setEvidence] = useState<Evidence[]>([])
   const [result, setResult] = useState<SignedRecord | null>(null)
   const [reason, setReason] = useState('SUPERSEDED')
-  const [revocation, setRevocation] = useState<string | null>(null)
+  const [outbox, setOutbox] = useState<OutboxItem[]>([])
+  useEffect(() => {
+    desk.outbox().then((o) => setOutbox(o.items)).catch(() => undefined)
+  }, [desk])
   const key = keys.find((k) => k.keyId === keyId) ?? keys[0]!
   const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value })
 
@@ -450,18 +453,31 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
           disabled={busy || !result}
           onClick={() =>
             run(async () => {
-              const out = await desk.revoke(key.keyId, result!.card.id, reason)
-              setRevocation(`${out.submitTo}\n${JSON.stringify(out.request, null, 2)}`)
+              await desk.revoke(key.keyId, result!.card.id, reason)
+              setOutbox((await desk.outbox()).items)
             })
           }
         >
           {t('revoke.submit')}
         </Btn>
-        {revocation && (
-          <>
-            <p className="text-sm mt-2">{t('revoke.done')}</p>
-            <pre className="text-xs whitespace-pre-wrap break-all">{revocation}</pre>
-          </>
+        {outbox.length > 0 && (
+          <div className="mt-2">
+            <h4 className="text-sm font-semibold">{t('outbox.title')}</h4>
+            <ul className="text-sm" aria-live="polite">
+              {outbox.map((it) => (
+                <li key={`${it.request.data.issuerId}/${it.request.data.recordId}`}>
+                  <code>{it.request.data.recordId}</code> · {t(`outbox.${it.status}`)}
+                  {it.seq !== undefined && ` (#${it.seq})`}
+                  {it.lastError && it.status !== 'sent' && ` · ${it.lastError}`}
+                </li>
+              ))}
+            </ul>
+            {outbox.some((it) => it.status === 'queued') && (
+              <Btn disabled={busy} onClick={() => run(async () => setOutbox((await desk.flush()).items))}>
+                {t('outbox.flush')}
+              </Btn>
+            )}
+          </div>
         )}
       </Card>
     </>

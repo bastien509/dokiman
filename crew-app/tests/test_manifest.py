@@ -18,6 +18,8 @@ def test_manifest_fields():
     # The keystore directory is masked from every other sandboxed process.
     assert MANIFEST["credentialMasks"] == ["keys/"]
     assert "DEMO" in MANIFEST["description"]
+    # The outbox sends signed revocations to the registry API (T3.4).
+    assert MANIFEST["permissions"]["network"] is True
 
 
 def test_referenced_files_exist():
@@ -35,8 +37,10 @@ def test_bundle_imports_only_host_modules():
     assert imported and imported <= HOST_MODULES, imported - HOST_MODULES
 
 
-def test_no_ai_or_network_calls_in_the_backend():
+def test_no_ai_calls_and_network_only_in_the_outbox():
     for p in (APP_ROOT / "backend").rglob("*.py"):
         text = p.read_text(encoding="utf-8")
-        for banned in ("openai", "anthropic", "urllib.request", "requests.", "http.client"):
+        for banned in ("openai", "anthropic", "requests.", "http.client"):
             assert banned not in text, f"{banned} in {p.name}"
+        if p.name != "outbox.py":
+            assert "urllib.request" not in text, f"outbound HTTP outside outbox.py: {p.name}"

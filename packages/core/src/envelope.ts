@@ -9,6 +9,11 @@ export const ENVELOPE_VERSION = 1;
 export const MAX_ENVELOPE_BYTES = 2048;
 export const MAX_INPUT_CHARS = 4096;
 export const VERIFY_URL_PREFIX = "https://dokiman.amah.ai/v#";
+/**
+ * Longest verification link the issuer will produce (QR-2). Field caps count code points, so a
+ * card full of 4-byte characters can exceed it; issueRecord() refuses those (CARD_TOO_LARGE).
+ */
+export const MAX_URL_CHARS = 900;
 
 export interface SignatureBlock {
   keyId: Uint8Array;

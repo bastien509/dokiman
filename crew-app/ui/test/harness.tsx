@@ -20,6 +20,8 @@ const fake = {
   importKey: never,
   sign: never,
   revoke: never,
+  outbox: async () => ({ items: [] }),
+  flush: never,
 } as unknown as DeskApi
 
 createRoot(document.getElementById('app')!).render(<DeskPage desk={fake} />)

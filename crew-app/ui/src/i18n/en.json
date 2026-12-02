@@ -60,10 +60,15 @@
   "result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean any government, university or employer recognizes it.",
   "revoke.title": "Revoke a record",
   "revoke.reason": "Reason",
-  "revoke.submit": "Sign revocation request",
-  "revoke.done": "Signed revocation request. Send it to the Dokiman registry:",
+  "revoke.submit": "Sign and send revocation",
   "reason.SUPERSEDED": "Replaced by a newer record",
   "reason.ERROR": "Issued in error",
   "reason.FRAUD": "Fraud",
-  "error.prefix": "Could not complete:"
+  "error.prefix": "Could not complete:",
+  "outbox.title": "Revocations sent from this desk",
+  "outbox.sent": "in the public registry",
+  "outbox.queued": "waiting: the registry could not be reached; it will be sent again",
+  "outbox.already": "already revoked",
+  "outbox.rejected": "refused by the registry",
+  "outbox.flush": "Send waiting revocations now"
 }

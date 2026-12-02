@@ -20,7 +20,8 @@
     "os": ["macos", "linux", "windows"]
   },
   "permissions": {
-    "api": ["/apps/dokiman-desk/api"]
+    "api": ["/apps/dokiman-desk/api"],
+    "network": true
   },
   "backend": {
     "entryPoint": "backend/server.py",

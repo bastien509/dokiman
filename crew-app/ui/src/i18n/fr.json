@@ -244,11 +244,7 @@
     "needsReview": true
   },
   "revoke.submit": {
-    "text": "Signer la demande de révocation",
-    "needsReview": true
-  },
-  "revoke.done": {
-    "text": "Demande de révocation signée. Envoyez-la au registre Dokiman :",
+    "text": "Signer et envoyer la révocation",
     "needsReview": true
   },
   "reason.SUPERSEDED": {
@@ -265,6 +261,30 @@
   },
   "error.prefix": {
     "text": "Impossible de terminer :",
+    "needsReview": true
+  },
+  "outbox.title": {
+    "text": "Révocations envoyées depuis ce bureau",
+    "needsReview": true
+  },
+  "outbox.sent": {
+    "text": "dans le registre public",
+    "needsReview": true
+  },
+  "outbox.queued": {
+    "text": "en attente : registre injoignable ; nouvel envoi prévu",
+    "needsReview": true
+  },
+  "outbox.already": {
+    "text": "déjà révoqué",
+    "needsReview": true
+  },
+  "outbox.rejected": {
+    "text": "refusé par le registre",
+    "needsReview": true
+  },
+  "outbox.flush": {
+    "text": "Envoyer maintenant les révocations en attente",
     "needsReview": true
   }
 }

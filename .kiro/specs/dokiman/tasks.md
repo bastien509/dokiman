@@ -22,7 +22,7 @@ Exit: `npm test` passes; a script prints a demo record URL, verifies it, then ve
 - [x] T2.6 Generic hash-chained log, registry ops, revocation ops, head, fork detection; property 4. [REG-1..5, RVK-1]
 - [x] T2.7 `verify()` with precedence, offline flag, reasons; `describeResult()` presentation model; properties 5, 6, 7. [VER-1..7, VER-12..14 in core]
 - [x] T2.8 Vault format: KDF, HKDF, wrap, AES-GCM with AAD, passphrase change; property 3. [VLT-1..6]
-- [ ] T2.9 QR size: property 8 over max-size cards; **spike** generate QR images and scan them with a phone camera; set the final limit. [QR-2]
+- [~] T2.9 (property 8 and the CARD_TOO_LARGE guard done 2026-12-02 in core and desk; a scan with a real phone camera is still open) QR size: property 8 over max-size cards; **spike** generate QR images and scan them with a phone camera; set the final limit. [QR-2]
 - [x] T2.10 Shared test vectors in `packages/core/test-vectors/` (cards, envelopes, signatures, log entries, with fixed DEMO seed keys). [DSK-3]
 - [x] T2.11 Checklist model + matching function + allowlist test (runs on whatever data exists). [CHK-3, CHK-4] P1 Done by Claude Code: `core/src/checklists.ts`, `test/checklists/allowlist.test.ts` (9 tests), data in `data/checklists/*.json`.
 - [~] T2.12 (both hooks created with createHook 2026-12-02; firing NOT observed yet, needs a new session and a real save) Hooks with `createHook`: on save of `packages/core/src/**` run core tests (`FC_RUNS=50`); on save of `data/checklists/**` run the allowlist test. Record in the journal whether each fired, or "not observed". P1
@@ -33,7 +33,7 @@ Exit: `npm test` passes; a script prints a demo record URL, verifies it, then ve
 - [x] T3.1 Hono API: log read/append, revocation append with issuer signature check, operator countersign, vault and share blob routes, limits, CSP headers; tests with in-memory store. [REG-6, REG-7, RVK-2, RVK-3, VLT-4, SHR-1, SHR-2, SEC-1..3] P0 Done by Claude Code: `apps/web/server/app.ts`; 12 API tests with the in-memory store. Registry appends (KEY_ROTATE) over the API are not exposed: only the seed writes them.
 - [~] T3.2 `scripts/gen-demo-keys` into `.secrets/`, `scripts/seed-demo`: DEMO operator, Lycée DEMO Soleil, a DEMO civil registry, records for Nadège (ISSUED diploma, RECONSTRUCTED transcript, DECLARED birth record with 2 DEMO witnesses), one revoked record, one key rotation. [REG-9, HON-3] P0 Claude Code: seeding is `apps/web/server/seed.ts` (runs on server start when the log is empty), DEMO cast in `apps/web/src/lib/demo.ts`; no separate scripts. Demo issuer keys come from public seed strings so the web portal can sign (stated in the UI).
 - [x] T3.3 (done 2026-12-02: 47 pytest tests; installed in Kiro Crew but NOT enabled, the execution policy needs the owner to trust it in the App Store; the real signing run used the backend process on Kiro Crew's bundled Python, outside the gateway) `crew-app`: `kirocrew app init dokiman-desk --backend --ui`, Python canonical + signing, keystore, pytest on shared vectors, `kirocrew app install` and a real signing run, recorded in the journal. [DSK-1..4] P1
-- [ ] T3.4 Desk offline queue for revocations. [DSK-5] P2
+- [x] T3.4 Desk offline queue for revocations (outbox.py: queue file, send, retry; checked end to end against the real API code on a local server). [DSK-5] P2
 - [ ] T3.5 Checkpoint: decide the cut between web issuer portal and desk (design 13.5). Journal entry. Commit.
 
 ## Step 4: UI (Thu 3 Dec afternoon to evening). Visual design "A · Archive paper" supplied in `docs/brief.md`.

@@ -36,6 +36,16 @@ export interface SignedRecord {
   bodyText?: string
 }
 
+export interface OutboxItem {
+  request: { op: string; data: { issuerId: string; recordId: string; keyId: string; reason: string }; issuerSig: string }
+  status: 'queued' | 'sent' | 'already' | 'rejected'
+  queuedAt: string
+  attempts: number
+  lastTriedAt?: string
+  lastError?: string
+  seq?: number
+}
+
 export class DeskError extends Error {
   readonly code: string
   constructor(code: string, message: string) {
@@ -89,7 +99,9 @@ export function deskApi(api: AppApi) {
     sign: (keyId: string, card: unknown, body?: unknown) =>
       post<{ record: SignedRecord; signedWith: KeyInfo }>('/records', { keyId, card, ...(body ? { body } : {}) }),
     revoke: (keyId: string, recordId: string, reason: string) =>
-      post<{ request: unknown; submitTo: string }>('/revocations', { keyId, recordId, reason }),
+      post<{ request: unknown; outbox: OutboxItem }>('/revocations', { keyId, recordId, reason }),
+    outbox: () => get<{ items: OutboxItem[] }>('/outbox'),
+    flush: () => post<{ items: OutboxItem[] }>('/outbox/flush', {}),
   }
 }
 export type DeskApi = ReturnType<typeof deskApi>

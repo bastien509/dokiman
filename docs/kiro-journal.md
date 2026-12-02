@@ -226,3 +226,21 @@ The founder asked Claude Code to build the parts Kiro had not reached, in Kiro's
 - **Added:** the worst-case QR measurement, the "not used" Kiro features (MCP, custom agents, powers, Kiro CLI), the contribution split, the live health response, and a note that the desk's revocation sending (T3.4) is not built. The diagram shows it as a dashed arrow.
 - **Kept:** the screenshots and the "Why Frankenstein" section. The Windows npm workaround now lists both fixes that were seen to work: my clean reinstall and Claude Code's `--no-save` packages.
 - `npm run build -w @dokiman/web` regenerated `apps/web/dist`, which git ignores; nothing else changed. No code or test changed.
+
+## 2026-12-02 (about 23:00 to 23:33 UTC): weaknesses pass, part 1: QR size guard (T2.9) and desk revocations sent to the API (T3.4)
+The user forwarded a review of the project's weak points and asked me to fix what I can. This entry covers the two product gaps that were open tasks. The Kiro evidence gaps (MCP, custom agent, hooks firing) follow in the next entries.
+
+**T2.9, QR size (property 8)**
+- The worst case I measured for the README was confirmed: field caps count code points, so a card can exceed the 900-character link limit (QR-2). With plain ASCII at the caps, a `RECONSTRUCTED` birth record gives 1,198 characters and a `DECLARED` one 1,121; with 2-byte accents a `RECONSTRUCTED` transcript gives 1,384.
+- Fix: `issueRecord()` refuses a card whose link would exceed `MAX_URL_CHARS` (900) with `CARD_TOO_LARGE` and a sentence saying how long it would be. The Python desk has the same check (`signing.py`). Records already issued and the demo records (466 to 744) are not affected. The 23 shared vectors are unchanged.
+- **Property 8** (`packages/core/test/qr.test.ts`, 1,000 runs): every record `issueRecord()` accepts has a link of at most 900 characters that decodes to the same envelope and verifies `VALID`, and a refusal happens only when the unguarded link would be longer. The test also checks that the generator reached both sides of the limit. Python test: the 4-byte card is refused with the same message ("2144 characters (limit 900)").
+- Still open in T2.9: scanning the printed QR codes with a real phone camera.
+
+**T3.4, the desk sends revocations**
+- New `crew-app/backend/desk/outbox.py`: a signed `RECORD_REVOKE` is saved to `data/outbox.json`, then posted to `<registry>/api/log/revocations/entries` as `{data, issuerSig}`. That is the body `apps/web/server/app.ts` expects; I read the route, not a guess. Outcomes: `sent` (201, with the log seq), `already` (409), `rejected` (other 4xx, kept with the code), `queued` (network error, timeout, 5xx; retried on the next flush). The registry URL must be https, or http to loopback only.
+- Server routes: `POST /api/revocations` now signs, queues and tries to send; new `GET /api/outbox` and `POST /api/outbox/flush`. The desk page lists each revocation with its status and has a "send waiting revocations" button (strings in four languages, `needsReview`).
+- `app.json` now declares `permissions.network: true`; Kiro Crew's install summary shows that as "outbound HTTP access". I changed `test_manifest.py`: it used to ban `urllib.request` in the whole backend; now only `outbox.py` may use it.
+- **End to end, run here:** the real web server (`apps/web/server/index.ts`) on 127.0.0.1:4096 with temp data folders, then `crew-app/tools/revoke_e2e.py`. The desk imported the public DEMO seed of Lycée DEMO Soleil's 2026 key (`AlNOvECE2hM`), signed a revocation for a fresh record ID and sent it. Result: `status: sent`, `seq: 1`, and the entry appears in `GET /api/log/revocations/entries` with the operator's countersignature. A second send of the same request gave `already` (409). The server was stopped afterwards. **Not done:** a revocation from the desk to the live site. That appends to the public log, so I'm leaving it for the founder to decide.
+- **Not observed yet:** the new outbox inside the real Kiro Crew dashboard. The installed copy needs the dashboard's Sync, and `network: true` may ask for approval again.
+
+**Tests:** core 105 (was 102; +3 in `qr.test.ts`), web 14, desk 58 (was 51; +6 outbox, +1 size guard). Typecheck clean. Desk UI rebuilt (`ui/dist/index.mjs`, 94.7 kB).

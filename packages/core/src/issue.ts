@@ -1,7 +1,7 @@
 import { fromBase64url, toBase64url, utf8 } from "./bytes.js";
 import { canonicalize } from "./canonical.js";
 import { CTX, keyIdOf, sha256, sign, type SigningKey, verifySig } from "./crypto.js";
-import { encodeEnvelope } from "./envelope.js";
+import { encodeEnvelope, envelopeToUrl, MAX_URL_CHARS } from "./envelope.js";
 import { CoreError } from "./errors.js";
 import { type Body, bodyProblems, bodySchema, type Card, type CardDraft, cardSchema, type Witness } from "./record.js";
 
@@ -84,5 +84,9 @@ export function issueRecord(input: { card: CardDraft; body?: Body; key: SigningK
   const cardText = canonicalize(card);
   const sig = sign(CTX.record, utf8(cardText), key);
   const envelope = encodeEnvelope({ sigs: [{ keyId: keyIdOf(key.publicKey), sig }], cardBytes: utf8(cardText) });
+  const urlLength = envelopeToUrl(envelope).length;
+  if (urlLength > MAX_URL_CHARS) {
+    throw new CoreError("CARD_TOO_LARGE", `the verification link would be ${urlLength} characters (limit ${MAX_URL_CHARS}); shorten the text fields`);
+  }
   return { card, cardText, envelope, ...(body ? { body, bodyText } : {}) };
 }

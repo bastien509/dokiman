@@ -12,6 +12,7 @@ import pytest
 import server
 from conftest import FAST_SCRYPT
 from desk.keystore import Keystore
+from desk.outbox import Outbox
 
 SECRET = "test-proxy-secret"
 PASS = "Lycée DEMO desk passphrase"
@@ -27,7 +28,12 @@ def sign_v1(method, target, body=b"", secret=SECRET, ts=None):
 def desk_url(tmp_path, monkeypatch):
     monkeypatch.setenv("KIROCREW_PROXY_SECRET", SECRET)
     ks = Keystore(tmp_path, scrypt_params=FAST_SCRYPT, min_n=FAST_SCRYPT["n"])
-    httpd = server.Server(("127.0.0.1", 0), server.make_handler(server.Desk(ks)))
+    # No real network in tests: the registry answers "unreachable", so revocations stay queued.
+    def offline(url, body):
+        raise OSError("offline in tests")
+
+    outbox = Outbox(tmp_path, post=offline, base="https://dokiman.example")
+    httpd = server.Server(("127.0.0.1", 0), server.make_handler(server.Desk(ks, outbox)))
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
     yield f"http://127.0.0.1:{httpd.server_address[1]}"
@@ -111,6 +117,10 @@ def test_refusals_have_codes(desk_url, vectors):
     # Signed revocation request.
     status, out = call(desk_url, "POST", "/api/revocations", {"keyId": gen["keyId"], "recordId": diploma["id"], "reason": "ERROR"})
     assert status == 200 and out["request"]["op"] == "RECORD_REVOKE" and out["request"]["data"]["issuerId"] == "registre-demo-nord"
+    assert out["outbox"]["status"] == "queued" and out["outbox"]["lastError"].startswith("unreachable")
+    status, ob = call(desk_url, "GET", "/api/outbox")
+    assert status == 200 and len(ob["items"]) == 1
+    assert call(desk_url, "POST", "/api/outbox/flush", {})[1]["items"][0]["attempts"] == 2
     assert call(desk_url, "POST", "/api/revocations", {"keyId": gen["keyId"], "recordId": diploma["id"], "reason": "BORED"})[1]["code"] == "SCHEMA_INVALID"
     # Unknown route, bad JSON shape, oversize body.
     assert call(desk_url, "POST", "/api/nothing", {})[0] == 404
