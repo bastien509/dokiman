@@ -244,3 +244,38 @@ The user forwarded a review of the project's weak points and asked me to fix wha
 - **Not observed yet:** the new outbox inside the real Kiro Crew dashboard. The installed copy needs the dashboard's Sync, and `network: true` may ask for approval again.
 
 **Tests:** core 105 (was 102; +3 in `qr.test.ts`), web 14, desk 58 (was 51; +6 outbox, +1 size guard). Typecheck clean. Desk UI rebuilt (`ui/dist/index.mjs`, 94.7 kB).
+
+## 2026-12-03 (about 23:40 on 12-02 to 00:34 UTC): weaknesses pass, part 2: MCP server, custom agent, hooks observed, honesty fixes
+**1. MCP: `packages/mcp-registry` (Kiro feature: MCP)**
+- A new stdio MCP server, `dokiman-registry` (`@modelcontextprotocol/sdk` 1.32.2), with three read-only tools:
+  - `decode_record`: the card and the link length against the 900 limit, offline.
+  - `verify_record`: downloads both logs, replays every hash link and operator signature against a **pinned** operator key (`DOKIMAN_OPERATOR_PUB` or `.secrets/operator.pub`), then runs core `verify()` and `describeResult()`.
+  - `registry_status`: issuers, keys with rotation and compromise, the revocation count and both heads.
+  - No tool writes or signs anything, and none sends a record ID.
+- Tests (9, `InMemoryTransport` with a real MCP client): every shared-vector record gets its expected verdict; a forged registry entry or a different operator key gives an error, not a verdict; a pretty-printed body still verifies; a changed grade is `ALTERED` (`BODY_DIGEST`).
+- **Live run over stdio** (`packages/mcp-registry/test/stdio-live.mjs`, a separate client process launching the server as Kiro would): against https://dokiman.amah.ai the registry replayed with the operator key pinned (registry seq 6, revocation seq 0, 3 DEMO issuers). `verify_record` gave diploma VALID ISSUED, transcript VALID RECONSTRUCTED (body checked), birth VALID DECLARED (body checked), revoked REVOKED.
+- **Found by that live run:** my first version passed the body to `verify()` as text, which must be canonical, and the site serves bodies as JSON objects. The transcript and birth records came back `UNREADABLE` (`BODY_FORMAT`). Fixed: the tool parses any JSON spelling and `verify()` recomputes the digest from the canonical form. A test now covers it.
+- **Not done:** registering the server for Kiro. Writing `.kiro/settings/mcp.json` was **blocked by Kiro's permission rules** ("deny fs_write matching ... .kiro/settings/"), so the server is not in Kiro's tool list and **Kiro calling it is not observed**. The founder can create the file with this content:
+```json
+{ "mcpServers": { "dokiman-registry": { "command": "node", "args": ["--import", "tsx", "packages/mcp-registry/src/main.ts"], "env": { "DOKIMAN_REGISTRY_URL": "https://dokiman.amah.ai" }, "disabled": false, "autoApprove": [] } } }
+```
+
+**2. Custom agent: `.kiro/agents/dokiman-honesty-reviewer.json` (Kiro feature: custom agents)**
+- A read-only reviewer (tools `fs_read`, `grep`, `glob`) whose prompt checks README, UI catalogs, checklists and research against `honesty.md`. `kirocrew agent validate` printed "Checked 1 agent spec(s): 0 problem(s)."
+- `kirocrew spawn run --agent dokiman-honesty-reviewer` from the repo first said "agent ... not found": Kiro Crew only reads `~/.kiro/agents/`. I copied the spec there (`C:\Users\admin\.kiro\agents\dokiman-honesty-reviewer.json`, still there; delete it to undo). The second run was queued: "not started yet: low memory: 1.1 GB available, need 3.0 GB". After 30 minutes `kirocrew spawn list` showed "failed: never started: waiting for memory". **The agent never ran in Kiro Crew.**
+- So Kiro ran the same instructions, word for word from the spec, in a clean sub-agent (`general-task-execution`, read-only). Its report had **18 findings** (2 high, 7 medium, 9 low). What I changed:
+  - **High:** the checklist page marked any wallet record, even an altered or revoked one, as "In your wallet" under requirements that say "apostilled or legalized", and it hid those notes. Now a record counts only if `verify()` says VALID now, its trust level is shown on the chip, a record that does not verify is listed as "not Valid now", the notes are shown, and the label says the office may still ask for the original, an apostille or a legalization.
+  - **High:** `security.lead` claimed a server takeover "does not expose your papers", which contradicts the served-code caveat. Reworded.
+  - **Medium:** "a wallet only they can open" and "We cannot open your wallet" were reworded to the sanctioned "we do not have your passphrase or your key". Unsourced lines in `home.lead` and the README problem section now use `research.md` wording.
+  - **Medium:** university and UNHCR pages are now labelled as not government (new `sourceKind`, "Source page"). Document lists with no source were removed: TPS, both Brazil processes and Canada's Haiti measures now link to the source only. The transcript was removed from Canada's study permit. The DGM medical exam was added to the Dominican student permit.
+  - **Medium:** "État civil, Jacmel" became "État civil DEMO, Jacmel". The out-of-date README lines were updated.
+  - **Low:** the exact `DECLARED` sentence; "The original archive is gone" removed from the `RECONSTRUCTED` notice; a "what Valid means" line under every Valid verdict and in the desk; the offline notice now names the snapshot time; "this wallet is lost. We cannot recover it."; Chile marked `uncertain`; the UNPHU host added to the `research.md` allowlist; the unsupported "already familiar" clause cut from `research.md`.
+- **Not changed:** finding F18 (the README "Not used" line) is answered by this entry and the README update.
+
+**3. Hooks: OBSERVED FIRING (Kiro feature: agent hooks)**
+- After my `str_replace` on `packages/core/src/checklists.ts` (a doc comment), `logs/hooks.log` got: `=== core-tests-on-save | start 2026-12-03T00:25:58.131Z | end 2026-12-03T00:26:34.576Z | exit 0 | env {"FC_RUNS":"50"}`. The event was `{"session_id":"sess_89f213f5-...","hook_event_name":"PostFileSave",...,"file_path":"...packages\\core\\src\\checklists.ts"}`, with result 8 files, 105 passed.
+- After my `str_replace` on `data/checklists/br.json` (a status-note wording): `=== checklist-allowlist-on-save | start 2026-12-03T00:27:34.482Z | end 2026-12-03T00:27:37.201Z | exit 0`, `PostFileSave` on `br.json`, 9 passed.
+- So the hooks were active in this session even though `createHook` had said "active on the next session start", and the `node` command worked from Kiro's hook runner (the winpty alias is only in Git Bash). Edits made by my Python scripts did **not** fire a hook: only Kiro's own file tools raise `PostFileSave`.
+
+**Results:** core 105, MCP 9, web 14, desk 58, all passed; typecheck clean; web build 159.49 kB gzip JS; desk UI rebuilt.
+**Not fixable by me, left as they are:** real institutions (all data is DEMO by design), native review of Kreyòl, French and Spanish, a real-phone pass, and recovery of a lost passphrase. That last one is a design choice of the encrypted wallet; a recovery code is possible but not built.

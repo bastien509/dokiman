@@ -52,7 +52,7 @@
     "needsReview": true
   },
   "home.lead": {
-    "text": "Gang yo boule epi piye lekòl, inivèsite ak bibliyotèk nan Pòtoprens. Etidyan pa ka pwouve sa yo te etidye, epi moun k ap emigre pa ka pwouve kiyès yo ye. Dokiman pèmèt yon lekòl siyen yon dosye, pèmèt etidyan an kenbe l nan yon bous se li sèl ki ka louvri, epi pèmèt nenpòt moun verifye l nan kèk segonn.",
+    "text": "Gang yo boule epi piye lekòl, inivèsite ak bibliyotèk nan Pòtoprens. Anpil dosye lekòl ak inivèsite disparèt oswa pa ka jwenn, epi batistè ak lòt papye eta sivil difisil pou jwenn. Dokiman pèmèt yon lekòl siyen yon dosye, pèmèt etidyan an kenbe l nan yon bous ankripte sou telefòn li, epi pèmèt nenpòt moun verifye l nan kèk segonn.",
     "needsReview": true
   },
   "home.cta.verify": {
@@ -140,15 +140,15 @@
     "needsReview": true
   },
   "trust.DECLARED.about": {
-    "text": "Moun nan deklare l ak de temwen. Pa gen enstitisyon ki konfime l.",
+    "text": "Moun nan deklare l ak 2 temwen. Okenn enstitisyon pa konfime l.",
     "needsReview": true
   },
   "trust.RECONSTRUCTED.notice": {
-    "text": "Refè ak prèv ki rete yo epi enstitisyon an konfime l. Achiv orijinal la pa la ankò.",
+    "text": "Refè ak prèv ki rete yo epi enstitisyon an konfime l.",
     "needsReview": true
   },
   "trust.DECLARED.notice": {
-    "text": "Moun nan deklare l ak de temwen. Okenn enstitisyon pa konfime l.",
+    "text": "Moun nan deklare l ak 2 temwen. Okenn enstitisyon pa konfime l.",
     "needsReview": true
   },
   "trust.DECLARED.witnessesNotChecked": {
@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Verifye san entènèt, ak rejis ki sere sou aparèy sa a. Nou pa tcheke anilasyon ki fèt apre dat sa a.",
+    "text": "Verifye san entènèt, ak kopi rejis {time} ki sere sou aparèy sa a. Nou pa tcheke anilasyon ki fèt apre dat sa a.",
     "needsReview": true
   },
   "verify.online": {
@@ -508,7 +508,7 @@
     "needsReview": true
   },
   "wallet.lead": {
-    "text": "Dosye ou yo ak foto pyès idantite ou, ankripte sou aparèy sa a anvan nou sere anyen. Nou pa ka louvri bous ou, epi nou pa ka chanje fraz sekrè ou.",
+    "text": "Dosye ou yo ak foto pyès idantite ou, ankripte sou aparèy sa a anvan nou sere anyen. Nou pa gen fraz sekrè ou ni kle ou, epi nou pa ka chanje fraz sekrè ou.",
     "needsReview": true
   },
   "wallet.new": {
@@ -560,7 +560,7 @@
     "needsReview": true
   },
   "wallet.noRecovery": {
-    "text": "Si ou bliye fraz sekrè a, pèsonn pa ka louvri bous sa a. Menm nou.",
+    "text": "Si ou bliye fraz sekrè a, bous sa a pèdi. Nou pa ka rekipere l.",
     "needsReview": true
   },
   "wallet.busy": {
@@ -772,7 +772,7 @@
     "needsReview": true
   },
   "checklists.lead": {
-    "text": "Kondisyon ofisyèl pou demach ki pi souvan, ak lyen pou paj gouvènman yo. Règ yo chanje, kidonk toujou li paj ofisyèl la.",
+    "text": "Kondisyon pou demach ki pi souvan, ak lyen pou paj ofisyèl gouvènman oswa enstitisyon. Règ yo chanje, kidonk toujou li paj lyen an.",
     "needsReview": true
   },
   "checklists.notLegal": {
@@ -780,7 +780,7 @@
     "needsReview": true
   },
   "checklists.have": {
-    "text": "Nan bous ou",
+    "text": "Nan bous ou (biwo a ka toujou mande orijinal la, yon apostiy oswa yon legalizasyon)",
     "needsReview": true
   },
   "checklists.missing": {
@@ -856,7 +856,7 @@
     "needsReview": true
   },
   "security.lead": {
-    "text": "Nou bati Dokiman pou menm si nou pèdi sèvè a, oswa yon moun pran l, papye ou yo pa parèt.",
+    "text": "Sèvè nou an sere sèlman done ankripte, kidonk yon moun ki kopye l jwenn tèks ankripte sèlman. Limit yo anba a.",
     "needsReview": true
   },
   "security.can": {
@@ -929,6 +929,34 @@
   },
   "common.error": {
     "text": "Gen yon pwoblèm. Eseye ankò.",
+    "needsReview": true
+  },
+  "verify.validMeaning": {
+    "text": "Valab vle di dosye a pa chanje depi yo siyen l, ak yon kle rejis la bay pou enstitisyon sa a. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouvènman, inivèsite oswa patwon oblije aksepte l.",
+    "needsReview": true
+  },
+  "checklists.haveUnverified": {
+    "text": "nan bous la, men li pa Valab kounye a",
+    "needsReview": true
+  },
+  "checklists.noDocs": {
+    "text": "Sous la pa bay lis dokiman yo. Li paj lyen an.",
+    "needsReview": true
+  },
+  "checklists.source.university": {
+    "text": "Lis yon inivèsite (se pa yon paj gouvènman)",
+    "needsReview": true
+  },
+  "checklists.source.un-agency": {
+    "text": "Enfòmasyon UNHCR (se pa yon paj gouvènman)",
+    "needsReview": true
+  },
+  "doc.MEDICAL_EXAM": {
+    "text": "Egzamen medikal",
+    "needsReview": true
+  },
+  "checklists.sourcePage": {
+    "text": "Paj sous la",
     "needsReview": true
   }
 }

@@ -132,7 +132,7 @@ var en_default = {
 	"result.copy": "Copy link",
 	"result.download": "Download .dokiman.json",
 	"result.qrAlt": "QR code with the verification link for record",
-	"result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean any government, university or employer recognizes it.",
+	"result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean the facts in it are true, or that any government, university or employer recognizes it.",
 	"revoke.title": "Revoke a record",
 	"revoke.reason": "Reason",
 	"revoke.submit": "Sign and send revocation",
@@ -382,7 +382,7 @@ var es_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que un gobierno, universidad o empleador lo reconozca.",
+		"text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
 		"needsReview": true
 	},
 	"revoke.title": {
@@ -673,7 +673,7 @@ var fr_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Une vérification valide signifie que l'acte n'a pas changé et qu'il a été signé par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire qu'un gouvernement, une université ou un employeur le reconnaît.",
+		"text": "Une vérification valide signifie que l'acte n'a pas changé et qu'il a été signé par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire que les faits qu'il contient sont vrais, ni qu'un gouvernement, une université ou un employeur le reconnaît.",
 		"needsReview": true
 	},
 	"revoke.title": {
@@ -964,7 +964,7 @@ var ht_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Yon verifikasyon valab vle di dosye a pa chanje epi se yon kle rejis la konnen pou enstitisyon sa a ki siyen l. Sa pa vle di okenn gouvènman, inivèsite oswa patwon rekonèt li.",
+		"text": "Yon verifikasyon valab vle di dosye a pa chanje epi se yon kle rejis la konnen pou enstitisyon sa a ki siyen l. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouvènman, inivèsite oswa patwon rekonèt li.",
 		"needsReview": true
 	},
 	"revoke.title": {

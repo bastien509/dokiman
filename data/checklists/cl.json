@@ -1,22 +1,58 @@
 {
   "country": "CL",
-  "name": { "en": "Chile", "ht": "Chili", "fr": "Chili", "es": "Chile" },
+  "name": {
+    "en": "Chile",
+    "ht": "Chili",
+    "fr": "Chili",
+    "es": "Chile"
+  },
   "lastChecked": "2026-12-02",
-  "allowedHosts": ["uchile.cl", "chileatiende.gob.cl", "chile.gob.cl", "serviciomigraciones.cl"],
+  "allowedHosts": [
+    "uchile.cl",
+    "chileatiende.gob.cl",
+    "chile.gob.cl",
+    "serviciomigraciones.cl"
+  ],
   "processes": [
     {
       "id": "cl-degree-recognition",
-      "title": { "en": "Recognize a foreign degree (Universidad de Chile)", "ht": "Fè rekonèt yon diplòm etranje (Universidad de Chile)", "fr": "Faire reconnaître un diplôme étranger (Universidad de Chile)", "es": "Reconocer un título extranjero (Universidad de Chile)" },
+      "title": {
+        "en": "Recognize a foreign degree (Universidad de Chile)",
+        "ht": "Fè rekonèt yon diplòm etranje (Universidad de Chile)",
+        "fr": "Faire reconnaître un diplôme étranger (Universidad de Chile)",
+        "es": "Reconocer un título extranjero (Universidad de Chile)"
+      },
       "officialUrl": "https://uchile.cl/presentacion/relaciones-internacionales/revalidacion-de-titulos-extranjeros/revalidacion-y-reconocimiento-de-titulos",
       "researchRef": "R2.CL.1",
-      "status": "current",
-      "statusNote": { "en": "Route for countries without a treaty with Chile; Haiti's case is not confirmed.", "ht": "Wout pou peyi ki pa gen trete ak Chili; ka Ayiti a pa konfime.", "fr": "Voie pour les pays sans traité avec le Chili ; le cas d'Haïti n'est pas confirmé.", "es": "Vía para países sin tratado con Chile; el caso de Haití no está confirmado." },
+      "status": "uncertain",
+      "statusNote": {
+        "en": "Route for countries without a treaty with Chile; Haiti's case is not confirmed.",
+        "ht": "Wout pou peyi ki pa gen trete ak Chili; ka Ayiti a pa konfime.",
+        "fr": "Voie pour les pays sans traité avec le Chili ; le cas d'Haïti n'est pas confirmé.",
+        "es": "Vía para países sin tratado con Chile; el caso de Haití no está confirmado."
+      },
       "requires": [
-        { "doc": "DIPLOMA", "when": "always", "note": "apostilled or legalized; digital copies only" },
-        { "doc": "TRANSCRIPT", "when": "always", "note": "apostilled or legalized" },
-        { "doc": "TRANSLATION", "when": "depends", "note": "Spanish translation of documents in another language" },
-        { "doc": "PASSPORT", "when": "always" }
-      ]
+        {
+          "doc": "DIPLOMA",
+          "when": "always",
+          "note": "apostilled or legalized; digital copies only"
+        },
+        {
+          "doc": "TRANSCRIPT",
+          "when": "always",
+          "note": "apostilled or legalized"
+        },
+        {
+          "doc": "TRANSLATION",
+          "when": "depends",
+          "note": "Spanish translation of documents in another language"
+        },
+        {
+          "doc": "PASSPORT",
+          "when": "always"
+        }
+      ],
+      "sourceKind": "university"
     }
   ]
 }

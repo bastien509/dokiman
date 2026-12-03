@@ -18,6 +18,7 @@ export const DOC_KINDS = [
   "POLICE_RECORD",
   "TRANSLATION",
   "ATTESTATION_LETTER",
+  "MEDICAL_EXAM",
 ] as const;
 export type DocKind = (typeof DOC_KINDS)[number];
 
@@ -37,10 +38,13 @@ export const checklistSchema = z.strictObject({
         officialUrl: z.string().url(),
         researchRef: z.string().regex(/^R\d+\.[A-Z]{2}\.\d+$/),
         status: z.enum(["current", "uncertain"]),
+        /** Who publishes the linked page. "government" is the default; others are labelled as such. */
+        sourceKind: z.enum(["government", "university", "un-agency"]).optional(),
         statusNote: langText.optional(),
         requires: z
           .array(z.strictObject({ doc: z.enum(DOC_KINDS), when: z.enum(["always", "depends"]), note: z.string().optional() }))
-          .min(1),
+          // Empty when the source does not list the documents: the page links to the source only.
+          .max(20),
       }),
     )
     .min(1),
@@ -60,7 +64,11 @@ export function hostAllowed(url: string, allowedHosts: readonly string[]): boole
   return allowedHosts.some((h) => host === h || host.endsWith(`.${h}`));
 }
 
-/** Problems with a checklist file; empty means it may be shown. */
+/**
+ * Problems with a checklist file; empty means it may be shown. A process may list no documents
+ * when its source does not name them (the page then links to the source only), and a page not
+ * published by a government must say who publishes it (`sourceKind`), honesty.md.
+ */
 export function checklistProblems(raw: unknown): string[] {
   const parsed = checklistSchema.safeParse(raw);
   if (!parsed.success) return parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);

@@ -1,42 +1,89 @@
 {
   "country": "CA",
-  "name": { "en": "Canada", "ht": "Kanada", "fr": "Canada", "es": "Canadá" },
+  "name": {
+    "en": "Canada",
+    "ht": "Kanada",
+    "fr": "Canada",
+    "es": "Canadá"
+  },
   "lastChecked": "2026-12-02",
-  "allowedHosts": ["canada.ca", "ircc.canada.ca"],
+  "allowedHosts": [
+    "canada.ca",
+    "ircc.canada.ca"
+  ],
   "processes": [
     {
       "id": "ca-study-permit",
-      "title": { "en": "Study permit (IRCC)", "ht": "Pèmi etid (IRCC)", "fr": "Permis d'études (IRCC)", "es": "Permiso de estudios (IRCC)" },
+      "title": {
+        "en": "Study permit (IRCC)",
+        "ht": "Pèmi etid (IRCC)",
+        "fr": "Permis d'études (IRCC)",
+        "es": "Permiso de estudios (IRCC)"
+      },
       "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html",
       "researchRef": "R2.CA.1",
       "status": "current",
       "requires": [
-        { "doc": "ADMISSION_LETTER", "when": "always" },
-        { "doc": "PASSPORT", "when": "always", "note": "proof of identity" },
-        { "doc": "PROOF_OF_FUNDS", "when": "always" },
-        { "doc": "ATTESTATION_LETTER", "when": "depends", "note": "provincial attestation letter (PAL) unless exempt" },
-        { "doc": "TRANSCRIPT", "when": "depends", "note": "often asked by schools and visa offices" }
+        {
+          "doc": "ADMISSION_LETTER",
+          "when": "always"
+        },
+        {
+          "doc": "PASSPORT",
+          "when": "always",
+          "note": "proof of identity"
+        },
+        {
+          "doc": "PROOF_OF_FUNDS",
+          "when": "always"
+        },
+        {
+          "doc": "ATTESTATION_LETTER",
+          "when": "depends",
+          "note": "provincial attestation letter (PAL) unless exempt"
+        }
       ]
     },
     {
       "id": "ca-eca",
-      "title": { "en": "Educational Credential Assessment (ECA)", "ht": "Evalyasyon diplòm (ECA)", "fr": "Évaluation des diplômes d'études (EDE)", "es": "Evaluación de credenciales educativas (ECA)" },
+      "title": {
+        "en": "Educational Credential Assessment (ECA)",
+        "ht": "Evalyasyon diplòm (ECA)",
+        "fr": "Évaluation des diplômes d'études (EDE)",
+        "es": "Evaluación de credenciales educativas (ECA)"
+      },
       "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/standard-requirements/educational-credential-assessment.html",
       "researchRef": "R2.CA.3",
       "status": "current",
       "requires": [
-        { "doc": "DIPLOMA", "when": "always" },
-        { "doc": "TRANSCRIPT", "when": "always" }
+        {
+          "doc": "DIPLOMA",
+          "when": "always"
+        },
+        {
+          "doc": "TRANSCRIPT",
+          "when": "always"
+        }
       ]
     },
     {
       "id": "ca-haiti-measures",
-      "title": { "en": "Temporary measures for Haitian nationals in Canada", "ht": "Mezi tanporè pou Ayisyen ki Kanada", "fr": "Mesures temporaires pour les Haïtiens au Canada", "es": "Medidas temporales para haitianos en Canadá" },
+      "title": {
+        "en": "Temporary measures for Haitian nationals in Canada",
+        "ht": "Mezi tanporè pou Ayisyen ki Kanada",
+        "fr": "Mesures temporaires pour les Haïtiens au Canada",
+        "es": "Medidas temporales para haitianos en Canadá"
+      },
       "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/haiti-2024/canada-tr-measures.html",
       "researchRef": "R2.CA.2",
       "status": "uncertain",
-      "statusNote": { "en": "Check the end date on the IRCC page.", "ht": "Tcheke dat fen an sou paj IRCC a.", "fr": "Vérifiez la date de fin sur la page d'IRCC.", "es": "Verifique la fecha de fin en la página de IRCC." },
-      "requires": [{ "doc": "PASSPORT", "when": "always" }]
+      "statusNote": {
+        "en": "Check the end date on the IRCC page.",
+        "ht": "Tcheke dat fen an sou paj IRCC a.",
+        "fr": "Vérifiez la date de fin sur la page d'IRCC.",
+        "es": "Verifique la fecha de fin en la página de IRCC."
+      },
+      "requires": []
     }
   ]
 }

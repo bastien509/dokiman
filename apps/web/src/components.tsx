@@ -114,6 +114,7 @@ export function ResultView({ result, body }: { result: VerifyResult; body?: unkn
           <p>{t(`${p.verdictKey}.sub`)}</p>
         </div>
       </div>
+      {result.verdict === "VALID" && <p className="small">{t("verify.validMeaning")}</p>}
       {p.demoBanner && <p className="chip warn">DEMO</p>}
       {card && (
         <div className="card stamp-in">
@@ -197,7 +198,9 @@ export function ResultView({ result, body }: { result: VerifyResult; body?: unkn
         </ul>
       )}
       <p className="small muted">
-        {t(p.offlineNoticeKey ?? "verify.online")} {t("verify.snapshot", { time: new Date(p.snapshotAt).toLocaleString() })}
+        {p.offlineNoticeKey
+          ? t(p.offlineNoticeKey, { time: new Date(p.snapshotAt).toLocaleString() })
+          : `${t("verify.online")} ${t("verify.snapshot", { time: new Date(p.snapshotAt).toLocaleString() })}`}
       </p>
     </div>
   );

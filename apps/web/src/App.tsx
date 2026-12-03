@@ -70,7 +70,7 @@ export function App() {
   else if (path === "/wallet") page = <WalletPage trust={trust} wallet={wallet} setWallet={setWallet} />;
   else if (path === "/issuer") page = <Issuer trust={trust} onChanged={refreshTrust} />;
   else if (path === "/registry") page = <Registry trust={trust} />;
-  else if (path === "/checklists") page = <Checklists wallet={wallet} />;
+  else if (path === "/checklists") page = <Checklists trust={trust} wallet={wallet} />;
   else if (path === "/security") page = <Security />;
   else if (path.startsWith("/s/")) page = <Share trust={trust} id={path.slice(3)} keyText={route.hash} />;
   else page = <Home trust={trust} />;

@@ -141,7 +141,7 @@ export function demoRecords(): DemoRecord[] {
     id: birthId,
     type: "BIRTH_CERTIFICATE",
     trust: "DECLARED",
-    declaredInstitution: "État civil, Jacmel (register out of reach)",
+    declaredInstitution: "État civil DEMO, Jacmel (register out of reach)",
     holderKey: toBase64url(holderKey.publicKey),
     issued: "2026-11-20",
     holder: HOLDER,

@@ -57,7 +57,7 @@
   "result.copy": "Copy link",
   "result.download": "Download .dokiman.json",
   "result.qrAlt": "QR code with the verification link for record",
-  "result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean any government, university or employer recognizes it.",
+  "result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean the facts in it are true, or that any government, university or employer recognizes it.",
   "revoke.title": "Revoke a record",
   "revoke.reason": "Reason",
   "revoke.submit": "Sign and send revocation",

@@ -232,7 +232,7 @@
     "needsReview": true
   },
   "result.meaning": {
-    "text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que un gobierno, universidad o empleador lo reconozca.",
+    "text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
     "needsReview": true
   },
   "revoke.title": {

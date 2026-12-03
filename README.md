@@ -12,7 +12,7 @@
 
 Armed groups have burned and looted schools, universities and libraries in Port-au-Prince. UNICEF counted 284 schools destroyed in 2024 and 47 more in January 2025, and in October 2025 more than 1,600 schools in and around the capital were closed. Haiti's National Library was ransacked in April 2024. Civil-status extracts come from the National Archives in Port-au-Prince, and many people find them hard or impossible to obtain. Sources: [`docs/research.md`](docs/research.md), section R1.
 
-When a school's archive is gone, a graduate has no way to prove what they studied, for example when applying to study or work in the Dominican Republic, Chile, Brazil, Canada or the United States.
+When a school's archive is gone, a graduate may have no record to show, while the study and degree-recognition processes listed in [`docs/research.md`](docs/research.md) (section R2) ask for diplomas and transcripts.
 
 ## What Dokiman does
 
@@ -23,7 +23,7 @@ When a school's archive is gone, a graduate has no way to prove what they studie
 | **Wallet** | Records and ID photos are encrypted in the browser (PBKDF2-SHA256 with 600,000 iterations, then AES-256-GCM) before they are saved. The server stores ciphertext only. ID photos are re-encoded to drop location data. |
 | **Verifier** | Scan the QR or paste the link; the check runs on the device. Five verdicts: Valid, Altered, Revoked, Unknown issuer, Unreadable. Offline, it uses the last saved copy of the registry and says so. |
 | **Public registry** | An append-only, hash-chained, tamper-evident log of institutions, keys and revocations, signed by the operator and checked again on every device. |
-| **What do I need?** | 10 official processes in 5 countries, with the documents each one asks for, matched on the device against what is in the wallet. Official links only, enforced by a test. |
+| **What do I need?** | 10 processes in 5 countries, with the documents each source names, matched on the device against wallet records that verify as Valid (with their trust level). Links are on an allowlist enforced by a test; university and UNHCR pages are labelled as not government. |
 
 There is no AI in the product. Every verdict comes from signatures that anyone can check.
 
@@ -63,11 +63,11 @@ flowchart LR
   W -->|"ciphertext only"| S[("API<br/>vault and share-link blobs")]
   R --> V["Verifier on any phone<br/>verify() runs on the device"]
   L[("Append-only log<br/>issuers · keys · revocations<br/>signed by the operator")] -->|"whole log, no record ID sent"| V
-  D -.->|"issuer-signed revocation"| L
+  D -->|"issuer-signed revocation<br/>(queued when offline)"| L
   P -->|"issuer-signed revocation"| L
 ```
 
-- **One core.** `packages/core` (TypeScript) holds every rule: canonical JSON, record schemas, trust-level rules, signing, the log, `verify()` and the vault. The web app and the API call the same functions. The desk re-implements only canonical encoding and signing in Python, held to the core by the shared vectors. The dashed arrow is not built yet: the desk signs a revocation request, and sending it is task T3.4.
+- **One core.** `packages/core` (TypeScript) holds every rule: canonical JSON, record schemas, trust-level rules, signing, the log, `verify()` and the vault. The web app and the API call the same functions. The desk re-implements only canonical encoding and signing in Python, held to the core by the shared vectors. The desk keeps signed revocations in an outbox and sends them to the registry API, retrying when it was offline.
 - **The QR is the record.** The link is `https://dokiman.amah.ai/v#<envelope>`. The signed record sits in the URL fragment, which browsers never send to the server, so checking a record tells the server nothing about it.
 - **Rotation versus compromise.** A school can rotate its key (the new key is signed by the old one); records issued before the rotation stay Valid. A key reported stolen revokes everything it signed, because the signer chooses the issue date and a thief could backdate.
 
@@ -75,7 +75,7 @@ Full design: [`.kiro/specs/dokiman/design.md`](.kiro/specs/dokiman/design.md). R
 
 ## Dokiman Desk, the Kiro Crew app
 
-`crew-app/` is **dokiman-desk**. It has a Python backend that signs with Ed25519 (`cryptography`), a keystore encrypted with a passphrase (scrypt, then AES-256-GCM) in the app's data folder, and a page inside the Kiro Crew dashboard. A school signs `ISSUED` and `RECONSTRUCTED` records there and gets a QR code, a link and a `.dokiman.json` file. Evidence files are hashed in the browser and never uploaded. Every request except the health check must carry Kiro Crew's gateway signature, and the backend checks it with Kiro Crew's own function. The keystore folder is declared in `credentialMasks`, so Kiro Crew hides it from other sandboxed processes.
+`crew-app/` is **dokiman-desk**. It has a Python backend that signs with Ed25519 (`cryptography`), a keystore encrypted with a passphrase (scrypt, then AES-256-GCM) in the app's data folder, and a page inside the Kiro Crew dashboard. A school signs `ISSUED` and `RECONSTRUCTED` records there and gets a QR code, a link and a `.dokiman.json` file. Evidence files are hashed in the browser and never uploaded. Revocations go into an outbox and are sent to the registry API; when the school is offline they wait and are sent later ([`outbox.py`](crew-app/backend/desk/outbox.py), checked end to end against the API code on a local server). Every request except the health check must carry Kiro Crew's gateway signature, and the backend checks it with Kiro Crew's own function. The keystore folder is declared in `credentialMasks`, so Kiro Crew hides it from other sandboxed processes.
 
 ![Dokiman Desk inside Kiro Crew: a signed DEMO diploma with its QR code and ISSUED stamp](docs/img/desk-in-kiro-crew.png)
 
@@ -87,17 +87,17 @@ kirocrew app install ./crew-app      # then trust and enable "Dokiman Desk" in t
 
 ## Measured results
 
-I ran everything below on 2 Dec 2026, on commit `982c3aa`.
+I ran everything below on 2 and 3 Dec 2026.
 
 | What | Result |
 |---|---|
-| Automated tests | **167 passing**: core 102 and web 14 (`npm test`, Vitest), desk 51 (pytest) |
-| Property-based tests | 7 fast-check properties, 1,000 runs each: sign then verify is always Valid and a changed byte never is; canonical encoding is stable; the vault round-trips and detects tampering; log edits, removals, inserts and reorders are detected; `DECLARED` is never shown as institution-confirmed; revocation wins; `verify()` never throws. The 8th property, QR size, is not written yet |
+| Automated tests | **186 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 58 (pytest) |
+| Property-based tests | 8 fast-check properties, 1,000 runs each: sign then verify is always Valid and a changed byte never is; canonical encoding is stable; the vault round-trips and detects tampering; log edits, removals, inserts and reorders are detected; `DECLARED` is never shown as institution-confirmed; revocation wins; `verify()` never throws; every issued record's QR link fits the 900-character limit and decodes to the same bytes |
 | TypeScript and Python agree | the desk reproduces all 3 issuer-signed vector records byte for byte, signatures included (Ed25519 is deterministic) |
 | QR link length, demo records | 466 to 744 characters (`ISSUED` 466 and 469, `DECLARED` 722, `RECONSTRUCTED` 744). The design limit is 900 |
-| QR link length, worst case | an `ISSUED` birth record with every text field at its 80-character cap: 864 characters in plain Latin letters, **2,144** with 4-byte characters such as emoji. So the 900 limit is not guaranteed yet (task T2.9) |
-| Page weight | 158 kB gzip JavaScript and 3.2 kB gzip CSS (Vite's build report); no `src` or `href` to an outside origin in the built files |
-| Languages | 233 interface strings in English, Kreyòl, French and Spanish. All 699 non-English strings were drafted by AI and are marked `needsReview` |
+| QR link length, worst case | the field caps count characters, so a card full of long text could reach **2,144** characters (emoji) or 1,198 (plain letters, `RECONSTRUCTED` birth record). The issuer now refuses any card whose link would pass 900 (`CARD_TOO_LARGE`), in TypeScript and Python, and property 8 checks it |
+| Page weight | 159 kB gzip JavaScript and 3.2 kB gzip CSS (Vite's build report); no `src` or `href` to an outside origin in the built files |
+| Languages | 240 interface strings in English, Kreyòl, French and Spanish. All 720 non-English strings were drafted by AI and are marked `needsReview` |
 | Live site | `https://dokiman.amah.ai/api/health` answers `{"ok":true,"registrySeq":6,"revocationSeq":0}` |
 
 ## Security and privacy
@@ -116,8 +116,10 @@ Kiro did the spec-first work and Claude Code built the website. Counted by lines
 - **Spec:** `.kiro/specs/dokiman/` with EARS requirements, a design and a task list. The IDE's spec checker later flagged missing sections in `design.md`, and it was restructured to fix them.
 - **Core and tests:** the core engine with its property-based tests, plus the shared test vectors.
 - **Dokiman Desk:** the whole Kiro Crew app and its tests. The Kiro Crew CLI scaffolded and installed it, and the dashboard runs it.
-- **Agent hooks:** two, created with `createHook`: core tests on save, and the checklist allowlist test on save. Their commands were run by hand; **a hook firing by itself has not been observed yet**.
-- **Not used:** MCP servers, custom agents, powers, Kiro CLI.
+- **Agent hooks:** two, created with `createHook`, both **observed firing** on 3 Dec 2026 when Kiro saved a matching file: core tests on save of `packages/core/src` (105 passed in 36 s at 50 runs per property) and the checklist allowlist test on save of `data/checklists` (9 passed). Each firing is a line in the ignored `logs/hooks.log`, with Kiro's `PostFileSave` event.
+- **MCP:** `packages/mcp-registry`, an MCP server (stdio) with three read-only tools: `decode_record`, `verify_record` and `registry_status`. It replays the live registry against the pinned operator key, then answers with the same `verify()` the site uses. Tested with a real MCP client over stdio against https://dokiman.amah.ai: all four demo records got their expected verdicts. A call from inside Kiro still needs `.kiro/settings/mcp.json`, which Kiro's safety rules do not let the agent write; the [journal](docs/kiro-journal.md) has the exact file.
+- **Custom agent:** [`.kiro/agents/dokiman-honesty-reviewer.json`](.kiro/agents/dokiman-honesty-reviewer.json), a read-only reviewer for the honesty rules; `kirocrew agent validate` found 0 problems. Kiro Crew could not start it (the machine had 1.1 GB of free memory, and an agent needs 3 GB), so Kiro ran the same instructions in a clean sub-agent. It reported 18 findings, among them a checklist that showed a record that did not verify as covering a requirement for an apostille, and a security-page line claiming more than the rules allow. They are fixed (journal).
+- **Not used:** powers, Kiro CLI.
 
 **Claude Code** (not a Kiro surface) built `apps/web` (API and site), the demo data, the checklists, `docs/research.md` and the deployment, following Kiro's spec and steering.
 
@@ -142,10 +144,11 @@ On Windows, npm sometimes skips native optional packages ([npm/cli#4828](https:/
 
 ```
 packages/core     records, trust levels, signing, verify(), hash-chained log, vault, checklists
+packages/mcp-registry  MCP server for Kiro: decode and verify records against the live registry
 apps/web          Hono API + React site (dokiman.amah.ai)
 crew-app          Dokiman Desk, the Kiro Crew app (Python backend + dashboard page)
 data/checklists   official requirements for DO, CL, BR, CA, US (sources in docs/research.md)
-.kiro/            steering, spec, hooks
+.kiro/            steering, spec, hooks, custom agent
 docs/             brief, research, Kiro journal, screenshots
 deploy/           nginx site, PM2 file, deployment steps
 scripts/          screenshots, hook runner
@@ -155,7 +158,7 @@ scripts/          screenshots, hook runner
 
 - **No real institution yet.** Next: a pilot with one Haitian school or university that still holds its records, and a reviewed onboarding step for real issuer keys (the demo registry adds keys automatically).
 - Kreyòl, French and Spanish need a review by native speakers.
-- Open tasks: the QR size property and a scan test on a real phone (T2.9), the honesty and secret-scan scripts (T2.13), sending revocations from the desk to the API (T3.4), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone.
+- Open tasks: a scan test with a real phone camera (T2.9), the honesty and secret-scan scripts (T2.13), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone. Not observed yet: the desk's outbox inside the real Kiro Crew dashboard, and Kiro calling the MCP server.
 
 ## License
 

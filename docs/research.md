@@ -20,7 +20,7 @@ Task T1b. Compiled by Claude Code (not a Kiro surface) on 2026-12-02 from web se
 
 Official links only. Each process has a `status`. These are what a Haitian student or graduate is likely to face; they are a starting point, not legal advice.
 
-### Dominican Republic (`do`), allowlist: `migracion.gob.do`, `mescyt.gob.do`, `mirex.gob.do`
+### Dominican Republic (`do`), allowlist: `migracion.gob.do`, `mescyt.gob.do`, `mirex.gob.do`, `internacionalizacion.unphu.edu.do` (a university checklist, not DGM; labelled as such)
 | ID | Process | Documents named by the source | Source | Status |
 |---|---|---|---|---|
 | R2.DO.1 | Student permit (Permiso de Estudiante, DGM) | Passport valid ≥ 6 months; student visa (E); admission or enrolment letter; health insurance approved by DGM; proof of funds; DGM medical exams; Dominican police record if in the country > 6 months. | [DGM, información adicional permiso de estudiante (PDF)](https://migracion.gob.do/wp-content/uploads/2022/12/1.-INFORMACION-ADICIONAL-PERMISO-DE-ESTUDIANTE.pdf) | current |
@@ -53,7 +53,7 @@ Official links only. Each process has a `status`. These are what a Haitian stude
 ## R3. Why verifiable records help (design claims)
 
 - Apostille and legalization verify the authenticity of a document, not its academic content (R2.CL.1 source). A destroyed archive cannot apostille what it no longer holds; that is the gap Dokiman's `RECONSTRUCTED` and `DECLARED` levels fill, honestly labelled.
-- The Brazilian humanitarian visa is itself checked by QR code (UNHCR page above): QR verification is already familiar to the users and officers Dokiman serves.
+- The Brazilian humanitarian visa is itself checked by QR code (UNHCR page above).
 
 ## Open research items
 

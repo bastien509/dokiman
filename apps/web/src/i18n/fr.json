@@ -52,7 +52,7 @@
     "needsReview": true
   },
   "home.lead": {
-    "text": "Des gangs ont brûlé et pillé des écoles, des universités et des bibliothèques à Port-au-Prince. Les étudiants ne peuvent plus prouver ce qu'ils ont étudié, et les migrants ne peuvent pas prouver qui ils sont. Dokiman permet à une école de signer un dossier, à l'étudiant de le garder dans un portefeuille que lui seul peut ouvrir, et à n'importe qui de le vérifier en quelques secondes.",
+    "text": "Des gangs ont brûlé et pillé des écoles, des universités et des bibliothèques à Port-au-Prince. Beaucoup de dossiers scolaires et universitaires ont disparu ou sont inaccessibles, et les actes d'état civil sont difficiles à obtenir. Dokiman permet à une école de signer un dossier, à l'étudiant de le garder dans un portefeuille chiffré sur son téléphone, et à n'importe qui de le vérifier en quelques secondes.",
     "needsReview": true
   },
   "home.cta.verify": {
@@ -140,15 +140,15 @@
     "needsReview": true
   },
   "trust.DECLARED.about": {
-    "text": "Déclaré par le titulaire avec deux témoins. Aucun établissement ne le confirme.",
+    "text": "Déclaré par le titulaire avec 2 témoins. Confirmé par aucun établissement.",
     "needsReview": true
   },
   "trust.RECONSTRUCTED.notice": {
-    "text": "Reconstitué à partir des preuves qui restent et confirmé par l'établissement. Les archives d'origine ont disparu.",
+    "text": "Reconstitué à partir des preuves qui restent et confirmé par l'établissement.",
     "needsReview": true
   },
   "trust.DECLARED.notice": {
-    "text": "Déclaré par le titulaire avec deux témoins. Aucun établissement ne l'a confirmé.",
+    "text": "Déclaré par le titulaire avec 2 témoins. Confirmé par aucun établissement.",
     "needsReview": true
   },
   "trust.DECLARED.witnessesNotChecked": {
@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Vérifié hors ligne, avec le registre enregistré sur cet appareil. Les révocations après cette date ne sont pas vérifiées.",
+    "text": "Vérifié hors ligne, avec la copie du registre du {time} enregistrée sur cet appareil. Les révocations après cette date ne sont pas vérifiées.",
     "needsReview": true
   },
   "verify.online": {
@@ -508,7 +508,7 @@
     "needsReview": true
   },
   "wallet.lead": {
-    "text": "Vos dossiers et photos de pièces d'identité, chiffrés sur cet appareil avant tout enregistrement. Nous ne pouvons pas ouvrir votre portefeuille ni réinitialiser votre phrase secrète.",
+    "text": "Vos dossiers et photos de pièces d'identité, chiffrés sur cet appareil avant tout enregistrement. Nous n'avons ni votre phrase secrète ni votre clé, et nous ne pouvons pas réinitialiser votre phrase secrète.",
     "needsReview": true
   },
   "wallet.new": {
@@ -560,7 +560,7 @@
     "needsReview": true
   },
   "wallet.noRecovery": {
-    "text": "Si vous oubliez la phrase secrète, personne ne pourra ouvrir ce portefeuille. Pas même nous.",
+    "text": "Si vous oubliez la phrase secrète, ce portefeuille est perdu. Nous ne pouvons pas le récupérer.",
     "needsReview": true
   },
   "wallet.busy": {
@@ -772,7 +772,7 @@
     "needsReview": true
   },
   "checklists.lead": {
-    "text": "Les exigences officielles des démarches courantes, avec les liens vers les pages gouvernementales. Les règles changent : lisez toujours la page officielle.",
+    "text": "Les exigences des démarches courantes, avec des liens vers des pages officielles de gouvernements ou d'établissements. Les règles changent : lisez toujours la page liée.",
     "needsReview": true
   },
   "checklists.notLegal": {
@@ -780,7 +780,7 @@
     "needsReview": true
   },
   "checklists.have": {
-    "text": "Dans votre portefeuille",
+    "text": "Dans votre portefeuille (le service peut quand même demander l'original, une apostille ou une légalisation)",
     "needsReview": true
   },
   "checklists.missing": {
@@ -856,7 +856,7 @@
     "needsReview": true
   },
   "security.lead": {
-    "text": "Dokiman est conçu pour que la perte de notre serveur, ou sa prise de contrôle, n'expose pas vos papiers.",
+    "text": "Notre serveur ne stocke que des données chiffrées : qui le copie n'obtient que du texte chiffré. Les limites sont détaillées ci-dessous.",
     "needsReview": true
   },
   "security.can": {
@@ -929,6 +929,34 @@
   },
   "common.error": {
     "text": "Un problème est survenu. Réessayez.",
+    "needsReview": true
+  },
+  "verify.validMeaning": {
+    "text": "Valide signifie inchangé depuis la signature, par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire que les faits sont vrais, ni qu'un gouvernement, une université ou un employeur doit l'accepter.",
+    "needsReview": true
+  },
+  "checklists.haveUnverified": {
+    "text": "dans le portefeuille, mais pas Valide maintenant",
+    "needsReview": true
+  },
+  "checklists.noDocs": {
+    "text": "La source ne donne pas la liste des documents. Lisez la page liée.",
+    "needsReview": true
+  },
+  "checklists.source.university": {
+    "text": "Liste d'une université (pas une page gouvernementale)",
+    "needsReview": true
+  },
+  "checklists.source.un-agency": {
+    "text": "Information du HCR (pas une page gouvernementale)",
+    "needsReview": true
+  },
+  "doc.MEDICAL_EXAM": {
+    "text": "Examen médical",
+    "needsReview": true
+  },
+  "checklists.sourcePage": {
+    "text": "Page source",
     "needsReview": true
   }
 }

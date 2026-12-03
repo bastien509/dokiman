@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { type Checklist, checklistSchema, decodeEnvelope, type DocKind, docForRecordType, envelopeFromInput, fromUtf8, matchChecklist } from "@dokiman/core";
+import { type Checklist, checklistSchema, type DocKind, docForRecordType, matchChecklist, type TrustLevel, verify } from "@dokiman/core";
+import type { TrustState } from "../App";
 import br from "../../../../data/checklists/br.json";
 import ca from "../../../../data/checklists/ca.json";
 import cl from "../../../../data/checklists/cl.json";
@@ -11,38 +12,42 @@ import type { OpenWallet } from "../lib/wallet";
 
 const LISTS: Checklist[] = [dom, ca, us, cl, br].map((c) => checklistSchema.parse(c));
 
-function walletDocs(w: OpenWallet | null): Set<DocKind> | undefined {
+interface WalletDocs {
+  /** Documents backed by a record that verifies as VALID now, with its trust level. */
+  have: Map<DocKind, TrustLevel | "PHOTO">;
+  /** Documents whose only records do not verify as VALID now (altered, revoked, unknown issuer, or no registry). */
+  unverified: Set<DocKind>;
+}
+/**
+ * Which documents the wallet holds, decided on this device. A record counts only when it
+ * verifies as VALID against the registry right now (honesty.md: a record that does not verify
+ * must not look like it covers a requirement). Its trust level is shown with it.
+ */
+function walletDocs(w: OpenWallet | null, trust: TrustState): WalletDocs | undefined {
   if (!w) return undefined;
-  const have = new Set<DocKind>();
+  const out: WalletDocs = { have: new Map(), unverified: new Set() };
+  const ctx = trust.status === "ready" ? trust.snap.ctx : undefined;
   for (const e of w.entries.values()) {
     if (e.kind === "photo") {
-      if (e.doc === "PASSPORT") have.add("PASSPORT");
-    } else {
-      const type = typeFromUrl(e.url);
-      if (type) have.add(docForRecordType(type));
+      if (e.doc === "PASSPORT" && !out.have.has("PASSPORT")) out.have.set("PASSPORT", "PHOTO");
+      continue;
     }
+    const r = ctx ? verify(e.url, ctx, e.body) : undefined;
+    const type = r?.card?.type;
+    if (!r || !type) continue;
+    const doc = docForRecordType(type);
+    if (r.verdict === "VALID" && r.trust) out.have.set(doc, r.trust);
+    else out.unverified.add(doc);
   }
-  return have;
+  for (const d of out.have.keys()) out.unverified.delete(d);
+  return out;
 }
-
-function typeFromUrl(url: string): "DIPLOMA" | "TRANSCRIPT" | "BIRTH_CERTIFICATE" | undefined {
-  const m = /"type":"(DIPLOMA|TRANSCRIPT|BIRTH_CERTIFICATE)"/.exec(decodeCard(url));
-  return m?.[1] as "DIPLOMA" | "TRANSCRIPT" | "BIRTH_CERTIFICATE" | undefined;
-}
-/** Reads the card text to know the document type. Only for matching; verification is separate. */
-function decodeCard(url: string): string {
-  try {
-    return fromUtf8(decodeEnvelope(envelopeFromInput(url.split("#")[1] ?? url)).cardBytes);
-  } catch {
-    return "";
-  }
-}
-
-export function Checklists({ wallet }: { wallet: OpenWallet | null }) {
+export function Checklists({ trust, wallet }: { trust: TrustState; wallet: OpenWallet | null }) {
   const { t, lang } = useI18n();
   const [cc, setCc] = useState("DO");
   const list = LISTS.find((c) => c.country === cc)!;
-  const have = walletDocs(wallet);
+  const docs = walletDocs(wallet, trust);
+  const have = docs ? new Set(docs.have.keys()) : undefined;
   const matches = matchChecklist(list, have ?? new Set());
   const L = (o: Record<Lang, string>) => o[lang];
 
@@ -76,16 +81,22 @@ export function Checklists({ wallet }: { wallet: OpenWallet | null }) {
                 </p>
               )}
               {p.status === "current" && p.statusNote && <p className="small muted">{L(p.statusNote)}</p>}
+              {p.sourceKind && p.sourceKind !== "government" && <p className="chip">{t(`checklists.source.${p.sourceKind}`)}</p>}
+              {p.requires.length === 0 && <p className="small">{t("checklists.noDocs")}</p>}
               <div className="grid grid-3" style={{ marginTop: 10 }}>
                 {have && (
                   <div>
                     <p className="small muted">{t("checklists.have")}</p>
                     <div className="chips">
-                      {m.have.map((d) => (
-                        <span key={d} className="chip good">
-                          {t(`doc.${d}`)}
-                        </span>
-                      ))}
+                      {m.have.map((d) => {
+                        const level = docs!.have.get(d);
+                        return (
+                          <span key={d} className="chip good">
+                            {t(`doc.${d}`)}
+                            {level && level !== "PHOTO" ? ` · ${t(`trust.${level}`)}` : ""}
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
@@ -95,6 +106,7 @@ export function Checklists({ wallet }: { wallet: OpenWallet | null }) {
                     {m.missing.map((d) => (
                       <span key={d} className="chip bad">
                         {t(`doc.${d}`)}
+                        {docs?.unverified.has(d) ? ` (${t("checklists.haveUnverified")})` : ""}
                       </span>
                     ))}
                   </div>
@@ -110,9 +122,20 @@ export function Checklists({ wallet }: { wallet: OpenWallet | null }) {
                   </div>
                 </div>
               </div>
+              {p.requires.some((r) => r.note) && (
+                <ul className="small" lang="en" style={{ marginTop: 10 }}>
+                  {p.requires
+                    .filter((r) => r.note)
+                    .map((r) => (
+                      <li key={r.doc}>
+                        {t(`doc.${r.doc}`)}: {r.note}
+                      </li>
+                    ))}
+                </ul>
+              )}
               <p className="small" style={{ marginTop: 12 }}>
                 <a href={p.officialUrl} rel="noreferrer">
-                  {t("checklists.official")} ↗
+                  {t(p.sourceKind && p.sourceKind !== "government" ? "checklists.sourcePage" : "checklists.official")} ↗
                 </a>{" "}
                 · <span className="muted">{t("checklists.checked", { date: list.lastChecked })}</span>
               </p>

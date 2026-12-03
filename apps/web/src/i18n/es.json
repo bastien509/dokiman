@@ -52,7 +52,7 @@
     "needsReview": true
   },
   "home.lead": {
-    "text": "Las pandillas han quemado y saqueado escuelas, universidades y bibliotecas en Puerto Príncipe. Los estudiantes no pueden probar lo que estudiaron y los migrantes no pueden probar quiénes son. Dokiman permite que una escuela firme un documento, que el estudiante lo guarde en una billetera que solo él puede abrir, y que cualquiera lo verifique en segundos.",
+    "text": "Las pandillas han quemado y saqueado escuelas, universidades y bibliotecas en Puerto Príncipe. Muchos registros escolares y universitarios se perdieron o no se pueden obtener, y las actas del registro civil son difíciles de conseguir. Dokiman permite que una escuela firme un documento, que el estudiante lo guarde en una billetera cifrada en su teléfono, y que cualquiera lo verifique en segundos.",
     "needsReview": true
   },
   "home.cta.verify": {
@@ -140,15 +140,15 @@
     "needsReview": true
   },
   "trust.DECLARED.about": {
-    "text": "Declarado por el titular con dos testigos. Ninguna institución lo confirma.",
+    "text": "Declarado por el titular con 2 testigos. No confirmado por ninguna institución.",
     "needsReview": true
   },
   "trust.RECONSTRUCTED.notice": {
-    "text": "Reconstruido con las pruebas que quedan y confirmado por la institución. El archivo original ya no existe.",
+    "text": "Reconstruido con las pruebas que quedan y confirmado por la institución.",
     "needsReview": true
   },
   "trust.DECLARED.notice": {
-    "text": "Declarado por el titular con dos testigos. Ninguna institución lo ha confirmado.",
+    "text": "Declarado por el titular con 2 testigos. No confirmado por ninguna institución.",
     "needsReview": true
   },
   "trust.DECLARED.witnessesNotChecked": {
@@ -300,7 +300,7 @@
     "needsReview": true
   },
   "verify.offlineSnapshot": {
-    "text": "Verificado sin conexión, con el registro guardado en este dispositivo. Las revocaciones posteriores a esa fecha no se verifican.",
+    "text": "Verificado sin conexión, con la copia del registro del {time} guardada en este dispositivo. Las revocaciones posteriores a esa fecha no se verifican.",
     "needsReview": true
   },
   "verify.online": {
@@ -508,7 +508,7 @@
     "needsReview": true
   },
   "wallet.lead": {
-    "text": "Tus documentos y fotos de identificación, cifrados en este dispositivo antes de guardar nada. No podemos abrir tu billetera ni restablecer tu frase secreta.",
+    "text": "Tus documentos y fotos de identificación, cifrados en este dispositivo antes de guardar nada. No tenemos tu frase secreta ni tu clave, y no podemos restablecer tu frase secreta.",
     "needsReview": true
   },
   "wallet.new": {
@@ -560,7 +560,7 @@
     "needsReview": true
   },
   "wallet.noRecovery": {
-    "text": "Si olvidas la frase secreta, nadie podrá abrir esta billetera. Ni siquiera nosotros.",
+    "text": "Si olvidas la frase secreta, esta billetera se pierde. No podemos recuperarla.",
     "needsReview": true
   },
   "wallet.busy": {
@@ -772,7 +772,7 @@
     "needsReview": true
   },
   "checklists.lead": {
-    "text": "Requisitos oficiales de trámites comunes, con enlaces a las páginas del gobierno. Las reglas cambian, así que lee siempre la página oficial.",
+    "text": "Requisitos de trámites comunes, con enlaces a páginas oficiales de gobiernos o instituciones. Las reglas cambian, así que lee siempre la página enlazada.",
     "needsReview": true
   },
   "checklists.notLegal": {
@@ -780,7 +780,7 @@
     "needsReview": true
   },
   "checklists.have": {
-    "text": "En tu billetera",
+    "text": "En tu billetera (la oficina aún puede pedir el original, una apostilla o una legalización)",
     "needsReview": true
   },
   "checklists.missing": {
@@ -856,7 +856,7 @@
     "needsReview": true
   },
   "security.lead": {
-    "text": "Dokiman está hecho para que perder nuestro servidor, o que alguien lo tome, no exponga tus papeles.",
+    "text": "Nuestro servidor solo guarda datos cifrados: quien lo copie obtiene texto cifrado. Los límites están abajo.",
     "needsReview": true
   },
   "security.can": {
@@ -929,6 +929,34 @@
   },
   "common.error": {
     "text": "Algo salió mal. Inténtalo de nuevo.",
+    "needsReview": true
+  },
+  "verify.validMeaning": {
+    "text": "Válido significa sin cambios desde la firma, con una clave que el registro asigna a este emisor. No significa que los hechos sean ciertos, ni que un gobierno, universidad o empleador deba aceptarlo.",
+    "needsReview": true
+  },
+  "checklists.haveUnverified": {
+    "text": "en la billetera, pero no es Válido ahora",
+    "needsReview": true
+  },
+  "checklists.noDocs": {
+    "text": "La fuente no da la lista de documentos. Lee la página enlazada.",
+    "needsReview": true
+  },
+  "checklists.source.university": {
+    "text": "Lista de una universidad (no es una página del gobierno)",
+    "needsReview": true
+  },
+  "checklists.source.un-agency": {
+    "text": "Información de ACNUR (no es una página del gobierno)",
+    "needsReview": true
+  },
+  "doc.MEDICAL_EXAM": {
+    "text": "Examen médico",
+    "needsReview": true
+  },
+  "checklists.sourcePage": {
+    "text": "Página de la fuente",
     "needsReview": true
   }
 }
