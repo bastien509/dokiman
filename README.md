@@ -210,4 +210,4 @@ Still open, stated honestly: a scan test with a real phone camera (T2.9), the ho
 
 ## License
 
-MIT, copyright (c) 2026 Petiht. See [LICENSE](LICENSE).
+MIT, copyright (c) 2026 Petit Sebastien. See [LICENSE](LICENSE).
