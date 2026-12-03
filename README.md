@@ -7,7 +7,7 @@
 | 🌐 **Live demo** (no login) | https://dokiman.amah.ai |
 | ▶️ **Demo video** | https://www.youtube.com/watch?v=TScVk4OhNr4 |
 | 💻 **Source code** | https://github.com/bastien509/dokiman |
-| 🖋️ **Kiro Crew app** (Dokiman Desk) | [`crew-app/`](crew-app) |
+| 🖋️ **Kiro Crew app** (Dokiman Desk) | https://github.com/bastien509/dokiman-desk (standalone repo) · source in [`crew-app/`](crew-app) |
 | 📓 **Kiro journal** (every step, what worked and what broke) | [`docs/kiro-journal.md`](docs/kiro-journal.md) |
 | 🧭 **Kiro spec and steering** | [`.kiro/`](.kiro) |
 | ✅ **Registry health** | https://dokiman.amah.ai/api/health |

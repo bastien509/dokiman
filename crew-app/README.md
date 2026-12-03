@@ -1,4 +1,7 @@
 # dokiman-desk (Kiro Crew app)
+
+> Published on its own, with screenshots and a screen recording of it running in Kiro Crew: **https://github.com/bastien509/dokiman-desk**. This folder is the source of truth.
+
 Status: T3.3 built. pytest passes (47 tests). Installed in Kiro Crew 0.13.1 on the dev machine but **not enabled**: Kiro Crew's execution policy blocks third-party app backends until the owner trusts the app from the dashboard's App Store.
 
 The Dokiman issuer desk inside Kiro Crew. A school or civil registry signs records on its own computer, so the private key never leaves it. Every key and record in this build is DEMO data.
