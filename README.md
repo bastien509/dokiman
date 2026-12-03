@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | 🌐 **Live demo** (no login) | https://dokiman.amah.ai |
-| ▶️ **Demo video** | https://www.youtube.com/watch?v=8BsH5VO7nH8 |
+| ▶️ **Demo video** | https://www.youtube.com/watch?v=TScVk4OhNr4 |
 | 💻 **Source code** | https://github.com/bastien509/dokiman |
 | 🖋️ **Kiro Crew app** (Dokiman Desk) | [`crew-app/`](crew-app) |
 | 📓 **Kiro journal** (every step, what worked and what broke) | [`docs/kiro-journal.md`](docs/kiro-journal.md) |
@@ -14,7 +14,7 @@
 
 Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE and Kiro Crew) · "Dokiman" is Haitian Creole for "document".
 
-[![Watch the Dokiman demo video on YouTube](https://img.youtube.com/vi/8BsH5VO7nH8/maxresdefault.jpg)](https://www.youtube.com/watch?v=8BsH5VO7nH8)
+[![Watch the Dokiman demo video on YouTube](https://img.youtube.com/vi/TScVk4OhNr4/maxresdefault.jpg)](https://www.youtube.com/watch?v=TScVk4OhNr4)
 
 > **Honesty statement.** Every institution, person, key and record here is synthetic and marked **DEMO**. *Valid* means a record has not changed since it was signed, by a key the public registry lists for that issuer. It does **not** mean the facts in it are true, or that any government, university or employer accepts it. The country checklists are general information with official links, not legal advice. The rules the project follows: [`.kiro/steering/honesty.md`](.kiro/steering/honesty.md).
 
