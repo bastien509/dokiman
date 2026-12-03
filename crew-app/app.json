@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "displayName": "Dokiman Desk",
   "description": "The Dokiman issuer desk: a school or civil registry signs diplomas, transcripts and birth certificates with Ed25519 on its own computer, so the signing key never leaves it. Each record carries its trust level (ISSUED or RECONSTRUCTED) and is exported as a verification link, a QR code and a .dokiman.json file that the Dokiman verifier checks. Keys are kept in a passphrase-encrypted keystore in the app's data folder. Demo build: every key and record is synthetic and marked DEMO.",
-  "author": "Petiht",
+  "author": "Petit Sebastien",
   "license": "MIT",
   "minKiroCrewVersion": "0.13.1",
   "iconPath": "assets/icon.png",
