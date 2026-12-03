@@ -2,11 +2,33 @@
 
 **Records that survive the fire.** A Haitian school or civil registry signs a digital record. The holder keeps it in a wallet encrypted on their phone. Anyone can scan its QR code and see whether it is valid, altered or revoked, and which trust level stands behind it.
 
-**Live demo, no login:** https://dokiman.amah.ai · Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE and Kiro Crew) · "Dokiman" is Haitian Creole for "document".
+| | |
+|---|---|
+| 🌐 **Live demo** (no login) | https://dokiman.amah.ai |
+| ▶️ **Demo video** | https://www.youtube.com/watch?v=8BsH5VO7nH8 |
+| 💻 **Source code** | https://github.com/bastien509/dokiman |
+| 🖋️ **Kiro Crew app** (Dokiman Desk) | [`crew-app/`](crew-app) |
+| 📓 **Kiro journal** (every step, what worked and what broke) | [`docs/kiro-journal.md`](docs/kiro-journal.md) |
+| 🧭 **Kiro spec and steering** | [`.kiro/`](.kiro) |
+| ✅ **Registry health** | https://dokiman.amah.ai/api/health |
+
+Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE and Kiro Crew) · "Dokiman" is Haitian Creole for "document".
+
+[![Watch the Dokiman demo video on YouTube](https://img.youtube.com/vi/8BsH5VO7nH8/maxresdefault.jpg)](https://www.youtube.com/watch?v=8BsH5VO7nH8)
 
 > **Honesty statement.** Every institution, person, key and record here is synthetic and marked **DEMO**. *Valid* means a record has not changed since it was signed, by a key the public registry lists for that issuer. It does **not** mean the facts in it are true, or that any government, university or employer accepts it. The country checklists are general information with official links, not legal advice. The rules the project follows: [`.kiro/steering/honesty.md`](.kiro/steering/honesty.md).
 
 ![Dokiman home page: "Records that survive the fire", Nadège's DEMO records with their trust stamps](docs/img/home.png)
+
+## Inspiration
+
+I was watching the news on TV, and I saw how public and private schools in Haiti were destroyed by the insecurity. Students were complaining because they had lost their academic records. It made me sad, because I know they spent years studying and working hard to earn those diplomas, and now they have nothing to show for it.
+
+As a Haitian living overseas, I felt this was my problem too. So I decided to build a platform for Haitian schools: a place where they can safely keep their academic records and sign them digitally, so every student can keep their documents in an encrypted wallet, and any university or employer can check that they are real, from anywhere in the world.
+
+## What it does, in one sentence
+
+Dokiman helps schools in Haiti preserve, protect and verify academic and civil records, even when the institution that first issued them can no longer give access to them.
 
 ## The problem
 
@@ -107,9 +129,15 @@ I ran everything below on 2 and 3 Dec 2026.
 - **Limits, stated plainly.** The server delivers the app's code, so a compromised server could deliver code that steals a passphrase; a strict CSP with no inline script and no third-party code reduces that risk. A forgotten passphrase cannot be recovered. The operator could show different registries to different people; the head hash on the registry page lets people compare. PBKDF2 is not memory-hard; Argon2id is a planned upgrade. The demo issuer keys are public on purpose so anyone can try signing; real issuers keep their keys in the desk.
 - **API:** same-origin, JSON-only writes, per-IP rate limits, size caps, and signatures checked on every log append.
 
-## How it was built
+## How I built it
 
-Kiro did the spec-first work and Claude Code built the website. Counted by lines added in commits (lockfiles, built bundles and images left out), about 57% of the repo is Kiro's work and 43% Claude Code's.
+I am a 100% vibecoder. I don't know how to write code, but I found tools like Kiro that can do the job. Before I send a prompt to Kiro, I use my own mobile app, **Petiht**, to improve the prompt. Then Kiro builds, and I wait for the right time to give it the next prompt. At first Kiro asked me to approve almost everything. Once I switched to **Approve for me**, things got much easier.
+
+I also used **Claude Code**. Even with the same Opus 5.5 model inside Kiro, I had trouble finishing and testing the Kiro Crew app, so I used Claude Code, with that same model, to help me. It also built the website and put it online, following the spec and steering Kiro wrote. I explain more below in the challenges.
+
+Counted by lines added in commits (lockfiles, built bundles and images left out), about 57% of the repo is Kiro's work and 43% Claude Code's.
+
+### What Kiro did, in detail
 
 **Kiro (IDE agent sessions and Kiro Crew)**
 - **Steering:** four always-included files: product, tech, structure and honesty. After each one was written, the session received it back as injected rules.
@@ -125,6 +153,22 @@ Kiro did the spec-first work and Claude Code built the website. Counted by lines
 
 The [Kiro journal](docs/kiro-journal.md) records each step, day by day: what worked, what broke and what was not observed. What broke includes Kiro's shell dying twice, a flaky test, a design bug and a layout bug found in real use.
 
+## Challenges I ran into
+
+- **Too many approvals.** Kiro stopped to ask me before most commands: installing packages, writing configs, creating hooks. Vibecoding like that was uncomfortable. I approved them one by one, and sometimes I clicked "Always allow", which was fine.
+- **Credits.** I knew the free Kiro plan would not be enough for a project this big. I tried many times to pay for the $100 plan, but my card was declined every time. Maybe Kiro doesn't accept prepaid cards. So I used a smart strategy to finish on the free plan: I used other AI tools, like Claude and Grok, to do the research and build small pieces of the project, and kept Kiro for the core work.
+- **A frozen Kiro Crew.** When I ran the app, a strange error (`exit 256`) froze Kiro Crew. When I looked into it, the cause was 64 stuck Git Bash processes (then 43 more) and only about 1 GB of free memory. I ended those processes, and it worked again.
+- **Not enough memory.** Kiro Crew needs 3 GB of free RAM to run an agent, and my PC often had less than 2 GB free. I struggled a lot with this until I closed every other app and kept only Kiro IDE and Kiro Crew running.
+- **The desk app went out of date.** The app I installed in Kiro Crew fell behind my code twice. Updating it from the command line never worked on my Windows PC, so I used the **Sync** button in Kiro Crew's library, which updates it and keeps it trusted.
+
+## Accomplishments I'm proud of
+
+I'm proud that I built something useful that can solve a real problem in my community. I'm also proud because this is the first product I've built with no AI chat that answers questions, decides or takes actions for you. Every answer in Dokiman comes from signatures anyone can check. This hackathon pushed me to try a new way to build useful products.
+
+## What I learned
+
+I learned a lot. I learned how to push to GitHub myself, without an AI doing it for me. I learned Kiro: this is the first time I used it this much. I learned how to build a secure app for Kiro Crew, where a school's signing key never leaves its own computer, and I discovered Kiro Crew's agents and artifacts.
+
 ## Run it yourself
 
 Requires Node 20+. The desk also needs Python 3.12 with `cryptography`.
@@ -135,7 +179,7 @@ npm test                          # core + web
 npm run start -w @dokiman/web     # http://127.0.0.1:4095; seeds the DEMO registry and creates .secrets/operator.key
 npm run build -w @dokiman/web     # builds the site with the operator's public key; restart the server after
 python -m venv crew-app/.venv && crew-app/.venv/Scripts/python -m pip install cryptography==47.0.0 pytest
-crew-app/.venv/Scripts/python -m pytest crew-app/tests     # the desk's 51 tests
+crew-app/.venv/Scripts/python -m pytest crew-app/tests     # the desk's 61 tests
 ```
 
 On Windows, npm sometimes skips native optional packages ([npm/cli#4828](https://github.com/npm/cli/issues/4828)). If Vite says "Cannot find native binding", delete `node_modules` and `package-lock.json` and run `npm install` again from the repo root, or add the missing packages with `npm install --no-save @rolldown/binding-win32-x64-msvc lightningcss-win32-x64-msvc`. Deployment: [`deploy/README.md`](deploy/README.md).
@@ -154,11 +198,15 @@ deploy/           nginx site, PM2 file, deployment steps
 scripts/          screenshots, hook runner
 ```
 
-## Limits and next steps
+## What's next for Dokiman
 
-- **No real institution yet.** Next: a pilot with one Haitian school or university that still holds its records, and a reviewed onboarding step for real issuer keys (the demo registry adds keys automatically).
-- Kreyòl, French and Spanish need a review by native speakers.
-- Open tasks: a scan test with a real phone camera (T2.9), the honesty and secret-scan scripts (T2.13), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone. Not observed yet: the desk's outbox inside the real Kiro Crew dashboard, and Kiro calling the MCP server.
+Today Dokiman only has demo schools, so judges can test it and understand the project. After the hackathon results, I will put it live on its own domain (dokiman.com, if it is still available).
+
+Before any real school can sign, Dokiman needs a real way to vet issuers: a reviewed step that proves a school is who it says it is, before its key enters the public registry. (Right now the demo registry adds keys automatically.) Then I will start working with the Haitian schools and universities most affected by this problem, beginning with one that still holds its records.
+
+After that: stronger security (Argon2id for the wallet), a review of the Kreyòl, French and Spanish by native speakers, and a lot more.
+
+Still open, stated honestly: a scan test with a real phone camera (T2.9), the honesty and secret-scan scripts (T2.13), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone. Not observed yet: the desk's outbox inside the real Kiro Crew dashboard, and Kiro calling the MCP server.
 
 ## License
 
