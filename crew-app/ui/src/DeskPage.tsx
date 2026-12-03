@@ -18,7 +18,10 @@ interface Evidence {
 
 const b64u = (b: Uint8Array) => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const newRecordId = () => b64u(crypto.getRandomValues(new Uint8Array(16)))
-const today = () => new Date().toISOString().slice(0, 10)
+// The issue date is the school's local calendar date. toISOString() is UTC, so in Haiti and the
+// Dominican Republic (UTC-5 / UTC-4) a record signed in the evening got tomorrow's date.
+const pad2 = (n: number) => String(n).padStart(2, '0')
+const today = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`
 /** SHA-256 in the browser: the evidence file itself never leaves this computer. */
 async function hashFile(f: File): Promise<string> {
   return b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())))

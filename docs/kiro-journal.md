@@ -279,3 +279,10 @@ The user forwarded a review of the project's weak points and asked me to fix wha
 
 **Results:** core 105, MCP 9, web 14, desk 58, all passed; typecheck clean; web build 159.49 kB gzip JS; desk UI rebuilt.
 **Not fixable by me, left as they are:** real institutions (all data is DEMO by design), native review of Kreyòl, French and Spanish, a real-phone pass, and recovery of a lost passphrase. That last one is a design choice of the encrypted wallet; a recovery code is possible but not built.
+
+## 2026-12-03 (about 01:50 UTC): desk issue date was the UTC date (fix made outside Kiro)
+**Found in a full check of the project** (tests, the local site in a browser, the desk inside Kiro Crew): at 9:44 pm on 2 Dec in the Dominican Republic (UTC-4), Dokiman Desk filled in the issue date **2026-12-03**, and the signed record said so. `DeskPage.tsx` used `new Date().toISOString().slice(0, 10)`, which is the UTC date; in Haiti and the DR every record signed in the evening got tomorrow's date. The web school desk already used the local date.
+- **Fix:** `today()` in `crew-app/ui/src/DeskPage.tsx` now builds the local calendar date (`getFullYear`, `getMonth() + 1`, `getDate`). `ui/dist/index.mjs` rebuilt.
+- **Test:** `crew-app/tests/test_ui_dates.py` (3 tests): no `toISOString().slice(0, 10)` in the source or the bundle, and Node with `TZ=America/Santo_Domingo` at 9:44 pm on 2 Dec gives `2026-12-02` from the desk's rule while the UTC date is `2026-12-03`. The bundle test failed before the rebuild and passes after.
+- **Results:** desk 61 passed (was 58); core 105, MCP 9, web 14 unchanged. README count updated to 189.
+- Same check, no code change needed: the record the desk signed in Kiro Crew is **Valid** on the local site and on dokiman.amah.ai; every web flow (wallet create, save, reopen, wrong passphrase, share link, Canada checklist, sign then revoke) works with no console errors.

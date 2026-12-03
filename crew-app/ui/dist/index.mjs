@@ -3645,7 +3645,8 @@ var PAPER = {
 };
 var b64u = (b) => btoa(String.fromCharCode(...b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 var newRecordId = () => b64u(crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(16)));
-var today = () => (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+var pad2 = (n) => String(n).padStart(2, "0");
+var today = (d = /* @__PURE__ */ new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 /** SHA-256 in the browser: the evidence file itself never leaves this computer. */
 async function hashFile(f) {
 	return b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer())));

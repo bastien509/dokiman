@@ -91,7 +91,7 @@ I ran everything below on 2 and 3 Dec 2026.
 
 | What | Result |
 |---|---|
-| Automated tests | **186 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 58 (pytest) |
+| Automated tests | **189 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 61 (pytest) |
 | Property-based tests | 8 fast-check properties, 1,000 runs each: sign then verify is always Valid and a changed byte never is; canonical encoding is stable; the vault round-trips and detects tampering; log edits, removals, inserts and reorders are detected; `DECLARED` is never shown as institution-confirmed; revocation wins; `verify()` never throws; every issued record's QR link fits the 900-character limit and decodes to the same bytes |
 | TypeScript and Python agree | the desk reproduces all 3 issuer-signed vector records byte for byte, signatures included (Ed25519 is deterministic) |
 | QR link length, demo records | 466 to 744 characters (`ISSUED` 466 and 469, `DECLARED` 722, `RECONSTRUCTED` 744). The design limit is 900 |
