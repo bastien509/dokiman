@@ -176,7 +176,7 @@
     "needsReview": true
   },
   "verdict.VALID.sub": {
-    "text": "La firma coincide y la clave que firmó está en el registro público.",
+    "text": "Sin cambios desde la firma, firmado con una clave que el registro asigna a este emisor, y no revocado a la hora indicada.",
     "needsReview": true
   },
   "verdict.ALTERED.sub": {
@@ -324,7 +324,7 @@
     "needsReview": true
   },
   "verify.declaredAt": {
-    "text": "Institución declarada",
+    "text": "Declarado: estudi? en",
     "needsReview": true
   },
   "verify.issued": {
@@ -448,7 +448,7 @@
     "needsReview": true
   },
   "registry.lead": {
-    "text": "Cada clave de escuela y de registro civil, y cada documento revocado, está en un libro donde solo se puede agregar. Cada entrada se encadena a la anterior y la firma el operador, así que quien guarde una copia más antigua detecta si se reescribe la historia.",
+    "text": "Cada clave de escuela y de registro civil, y cada documento revocado, est? en un registro de solo adici?n, encadenado por hash y que deja ver cualquier alteraci?n. Cada entrada se encadena a la anterior y la firma el operador, as? que quien guarde una copia m?s antigua detecta si se reescribe la historia.",
     "needsReview": true
   },
   "registry.head": {

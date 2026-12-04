@@ -124,7 +124,7 @@
     "needsReview": true
   },
   "sign.holderName": {
-    "text": "Nom complet du titulaire",
+    "text": "Nom complet du titulaire (doit contenir DEMO)",
     "needsReview": true
   },
   "sign.holderBorn": {
@@ -232,7 +232,7 @@
     "needsReview": true
   },
   "result.meaning": {
-    "text": "Une vérification valide signifie que l'acte n'a pas changé et qu'il a été signé par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire que les faits qu'il contient sont vrais, ni qu'un gouvernement, une université ou un employeur le reconnaît.",
+    "text": "Une v?rification valide signifie que l'acte n'a pas chang?, qu'il a ?t? sign? par une cl? que le registre attribue ? cet ?metteur et qu'il n'a pas ?t? r?voqu?, ? l'heure indiqu?e. Cela ne veut pas dire que les faits qu'il contient sont vrais, ni qu'un gouvernement, une universit? ou un employeur le reconna?t.",
     "needsReview": true
   },
   "revoke.title": {

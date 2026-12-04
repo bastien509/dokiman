@@ -6,7 +6,7 @@
     "fr": "États-Unis",
     "es": "Estados Unidos"
   },
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2026-12-04",
   "allowedHosts": [
     "uscis.gov",
     "travel.state.gov",
@@ -25,10 +25,10 @@
       "researchRef": "R2.US.1",
       "status": "uncertain",
       "statusNote": {
-        "en": "In court through 2026 and it changes often. Read the USCIS page and talk to an accredited representative.",
-        "ht": "Ka a nan tribinal epi l chanje souvan. Li paj USCIS la epi pale ak yon reprezantan akredite.",
-        "fr": "Affaire en justice et elle change souvent. Lisez la page de l'USCIS et parlez à un représentant accrédité.",
-        "es": "Está en los tribunales y cambia a menudo. Lea la página de USCIS y hable con un representante acreditado."
+        "en": "As of 4 Dec 2026, USCIS says TPS for Haiti ended on 27 July 2026, after a Supreme Court decision (research R2.US.1). Do not rely on it. Read the USCIS page and talk to an accredited representative.",
+        "ht": "Depi 4 desanm 2026, USCIS di TPS pou Ayiti fini 27 jiy? 2026, apre yon desizyon Tribinal Sipr?m (rech?ch R2.US.1). Pa konte sou li. Li paj USCIS la epi pale ak yon reprezantan akredite.",
+        "fr": "Au 4 d?c. 2026, l'USCIS indique que le TPS pour Ha?ti a pris fin le 27 juillet 2026, apr?s une d?cision de la Cour supr?me (recherche R2.US.1). Ne comptez pas dessus. Lisez la page de l'USCIS et parlez ? un repr?sentant accr?dit?.",
+        "es": "Al 4 de dic. de 2026, USCIS indica que el TPS para Hait? termin? el 27 de julio de 2026, tras una decisi?n de la Corte Suprema (investigaci?n R2.US.1). No cuente con ?l. Lea la p?gina de USCIS y hable con un representante acreditado."
       },
       "requires": []
     },

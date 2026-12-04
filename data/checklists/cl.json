@@ -46,10 +46,6 @@
           "doc": "TRANSLATION",
           "when": "depends",
           "note": "Spanish translation of documents in another language"
-        },
-        {
-          "doc": "PASSPORT",
-          "when": "always"
         }
       ],
       "sourceKind": "university"

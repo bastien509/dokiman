@@ -176,7 +176,7 @@
     "needsReview": true
   },
   "verdict.VALID.sub": {
-    "text": "La signature correspond et la clé de signature figure dans le registre public.",
+    "text": "Inchang? depuis la signature, sign? par une cl? que le registre attribue ? cet ?metteur, et non r?voqu? ? l'heure indiqu?e.",
     "needsReview": true
   },
   "verdict.ALTERED.sub": {
@@ -324,7 +324,7 @@
     "needsReview": true
   },
   "verify.declaredAt": {
-    "text": "Établissement déclaré",
+    "text": "D?clar? : a ?tudi? ?",
     "needsReview": true
   },
   "verify.issued": {
@@ -448,7 +448,7 @@
     "needsReview": true
   },
   "registry.lead": {
-    "text": "Chaque clé d'école et d'état civil, et chaque dossier révoqué, se trouve dans un journal où l'on ne peut qu'ajouter. Chaque entrée est chaînée à la précédente et signée par l'opérateur : une histoire réécrite est détectée par quiconque a gardé une copie plus ancienne.",
+    "text": "Chaque cl? d'?cole et d'?tat civil, et chaque dossier r?voqu?, se trouve dans un journal en ajout seul, cha?n? par hachage et qui rend toute falsification visible. Chaque entr?e est cha?n?e ? la pr?c?dente et sign?e par l'op?rateur : une histoire r??crite est d?tect?e par quiconque a gard? une copie plus ancienne.",
     "needsReview": true
   },
   "registry.head": {

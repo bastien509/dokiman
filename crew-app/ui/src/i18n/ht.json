@@ -124,7 +124,7 @@
     "needsReview": true
   },
   "sign.holderName": {
-    "text": "Non konplè moun nan",
+    "text": "Non konpl? moun nan (f?k li gen DEMO ladan l)",
     "needsReview": true
   },
   "sign.holderBorn": {
@@ -232,7 +232,7 @@
     "needsReview": true
   },
   "result.meaning": {
-    "text": "Yon verifikasyon valab vle di dosye a pa chanje epi se yon kle rejis la konnen pou enstitisyon sa a ki siyen l. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouvènman, inivèsite oswa patwon rekonèt li.",
+    "text": "Yon verifikasyon valab vle di dosye a pa chanje, se yon kle rejis la konnen pou enstitisyon sa a ki siyen l, epi li pa anile, jiska l? ki make a. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouv?nman, iniv?site oswa patwon rekon?t li.",
     "needsReview": true
   },
   "revoke.title": {

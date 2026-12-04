@@ -124,7 +124,7 @@
     "needsReview": true
   },
   "sign.holderName": {
-    "text": "Nombre completo del titular",
+    "text": "Nombre completo del titular (debe contener DEMO)",
     "needsReview": true
   },
   "sign.holderBorn": {
@@ -232,7 +232,7 @@
     "needsReview": true
   },
   "result.meaning": {
-    "text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
+    "text": "Una verificaci?n v?lida significa que el registro no ha cambiado, que lo firm? una clave que el registro asigna a este emisor y que no ha sido revocado, a la hora indicada. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
     "needsReview": true
   },
   "revoke.title": {

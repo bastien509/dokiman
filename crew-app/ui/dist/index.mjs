@@ -105,7 +105,7 @@ var en_default = {
 	"sign.trust": "Trust level",
 	"sign.recordId": "Record ID",
 	"sign.issued": "Issue date",
-	"sign.holderName": "Holder's full name",
+	"sign.holderName": "Holder's full name (must contain DEMO)",
 	"sign.holderBorn": "Holder's date of birth",
 	"sign.title.field": "Diploma title",
 	"sign.year": "Year",
@@ -132,7 +132,7 @@ var en_default = {
 	"result.copy": "Copy link",
 	"result.download": "Download .dokiman.json",
 	"result.qrAlt": "QR code with the verification link for record",
-	"result.meaning": "A valid check means this record is unchanged and was signed by a key the registry lists for this issuer. It does not mean the facts in it are true, or that any government, university or employer recognizes it.",
+	"result.meaning": "A valid check means this record is unchanged, was signed by a key the registry lists for this issuer, and has not been revoked, as of the time shown. It does not mean the facts in it are true, or that any government, university or employer recognizes it.",
 	"revoke.title": "Revoke a record",
 	"revoke.reason": "Reason",
 	"revoke.submit": "Sign and send revocation",
@@ -274,7 +274,7 @@ var es_default = {
 		"needsReview": true
 	},
 	"sign.holderName": {
-		"text": "Nombre completo del titular",
+		"text": "Nombre completo del titular (debe contener DEMO)",
 		"needsReview": true
 	},
 	"sign.holderBorn": {
@@ -382,7 +382,7 @@ var es_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Una verificación válida significa que el registro no ha cambiado y que lo firmó una clave que el registro asigna a este emisor. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
+		"text": "Una verificaci?n v?lida significa que el registro no ha cambiado, que lo firm? una clave que el registro asigna a este emisor y que no ha sido revocado, a la hora indicada. No significa que los hechos que contiene sean ciertos, ni que un gobierno, universidad o empleador lo reconozca.",
 		"needsReview": true
 	},
 	"revoke.title": {
@@ -565,7 +565,7 @@ var fr_default = {
 		"needsReview": true
 	},
 	"sign.holderName": {
-		"text": "Nom complet du titulaire",
+		"text": "Nom complet du titulaire (doit contenir DEMO)",
 		"needsReview": true
 	},
 	"sign.holderBorn": {
@@ -673,7 +673,7 @@ var fr_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Une vérification valide signifie que l'acte n'a pas changé et qu'il a été signé par une clé que le registre attribue à cet émetteur. Cela ne veut pas dire que les faits qu'il contient sont vrais, ni qu'un gouvernement, une université ou un employeur le reconnaît.",
+		"text": "Une v?rification valide signifie que l'acte n'a pas chang?, qu'il a ?t? sign? par une cl? que le registre attribue ? cet ?metteur et qu'il n'a pas ?t? r?voqu?, ? l'heure indiqu?e. Cela ne veut pas dire que les faits qu'il contient sont vrais, ni qu'un gouvernement, une universit? ou un employeur le reconna?t.",
 		"needsReview": true
 	},
 	"revoke.title": {
@@ -856,7 +856,7 @@ var ht_default = {
 		"needsReview": true
 	},
 	"sign.holderName": {
-		"text": "Non konplè moun nan",
+		"text": "Non konpl? moun nan (f?k li gen DEMO ladan l)",
 		"needsReview": true
 	},
 	"sign.holderBorn": {
@@ -964,7 +964,7 @@ var ht_default = {
 		"needsReview": true
 	},
 	"result.meaning": {
-		"text": "Yon verifikasyon valab vle di dosye a pa chanje epi se yon kle rejis la konnen pou enstitisyon sa a ki siyen l. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouvènman, inivèsite oswa patwon rekonèt li.",
+		"text": "Yon verifikasyon valab vle di dosye a pa chanje, se yon kle rejis la konnen pou enstitisyon sa a ki siyen l, epi li pa anile, jiska l? ki make a. Sa pa vle di sa ki ekri ladan l vre, ni okenn gouv?nman, iniv?site oswa patwon rekon?t li.",
 		"needsReview": true
 	},
 	"revoke.title": {
@@ -4275,7 +4275,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 			] }),
 			/* @__PURE__ */ jsx(Btn, {
 				primary: true,
-				disabled: busy || !name.trim() || !born,
+				disabled: busy || !name.includes("DEMO") || !born,
 				onClick: () => void sign(),
 				children: t("sign.submit")
 			})

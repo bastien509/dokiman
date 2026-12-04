@@ -24,7 +24,7 @@ Official links only. Each process has a `status`. These are what a Haitian stude
 | ID | Process | Documents named by the source | Source | Status |
 |---|---|---|---|---|
 | R2.DO.1 | Student permit (Permiso de Estudiante, DGM) | Passport valid ≥ 6 months; student visa (E); admission or enrolment letter; health insurance approved by DGM; proof of funds; DGM medical exams; Dominican police record if in the country > 6 months. | [DGM, información adicional permiso de estudiante (PDF)](https://migracion.gob.do/wp-content/uploads/2022/12/1.-INFORMACION-ADICIONAL-PERMISO-DE-ESTUDIANTE.pdf) | current |
-| R2.DO.2 | Documents issued abroad for the student visa (birth certificate, transcripts, diplomas) apostilled or legalized, with translation | Named by a university checklist and a consulate note, **not** confirmed on a DGM page. | [UNPHU checklist (PDF)](https://internacionalizacion.unphu.edu.do/wp-content/uploads/2023/11/Requisitos-Visa-de-Estudiante-Universidad-Nacional-Pedro-Henriquez-Urena-2022.pdf) | uncertain |
+| R2.DO.2 | Documents issued abroad for the student visa (birth certificate, transcripts, diplomas) apostilled or legalized, with translation | Named by a university checklist, **not** confirmed on a DGM page. | [UNPHU checklist (PDF)](https://internacionalizacion.unphu.edu.do/wp-content/uploads/2023/11/Requisitos-Visa-de-Estudiante-Universidad-Nacional-Pedro-Henriquez-Urena-2022.pdf) | uncertain |
 
 ### Chile (`cl`), allowlist: `uchile.cl`, `chile.gob.cl`, `chileatiende.gob.cl`, `serviciomigraciones.cl`
 | ID | Process | Documents | Source | Status |
@@ -47,7 +47,7 @@ Official links only. Each process has a `status`. These are what a Haitian stude
 ### United States (`us`), allowlist: `uscis.gov`, `travel.state.gov`, `studyinthestates.dhs.gov`
 | ID | Process | Notes | Source | Status |
 |---|---|---|---|---|
-| R2.US.1 | Temporary Protected Status for Haiti | Termination litigated through 2026: a court stay in early 2026, a Supreme Court ruling (6-3) that TPS terminations are shielded from judicial review, and the district court stay no longer in effect as of 5 Aug 2026; litigation continues. Dokiman shows only the USCIS page and "status changes often, check USCIS". | [USCIS TPS Haiti](https://www.uscis.gov/humanitarian/temporary-protected-status/temporary-protected-status-designated-country-haiti), [PBS](https://www.pbs.org/newshour/politics/judge-blocks-trump-administration-from-ending-temporary-protected-status-for-haitians) | uncertain |
+| R2.US.1 | Temporary Protected Status for Haiti | **Terminated, effective 27 July 2026** (USCIS, 29 Jul 2026), after the Supreme Court's decision of 25 June 2026 in *Mullin v. Doe* on TPS terminations; TPS Haiti work permits (A12, C19) are no longer valid. Earlier, a D.C. district court had stayed the termination on 2 Feb 2026. Checked 2026-12-04 on the USCIS page (opened); the D.C. stay date is from a USCIS search result. Dokiman shows only the USCIS link, says the status ended, and lists no documents. | [USCIS, Update on Termination of TPS for Haiti (29 Jul 2026)](https://www.uscis.gov/i-9-central/form-i-9-related-news/update-on-termination-of-temporary-protected-status-for-haiti-release-july-29-2026), [USCIS TPS Haiti](https://www.uscis.gov/humanitarian/temporary-protected-status/temporary-protected-status-designated-country-haiti), [USCIS, D.C. court stay (Feb 2026)](https://www.uscis.gov/i-9-central/form-i-9-related-news/policy-related-news-archive/update-on-termination-of-tps-for-haiti) | uncertain (ended; check USCIS) |
 | R2.US.2 | Student visa (F-1) | Passport, Form I-20 from a school, proof of funds; schools ask for transcripts and diplomas. | [travel.state.gov, Student Visa](https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html) | current |
 
 ## R3. Why verifiable records help (design claims)
@@ -59,4 +59,7 @@ Official links only. Each process has a `status`. These are what a Haitian stude
 
 - Confirm on `mescyt.gob.do` how the DR legalizes foreign diplomas (not found yet).
 - Confirm whether Haiti has a degree-recognition agreement with Chile.
-- Confirm the current USCIS Haiti TPS page text on the day of submission.
+- Confirm the current USCIS Haiti TPS page text on the day of submission (last checked 2026-12-04: terminated effective 27 Jul 2026).
+
+## R4. Other facts used in the README
+- "Dokiman" is the Haitian Creole word for "document" (from French *document*). Sources: [Glosbe, Haitian-English dictionary](https://ht.glosbe.com/ht/en/dokiman), [Wiktionary, dokiman](https://en.wiktionary.org/wiki/dokiman).

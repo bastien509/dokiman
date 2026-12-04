@@ -1,6 +1,6 @@
 # Dokiman
 
-**Records that survive the fire.** A Haitian school or civil registry signs a digital record. The holder keeps it in a wallet encrypted on their phone. Anyone can scan its QR code and see whether it is valid, altered or revoked, and which trust level stands behind it.
+**Records that survive the fire.** A Haitian school or civil registry can sign a digital record (demo institutions only, so far). The holder keeps it in a wallet encrypted on their phone. Anyone can scan its QR code and see whether it is valid, altered or revoked, and which trust level stands behind it.
 
 | | |
 |---|---|
@@ -12,23 +12,23 @@
 | 🧭 **Kiro spec and steering** | [`.kiro/`](.kiro) |
 | ✅ **Registry health** | https://dokiman.amah.ai/api/health |
 
-Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE and Kiro Crew) · "Dokiman" is Haitian Creole for "document".
+Kiroween 2026, category **Frankenstein** · Built with **Kiro** (IDE and Kiro Crew) · "Dokiman" is Haitian Creole for "document" ([dictionary](docs/research.md#r4-other-facts-used-in-the-readme)).
 
 [![Watch the Dokiman demo video on YouTube](https://img.youtube.com/vi/TScVk4OhNr4/maxresdefault.jpg)](https://www.youtube.com/watch?v=TScVk4OhNr4)
 
-> **Honesty statement.** Every institution, person, key and record here is synthetic and marked **DEMO**. *Valid* means a record has not changed since it was signed, by a key the public registry lists for that issuer. It does **not** mean the facts in it are true, or that any government, university or employer accepts it. The country checklists are general information with official links, not legal advice. The rules the project follows: [`.kiro/steering/honesty.md`](.kiro/steering/honesty.md).
+> **Honesty statement.** Every institution, person, key and record here is synthetic and marked **DEMO**. *Valid* means a record has not changed since it was signed, by a key the public registry lists for that issuer, and neither the record nor the key is revoked, as of the time shown. It does **not** mean the facts in it are true, or that any government, university or employer accepts it. The country checklists are general information with official links, not legal advice. The rules the project follows: [`.kiro/steering/honesty.md`](.kiro/steering/honesty.md).
 
 ![Dokiman home page: "Records that survive the fire", Nadège's DEMO records with their trust stamps](docs/img/home.png)
 
 ## Inspiration
 
-I was watching the news on TV, and I saw how public and private schools in Haiti were destroyed by the insecurity. Students were complaining because they had lost their academic records. It made me sad, because I know they spent years studying and working hard to earn those diplomas, and now they have nothing to show for it.
+I was watching the news on TV, and I saw how public and private schools in Haiti were destroyed by the insecurity (the reports are in [`docs/research.md`](docs/research.md), section R1). Students were complaining because they had lost their academic records. It made me sad, because I know they spent years studying and working hard to earn those diplomas, and now they have nothing to show for it.
 
-As a Haitian living overseas, I felt this was my problem too. So I decided to build a platform for Haitian schools: a place where they can safely keep their academic records and sign them digitally, so every student can keep their documents in an encrypted wallet, and any university or employer can check that they are real, from anywhere in the world.
+As a Haitian living overseas, I felt this was my problem too. So I decided to build a platform for Haitian schools: a place where they can safely keep their academic records and sign them digitally, so every student can keep their documents in an encrypted wallet, and any university or employer can check, from anywhere in the world, that a record has not been changed since the school signed it.
 
 ## What it does, in one sentence
 
-Dokiman helps schools in Haiti preserve, protect and verify academic and civil records, even when the institution that first issued them can no longer give access to them.
+Dokiman helps schools in Haiti preserve and protect academic and civil records, and lets anyone check that a record is unchanged since it was signed, even when the institution that first issued them can no longer give access to them.
 
 ## The problem
 
@@ -113,14 +113,14 @@ I ran everything below on 2 and 3 Dec 2026.
 
 | What | Result |
 |---|---|
-| Automated tests | **189 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 61 (pytest) |
+| Automated tests | **191 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 63 (pytest) |
 | Property-based tests | 8 fast-check properties, 1,000 runs each: sign then verify is always Valid and a changed byte never is; canonical encoding is stable; the vault round-trips and detects tampering; log edits, removals, inserts and reorders are detected; `DECLARED` is never shown as institution-confirmed; revocation wins; `verify()` never throws; every issued record's QR link fits the 900-character limit and decodes to the same bytes |
 | TypeScript and Python agree | the desk reproduces all 3 issuer-signed vector records byte for byte, signatures included (Ed25519 is deterministic) |
 | QR link length, demo records | 466 to 744 characters (`ISSUED` 466 and 469, `DECLARED` 722, `RECONSTRUCTED` 744). The design limit is 900 |
 | QR link length, worst case | the field caps count characters, so a card full of long text could reach **2,144** characters (emoji) or 1,198 (plain letters, `RECONSTRUCTED` birth record). The issuer now refuses any card whose link would pass 900 (`CARD_TOO_LARGE`), in TypeScript and Python, and property 8 checks it |
-| Page weight | 159 kB gzip JavaScript and 3.2 kB gzip CSS (Vite's build report); no `src` or `href` to an outside origin in the built files |
+| Page weight | 159 kB gzip JavaScript and 3.2 kB gzip CSS (Vite's build report from `npm run build -w @dokiman/web`, 3 Dec 2026); no `src` or `href` to an outside origin in the built files |
 | Languages | 240 interface strings in English, Kreyòl, French and Spanish. All 720 non-English strings were drafted by AI and are marked `needsReview` |
-| Live site | `https://dokiman.amah.ai/api/health` answers `{"ok":true,"registrySeq":6,"revocationSeq":0}` |
+| Live site | `https://dokiman.amah.ai/api/health` answered `{"ok":true,"registrySeq":6,"revocationSeq":0}` on 4 Dec 2026 (the sequence numbers grow as records are revoked) |
 
 ## Security and privacy
 
@@ -135,7 +135,7 @@ I am a 100% vibecoder. I don't know how to write code, but I found tools like Ki
 
 I also used **Claude Code**. Even with the same Opus 5.5 model inside Kiro, I had trouble finishing and testing the Kiro Crew app, so I used Claude Code, with that same model, to help me. It also built the website and put it online, following the spec and steering Kiro wrote. I explain more below in the challenges.
 
-Counted by lines added in commits (lockfiles, built bundles and images left out), about 57% of the repo is Kiro's work and 43% Claude Code's.
+Counted on 2 Dec 2026 by lines added per commit (`git log --numstat`, lockfiles, built bundles and images left out, each commit credited to the tool named in its message and the journal), about 57% of the repo was Kiro's work and 43% Claude Code's. Later commits are not in that count.
 
 ### What Kiro did, in detail
 
@@ -193,7 +193,7 @@ packages/core     records, trust levels, signing, verify(), hash-chained log, va
 packages/mcp-registry  MCP server for Kiro: decode and verify records against the live registry
 apps/web          Hono API + React site (dokiman.amah.ai)
 crew-app          Dokiman Desk, the Kiro Crew app (Python backend + dashboard page)
-data/checklists   official requirements for DO, CL, BR, CA, US (sources in docs/research.md)
+data/checklists   requirements for DO, CL, BR, CA, US from official government and institution pages (university and UNHCR sources labelled; sources in docs/research.md)
 .kiro/            steering, spec, hooks, custom agent
 docs/             brief, research, Kiro journal, screenshots
 deploy/           nginx site, PM2 file, deployment steps

@@ -312,3 +312,27 @@ All three are what the website shows for the same input. Kiro approved each MCP 
   - It said it could not see line numbers (Kiro Crew runs it in its own workspace, outside the repo) and did not open the code, the journal or the live site.
 - **Comparison with the first review:** the earlier sub-agent run found 18 problems, now fixed; this run, on the fixed repo, repeated none of them as still open. Its findings are new.
 - **Not done yet:** fixing these 20 findings. Only the README, `docs/KIRO.md` and this journal changed in this step.
+## 2026-12-04 20:39 UTC: the 20 findings from the Kiro Crew honesty review, fixed
+All 20 findings of subagent `9e9cb62a503b4f67` are addressed. Where a claim could be checked, I checked it before choosing between "add the source" and "cut it".
+- **High (1):** README Inspiration said a university can "check that they are real". Now: "check ... that a record has not been changed since the school signed it". The Inspiration section is the founder's own text; I changed only that phrase and added a link to `research.md` R1 after "destroyed by the insecurity" (finding 2). I left "Students were complaining" as it is: it is clearly the founder's own account of what he saw on TV.
+- **Research, checked on the web (findings 3, 4):**
+  - **TPS Haiti:** I opened USCIS's "Update on Termination of TPS for Haiti (29 Jul 2026)". It says the designation is **terminated, effective 27 July 2026**, after the Supreme Court's 25 June 2026 decision in *Mullin v. Doe*. The old row's "stay no longer in effect as of 5 Aug 2026" was wrong, and the PBS link only covered the earlier stay. R2.US.1 is rewritten with the USCIS sources and the check date. The "6-3" vote count is dropped: it appeared only in search snippets, and the DOJ page I opened did not show it.
+  - **R2.DO.2:** "and a consulate note" is removed; it had no source.
+- **Checklists (findings 5 to 7, 19, 20):**
+  - Chile: the unsourced passport line is removed.
+  - TPS note: now dated, sourced ("As of 4 Dec 2026, USCIS says TPS for Haiti ended on 27 July 2026 ... R2.US.1"), with `us.json` `lastChecked` 2026-12-04.
+  - Brazil note: now has the 31 Dec 2026 end date and R2.BR.1.
+  - `data/checklists/README.md`: the stale "stub" text is replaced, and it now says the checklist translations are unreviewed AI drafts. The site already shows its "not reviewed" notice in those languages.
+- **UI wording (findings 8, 9, 16, 17):** in all four languages:
+  - `verify.declaredAt` is now "Declared: studied at".
+  - `verdict.VALID.sub` and the desk's `result.meaning` now include "not revoked, as of the time shown".
+  - `registry.lead` now says "append-only, hash-chained, tamper-evident".
+- **Desk (finding 18):** the label now says the holder's name must contain DEMO, and the sign button stays disabled until it does. This is a UI rule only; the Python backend does not check the name. New test `crew-app/tests/test_ui_demo_name.py` (2 tests: the label in 4 languages; the rule in the source and the built bundle). Desk UI rebuilt.
+- **README (findings 10 to 15):**
+  - The honesty statement's Valid definition now includes revocation and "as of the time shown".
+  - The pitch says "check that a record is unchanged" instead of "verify", and the opening says "demo institutions only, so far".
+  - The repository layout says "official government and institution pages (university and UNHCR labelled)".
+  - The "Kreyòl for document" line now cites a dictionary (new `research.md` R4: Glosbe, Wiktionary).
+  - Page weight, `registrySeq` and the 57/43 split now say how and when they were measured.
+- **Results:** typecheck clean; core 105, MCP 9, web 14, desk 63 (+2), all passed; web build OK (159.99 kB gzip JS). README test count 191. No broken local links. No forbidden words in README, checklists or the English catalogs.
+- **Not done:** deploying. The live site still shows the old checklist notes and wording until it is redeployed (`deploy/README.md`), and the installed desk needs Kiro Crew's Sync.

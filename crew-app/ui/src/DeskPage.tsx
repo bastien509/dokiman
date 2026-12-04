@@ -402,7 +402,7 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
             ))}
           </>
         )}
-        <Btn primary disabled={busy || !name.trim() || !born} onClick={() => void sign()}>
+        <Btn primary disabled={busy || !name.includes('DEMO') || !born} onClick={() => void sign()}>
           {t('sign.submit')}
         </Btn>
       </Card>

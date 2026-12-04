@@ -176,7 +176,7 @@
     "needsReview": true
   },
   "verdict.VALID.sub": {
-    "text": "Siyati a koresponn epi kle ki siyen an nan rejis piblik la.",
+    "text": "Pa chanje depi yo siyen l, siyen ak yon kle rejis la bay pou enstitisyon sa a, epi pa anile jiska l? ki make a.",
     "needsReview": true
   },
   "verdict.ALTERED.sub": {
@@ -324,7 +324,7 @@
     "needsReview": true
   },
   "verify.declaredAt": {
-    "text": "Enstitisyon deklare",
+    "text": "Deklare: te etidye nan",
     "needsReview": true
   },
   "verify.issued": {
@@ -448,7 +448,7 @@
     "needsReview": true
   },
   "registry.lead": {
-    "text": "Chak kle lekòl ak leta sivil, ak chak dosye ki anile, nan yon jounal kote ou ka sèlman ajoute. Chak liy mare ak sa ki anvan l epi operatè a siyen l, kidonk nenpòt moun ki kenbe yon ansyen kopi ap wè si yo reekri istwa a.",
+    "text": "Chak kle lek?l ak leta sivil, ak chak dosye ki anile, nan yon jounal kote ou ka s?lman ajoute, chak liy mare ak hash sa ki anvan l, epi ou ka w? si yo manyen l. Chak liy mare ak sa ki anvan l epi operat? a siyen l, kidonk nenp?t moun ki kenbe yon ansyen kopi ap w? si yo reekri istwa a.",
     "needsReview": true
   },
   "registry.head": {
