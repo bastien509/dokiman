@@ -147,7 +147,7 @@ The full write-up for the judges, one section per Kiro feature with the evidence
 - **Core and tests:** the core engine with its property-based tests, plus the shared test vectors.
 - **Dokiman Desk:** the whole Kiro Crew app and its tests. The Kiro Crew CLI scaffolded and installed it, and the dashboard runs it.
 - **Agent hooks:** two, created with `createHook`, both **observed firing** on 3 Dec 2026 when Kiro saved a matching file: core tests on save of `packages/core/src` (105 passed in 36 s at 50 runs per property) and the checklist allowlist test on save of `data/checklists` (9 passed). Each firing is a line in the ignored `logs/hooks.log`, with Kiro's `PostFileSave` event.
-- **MCP:** `packages/mcp-registry`, an MCP server (stdio) with three read-only tools: `decode_record`, `verify_record` and `registry_status`. It replays the live registry against the pinned operator key, then answers with the same `verify()` the site uses. Tested with a real MCP client over stdio against https://dokiman.amah.ai: all four demo records got their expected verdicts. A call from inside Kiro still needs `.kiro/settings/mcp.json`, which Kiro's safety rules do not let the agent write; the [journal](docs/kiro-journal.md) has the exact file.
+- **MCP:** `packages/mcp-registry`, an MCP server (stdio) with three read-only tools: `decode_record`, `verify_record` and `registry_status`. It replays the live registry against the pinned operator key, then answers with the same `verify()` the site uses. Tested with a real MCP client over stdio against https://dokiman.amah.ai: all four demo records got their expected verdicts. **Observed from inside Kiro on 4 Dec 2026:** registered in [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json), Kiro called `verify_record` on live records: the reconstructed transcript came back VALID with its body checked, the revoked diploma REVOKED (superseded), and the same transcript with one grade changed ALTERED (`BODY_DIGEST`) ([journal](docs/kiro-journal.md)).
 - **Custom agent:** [`.kiro/agents/dokiman-honesty-reviewer.json`](.kiro/agents/dokiman-honesty-reviewer.json), a read-only reviewer for the honesty rules; `kirocrew agent validate` found 0 problems. Kiro Crew could not start it (the machine had 1.1 GB of free memory, and an agent needs 3 GB), so Kiro ran the same instructions in a clean sub-agent. It reported 18 findings, among them a checklist that showed a record that did not verify as covering a requirement for an apostille, and a security-page line claiming more than the rules allow. They are fixed (journal).
 - **Not used:** powers, Kiro CLI.
 
@@ -208,7 +208,7 @@ Before any real school can sign, Dokiman needs a real way to vet issuers: a revi
 
 After that: stronger security (Argon2id for the wallet), a review of the Kreyòl, French and Spanish by native speakers, and a lot more.
 
-Still open, stated honestly: a scan test with a real phone camera (T2.9), the honesty and secret-scan scripts (T2.13), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone. Not observed yet: the desk's outbox inside the real Kiro Crew dashboard, and Kiro calling the MCP server.
+Still open, stated honestly: a scan test with a real phone camera (T2.9), the honesty and secret-scan scripts (T2.13), handling two devices that edit one wallet, Argon2id, and an accessibility pass on a real phone. Not observed yet: the desk's outbox inside the real Kiro Crew dashboard.
 
 ## License
 

@@ -292,3 +292,11 @@ The user forwarded a review of the project's weak points and asked me to fix wha
 - Numbers re-measured for it: 88 EARS requirements, 41 tasks (28 done, 6 partly), 202 lines of steering. Tests: core 105, MCP 9, web 14, desk 61, all passed.
 - Corrected in my own draft before committing: "every commit authored in Kiro sessions" (false: some are Claude Code's), and the count of honesty findings in parts built outside Kiro (14 of 18 by file, not 13).
 - Still not observed: Kiro calling the MCP server (needs `.kiro/settings/mcp.json`, which the agent may not write) and the custom agent running inside Kiro Crew (free memory stayed under its 3 GB threshold).
+
+## 2026-12-04 20:14 UTC: MCP server called from inside Kiro (OBSERVED)
+**Kiro feature used: MCP.** The founder created `.kiro/settings/mcp.json` (the agent is not allowed to write that folder) and reloaded the window; `dokiman-registry` showed Connected with 3 tools. The tools appeared in my tool catalogue as `tool::dokiman-registry::*`. I loaded `verify_record` and called it from Kiro. Each call made the server download and replay the live registry with the operator key pinned (`operatorPinned: true`, registry seq 6, revocation seq 0). Links and bodies came from `https://dokiman.amah.ai/api/demo/records`. Raw results, shortened:
+- Reconstructed transcript (Université DEMO Lumière) with its body: `verdict: VALID`, `trust: RECONSTRUCTED`, `bodyChecked: true`, key `_KPDHH-2jIY` (DEMO 2010, not retired), `institutionConfirmed: true`, evidence note "Rebuilt from 3 report-card photos and a professor's grade sheet after the faculty archive burned", `checkedAt 2026-12-04T20:13:41Z`.
+- Revoked diploma (Lycée DEMO Soleil): `verdict: REVOKED`, `reasons: [RECORD_REVOKED]`, revocation `SUPERSEDED` at seq 0, key `7zHNOUEiJoU` (DEMO 2015, retired 2026-01-01), `institutionConfirmed: false`.
+- The same transcript with one grade changed in the body (Pharmacologie 13/20 to 19/20): `verdict: ALTERED`, `reasons: [BODY_DIGEST]`, `institutionConfirmed: false`.
+All three are what the website shows for the same input. Kiro approved each MCP call once; I did not set `autoApprove`.
+**Changed:** README and `docs/KIRO.md` now say this was observed, and `.kiro/settings/mcp.json` (the founder's file, unchanged) is committed so judges can see the registration. No code changed.

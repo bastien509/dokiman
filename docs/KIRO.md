@@ -50,7 +50,7 @@ Two hooks created with `createHook`, committed in [`.kiro/hooks/`](../.kiro/hook
 - **What it enables:** during development Kiro can ask "is this record valid on the live registry, and why?" and get the real verdict, without a browser and without trusting the site's own answer. A tampered registry gives an error, never a verdict.
 - **Tests:** 9, with a real MCP client over the SDK's in-memory transport. A separate MCP client process ran it over stdio against https://dokiman.amah.ai: all four demo records got their expected verdicts.
 - **It found a bug on its first live run:** bodies served as JSON objects came back `UNREADABLE`, because the tool passed them on as non-canonical text. Fixed and tested.
-- **Not observed yet:** Kiro calling it from its own tool list. Registering it needs `.kiro/settings/mcp.json`, which Kiro's permission rules do not let the agent write; the exact file is in the journal.
+- **Observed from inside Kiro (4 Dec 2026, 20:13 UTC):** with the server registered in [`.kiro/settings/mcp.json`](../.kiro/settings/mcp.json) (written by the founder; Kiro's permission rules do not let the agent write that folder), Kiro called `verify_record` three times against https://dokiman.amah.ai, with the operator key pinned (registry seq 6): the reconstructed transcript with its body, **VALID**, `RECONSTRUCTED`, body checked; the revoked diploma, **REVOKED**, reason `RECORD_REVOKED` (superseded, revocation seq 0); the same transcript with Pharmacologie changed from 13/20 to 19/20, **ALTERED**, reason `BODY_DIGEST`, and no "institution-confirmed" in the presentation.
 
 ## Custom agents
 

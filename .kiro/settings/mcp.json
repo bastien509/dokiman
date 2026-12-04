@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "dokiman-registry": {
+      "command": "node",
+      "args": ["--import", "tsx", "packages/mcp-registry/src/main.ts"],
+      "env": { "DOKIMAN_REGISTRY_URL": "https://dokiman.amah.ai" },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
