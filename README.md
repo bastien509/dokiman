@@ -66,6 +66,40 @@ There is no AI in the product. Every verdict comes from signatures that anyone c
 |---|---|---|
 | ![A declared birth record: not confirmed by any institution](docs/img/verify-declared.png) | ![An old diploma revoked as superseded](docs/img/verify-revoked.png) | ![The registry page: head hash, operator key, institutions and keys](docs/img/registry.png) |
 
+## Demo test
+
+Everything a judge needs to test every function is in [**docs/DEMO-TEST.md**](docs/DEMO-TEST.md), step by step with the expected result of each step. The test kit in [**docs/demo-test/**](docs/demo-test/README.md) has one record per verdict, each as a link, a `.dokiman.json` file and a QR code. [`scripts/gen-demo-test.ts`](scripts/gen-demo-test.ts) checked every expected verdict against the live registry before writing them.
+
+### The website (no install, about 10 minutes)
+
+| Test | Where | Expected |
+|---|---|---|
+| The five verdicts | open the 8 links in the [test kit](docs/demo-test/README.md), or scan their QR codes | Valid (ISSUED, RECONSTRUCTED, DECLARED), Revoked, Altered (changed link, changed grade), Unknown issuer, Unreadable |
+| Grades, evidence and witnesses | Verify → **Open a record file** with kit files 02 and 03 | Valid, with the body and both witness signatures checked |
+| Tampering | **Tamper one byte** on any Valid record | Altered |
+| Sign, then revoke | **School desk**: sign a DEMO diploma, scan it, **Revoke this record**, scan again | Valid, then Revoked |
+| Encrypted wallet | **Wallet**: create, add Nadège's records and a kit file, lock, wrong passphrase, unlock, **Share for 7 days** | wrong passphrase refused; the share link decrypts and checks each record in another browser |
+| Checklists | **What do I need?** with the wallet open | each country's documents marked as in your wallet (Valid records only, with trust level), still needed or sometimes needed; dated sources; not-legal-advice notice |
+| Registry and security | **Registry**, **Security** | head hash, operator key, issuers, keys and revocations; what the server can and cannot see |
+| Languages | **Language** menu | Kreyòl, Français, Español |
+
+### The Kiro Crew app, Dokiman Desk (about 10 minutes)
+
+```bash
+git clone https://github.com/bastien509/dokiman-desk
+kirocrew app install ./dokiman-desk     # then trust and enable "Dokiman Desk" in the Kiro Crew dashboard
+```
+
+| Test | Expected |
+|---|---|
+| Create the keystore, lock, unlock with a wrong passphrase | wrong passphrase refused (`WRONG_PASSPHRASE`) |
+| Import the public DEMO key: label `DEMO lycee-demo-soleil 2026`, issuer `lycee-demo-soleil`, seed `8dafc301b9858b9b69d3975bcbb6e89f413fd347d0793ecd2eff15a1e0368141` | key `AlNOvECE2hM`, the one the live registry lists for Lycée DEMO Soleil |
+| Sign a DEMO diploma, scan its QR or open its `.dokiman.json` on the site | **Valid** on dokiman.amah.ai |
+| **Sign and send revocation**, check the record again | in the public registry, then **Revoked** on the site |
+| **Generate a new DEMO key** and sign with it | **Unknown issuer**: an unregistered key never gives Valid |
+
+The Kiro features (MCP server, hooks, custom agent) can be tested too: see part 3 of [docs/DEMO-TEST.md](docs/DEMO-TEST.md).
+
 ## Why Frankenstein
 
 Dokiman is stitched together from parts that do not usually meet, and each seam is tested:
@@ -113,7 +147,7 @@ I ran everything below on 2 and 3 Dec 2026.
 
 | What | Result |
 |---|---|
-| Automated tests | **191 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 63 (pytest) |
+| Automated tests | **192 passing**: core 105, MCP server 9 and web 14 (`npm test`, Vitest), desk 64 (pytest) |
 | Property-based tests | 8 fast-check properties, 1,000 runs each: sign then verify is always Valid and a changed byte never is; canonical encoding is stable; the vault round-trips and detects tampering; log edits, removals, inserts and reorders are detected; `DECLARED` is never shown as institution-confirmed; revocation wins; `verify()` never throws; every issued record's QR link fits the 900-character limit and decodes to the same bytes |
 | TypeScript and Python agree | the desk reproduces all 3 issuer-signed vector records byte for byte, signatures included (Ed25519 is deterministic) |
 | QR link length, demo records | 466 to 744 characters (`ISSUED` 466 and 469, `DECLARED` 722, `RECONSTRUCTED` 744). The design limit is 900 |

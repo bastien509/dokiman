@@ -1,0 +1,25 @@
+{
+  "format": "dokiman-record",
+  "v": 1,
+  "url": "https://dokiman.amah.ai/v#AQH0Ycq5YBRfYfkv-YMGv03T8SEns9unEHzofDWFiWMjmJ29nuR9c6xpsV1oQ71FDHkmqsdUio_jKdbVkngxMmiOp6Ikkw64QgZ7ImJvZHlEaWdlc3QiOiJhMmV3Wk8tek50Qm1OSmgwUnBTeWxENjdhOXZNazBtV3NJOS1Sdm9PVnBzIiwiZGVjbGFyZWRJbnN0aXR1dGlvbiI6IsOJdGF0IGNpdmlsIERFTU8sIEphY21lbCAocmVnaXN0ZXIgb3V0IG9mIHJlYWNoKSIsImRlbW8iOnRydWUsImhvbGRlciI6eyJib3JuIjoiMjAwMi0wMy0xNCIsIm5hbWUiOiJOYWTDqGdlIERFTU8gSm9zZXBoIn0sImhvbGRlcktleSI6IlQtekEtNWs1OXhSNm1zWXpVUjJlNXo1MW5GaEVmRVVuejk5YzQ0TVR5dHMiLCJpZCI6ImF2LUM0ZHhBbnFmeGZNd0xMVEZBM1EiLCJpc3N1ZWQiOiIyMDI2LTExLTIwIiwic3ViamVjdCI6eyJmYXRoZXIiOiJKZWFuIERFTU8gSm9zZXBoIiwibW90aGVyIjoiTWFyaWUgREVNTyBKb3NlcGgiLCJwbGFjZSI6IkphY21lbCJ9LCJ0cnVzdCI6IkRFQ0xBUkVEIiwidHlwZSI6IkJJUlRIX0NFUlRJRklDQVRFIiwidiI6MX0",
+  "body": {
+    "v": 1,
+    "recordId": "av-C4dxAnqfxfMwLLTFA3Q",
+    "witnesses": [
+      {
+        "name": "Rose DEMO Pierre",
+        "relation": "Godmother",
+        "contact": "DEMO, no real contact",
+        "key": "AjSQNrGUD11z4AGjh83FaTom_FlLraezn7mHLBDWfBo",
+        "sig": "2AScK3NqCejvIc1Br8047m2PK3jFVaKh9NLvhMZ6sbb-juqXM3_XJXqbIbGYOUp2fbEOzx6E4IemFrYPVHBeAg"
+      },
+      {
+        "name": "Paul DEMO Etienne",
+        "relation": "Neighbour since 2002",
+        "contact": "DEMO, no real contact",
+        "key": "vD7TmuVrx4-LoPM0LbCAhxT9-YjULGWvIV9BCXBVSa8",
+        "sig": "7wet1sJEygoa1_UC0KD5SP37ItePUf7Ee9MZhue5A6zJ18_y6JPNxcaboA8Ke45MOqeqqo7zXUMbJjZEB_I7AA"
+      }
+    ]
+  }
+}

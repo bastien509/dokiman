@@ -298,7 +298,9 @@ function SignCard({ t, keys, busy, run, desk, Notice }: Ctx & { keys: KeyInfo[];
       setRecordId(newRecordId())
     })
   const download = (r: SignedRecord) => {
-    const blob = new Blob([JSON.stringify({ format: 'dokiman/record-file/v1', envelope: r.envelope, url: r.url, card: r.card, ...(r.bodyText ? { bodyText: r.bodyText } : {}) }, null, 2)], {
+    // The same file format the website reads (apps/web/src/lib/records.ts, RecordFile), so a
+    // record signed here opens in the verifier and the wallet ("Open a record file").
+    const blob = new Blob([JSON.stringify({ format: 'dokiman-record', v: 1, url: r.url, ...(r.body ? { body: r.body } : {}) }, null, 2)], {
       type: 'application/json',
     })
     const a = document.createElement('a')

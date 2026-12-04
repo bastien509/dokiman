@@ -4016,11 +4016,10 @@ function SignCard({ t, keys, busy, run, desk, Notice }) {
 	});
 	const download = (r) => {
 		const blob = new Blob([JSON.stringify({
-			format: "dokiman/record-file/v1",
-			envelope: r.envelope,
+			format: "dokiman-record",
+			v: 1,
 			url: r.url,
-			card: r.card,
-			...r.bodyText ? { bodyText: r.bodyText } : {}
+			...r.body ? { body: r.body } : {}
 		}, null, 2)], { type: "application/json" });
 		const a = document.createElement("a");
 		a.href = URL.createObjectURL(blob);

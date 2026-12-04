@@ -8,7 +8,9 @@ APP_ROOT = Path(__file__).resolve().parent.parent
 REPO_ROOT = APP_ROOT.parent
 sys.path.insert(0, str(APP_ROOT / "backend"))
 
-VECTORS_PATH = REPO_ROOT / "packages" / "core" / "test-vectors" / "dokiman-v1.json"
+# Standalone repo: test-vectors/ next to the app. Inside the Dokiman monorepo: packages/core/test-vectors/.
+_LOCAL_VECTORS = APP_ROOT / "test-vectors" / "dokiman-v1.json"
+VECTORS_PATH = _LOCAL_VECTORS if _LOCAL_VECTORS.exists() else REPO_ROOT / "packages" / "core" / "test-vectors" / "dokiman-v1.json"
 # Fast scrypt for tests only (the product floor is N = 2^17).
 FAST_SCRYPT = {"n": 2**10, "r": 8, "p": 1}
 

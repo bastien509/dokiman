@@ -1,0 +1,58 @@
+{
+  "format": "dokiman-record",
+  "v": 1,
+  "url": "https://dokiman.amah.ai/v#AQH8o8Mcf7aMhjgcNmBgeX7UhxLM8bg8VQJg1-Odb2Q_RPulDy7UYtYbgpB7Z1htsTYiOeU8upW4IqhzEqcIFlGH3F7k-4MxgQ17ImJvZHlEaWdlc3QiOiItZV9nWTM1QmpYenNmRWkteENqWC10Y21WQk5fRXR0Smg5Znp6R0pOYnBrIiwiZGVtbyI6dHJ1ZSwiZXZpZGVuY2UiOiJSZWJ1aWx0IGZyb20gMyByZXBvcnQtY2FyZCBwaG90b3MgYW5kIGEgcHJvZmVzc29yJ3MgZ3JhZGUgc2hlZXQgYWZ0ZXIgdGhlIGZhY3VsdHkgYXJjaGl2ZSBidXJuZWQiLCJob2xkZXIiOnsiYm9ybiI6IjIwMDItMDMtMTQiLCJuYW1lIjoiTmFkw6hnZSBERU1PIEpvc2VwaCJ9LCJpZCI6IlJiaE92Y0tsWWliTDZxd1h0SDFNaUEiLCJpc3N1ZWQiOiIyMDI2LTEwLTAyIiwiaXNzdWVySWQiOiJ1bml2ZXJzaXRlLWRlbW8tbHVtaWVyZSIsInN1YmplY3QiOnsiZnJvbVllYXIiOjIwMjAsImxldmVsIjoiTGljZW5jZSwgc2NpZW5jZXMgaW5maXJtacOocmVzIiwidG9ZZWFyIjoyMDI0fSwidHJ1c3QiOiJSRUNPTlNUUlVDVEVEIiwidHlwZSI6IlRSQU5TQ1JJUFQiLCJ2IjoxfQ",
+  "body": {
+    "v": 1,
+    "recordId": "RbhOvcKlYibL6qwXtH1MiA",
+    "lines": [
+      {
+        "subject": "Anatomie et physiologie",
+        "grade": "15/20",
+        "year": 2021
+      },
+      {
+        "subject": "Soins infirmiers de base",
+        "grade": "16/20",
+        "year": 2021
+      },
+      {
+        "subject": "Pharmacologie",
+        "grade": "13/20",
+        "year": 2022
+      },
+      {
+        "subject": "Santé communautaire",
+        "grade": "17/20",
+        "year": 2023
+      },
+      {
+        "subject": "Stage hospitalier",
+        "grade": "16/20",
+        "year": 2024
+      }
+    ],
+    "evidence": [
+      {
+        "kind": "REPORT_CARD_PHOTO",
+        "description": "Photo of the year 1 report card kept by the student (DEMO)",
+        "sha256": "RC02aqH0a9lG6YHpPlxq87_jEkUYgCEH-qbTXfOsjlw"
+      },
+      {
+        "kind": "REPORT_CARD_PHOTO",
+        "description": "Photo of the year 2 report card (DEMO)",
+        "sha256": "t0J1xtnoUaJ6i_BWYTAguJsHpfMx59_VcSX93iME5Rc"
+      },
+      {
+        "kind": "REPORT_CARD_PHOTO",
+        "description": "Photo of the year 3 report card (DEMO)",
+        "sha256": "3Aw-SZQ9q7iQEbGX2H9si8nCutVOLhiywFqXu3o8Gc4"
+      },
+      {
+        "kind": "GRADE_SHEET",
+        "description": "Professor's own grade sheet for the 2024 internship (DEMO)",
+        "sha256": "43N0fpWJzrh81hT0hN-VsGV_KK2nHyB1PreQBYSVP04"
+      }
+    ]
+  }
+}
