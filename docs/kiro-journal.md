@@ -286,3 +286,9 @@ The user forwarded a review of the project's weak points and asked me to fix wha
 - **Test:** `crew-app/tests/test_ui_dates.py` (3 tests): no `toISOString().slice(0, 10)` in the source or the bundle, and Node with `TZ=America/Santo_Domingo` at 9:44 pm on 2 Dec gives `2026-12-02` from the desk's rule while the UTC date is `2026-12-03`. The bundle test failed before the rebuild and passes after.
 - **Results:** desk 61 passed (was 58); core 105, MCP 9, web 14 unchanged. README count updated to 189.
 - Same check, no code change needed: the record the desk signed in Kiro Crew is **Valid** on the local site and on dokiman.amah.ai; every web flow (wallet create, save, reopen, wrong passphrase, share link, Canada checklist, sign then revoke) works with no console errors.
+
+## 2026-12-03 (about 19:31 UTC): docs/KIRO.md, the write-up for the judges
+- The user asked to score as high as possible on "Technological Implementation". Nobody can promise a score, so I made the evidence complete and checkable instead: [docs/KIRO.md](KIRO.md) answers each Kiro question from the rules (IDE/CLI/Web/Crew, spec, steering, hooks, MCP, custom agents, PBT, powers), plus the strategy and what we learned about Kiro itself. Every claim links a file or a journal entry. Linked from the README.
+- Numbers re-measured for it: 88 EARS requirements, 41 tasks (28 done, 6 partly), 202 lines of steering. Tests: core 105, MCP 9, web 14, desk 61, all passed.
+- Corrected in my own draft before committing: "every commit authored in Kiro sessions" (false: some are Claude Code's), and the count of honesty findings in parts built outside Kiro (14 of 18 by file, not 13).
+- Still not observed: Kiro calling the MCP server (needs `.kiro/settings/mcp.json`, which the agent may not write) and the custom agent running inside Kiro Crew (free memory stayed under its 3 GB threshold).

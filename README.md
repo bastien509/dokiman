@@ -139,6 +139,8 @@ Counted by lines added in commits (lockfiles, built bundles and images left out)
 
 ### What Kiro did, in detail
 
+The full write-up for the judges, one section per Kiro feature with the evidence for each, is in [**docs/KIRO.md**](docs/KIRO.md).
+
 **Kiro (IDE agent sessions and Kiro Crew)**
 - **Steering:** four always-included files: product, tech, structure and honesty. After each one was written, the session received it back as injected rules.
 - **Spec:** `.kiro/specs/dokiman/` with EARS requirements, a design and a task list. The IDE's spec checker later flagged missing sections in `design.md`, and it was restructured to fix them.
